@@ -1,14 +1,6 @@
 {
-  "actualizado": "18-12-2026",
+  "actualizado": "19-12-2026",
   "juegos": {
-    "ascensorista": {
-      "titulo": "Ascensorista",
-      "url": "https://bandioh.itch.io/ascensorista",
-      "portada": null,
-      "publicado": true,
-      "vistas": 0,
-      "descargas": 1
-    },
     "en-vivo": {
       "titulo": "en-vivo",
       "url": "https://bandioh.itch.io/en-vivo",
@@ -22,8 +14,16 @@
       "url": "https://bandioh.itch.io/rezago",
       "portada": "https://img.itch.zone/aW1nLzMxMzgwNTk3LnBuZw==/315x250%23c/A0lmDD.png",
       "publicado": true,
-      "vistas": 170,
+      "vistas": 171,
       "descargas": 42
+    },
+    "yourfloorsir": {
+      "titulo": "Your Floor Sir?",
+      "url": "https://bandioh.itch.io/yourfloorsir",
+      "portada": null,
+      "publicado": true,
+      "vistas": 0,
+      "descargas": 2
     }
   }
 }
