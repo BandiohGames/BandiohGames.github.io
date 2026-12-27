@@ -1,9 +1,9 @@
 {
-  "actualizado": "26-12-2026",
+  "actualizado": "27-12-2026",
   "juegos": {
     "en-vivo": {
       "titulo": "en-vivo",
-      "url": "https://bandioh.itch.io/en-vivo",
+      "url": "https://bandioh-games.itch.io/en-vivo",
       "portada": null,
       "publicado": true,
       "vistas": 0,
@@ -11,19 +11,19 @@
     },
     "rezago": {
       "titulo": "Rezago",
-      "url": "https://bandioh.itch.io/rezago",
+      "url": "https://bandioh-games.itch.io/rezago",
       "portada": "https://img.itch.zone/aW1nLzMxMzgwNTk3LnBuZw==/315x250%23c/A0lmDD.png",
       "publicado": true,
-      "vistas": 173,
+      "vistas": 176,
       "descargas": 44
     },
     "yourfloorsir": {
-      "titulo": "Your Floor Sir?",
-      "url": "https://bandioh.itch.io/yourfloorsir",
-      "portada": null,
+      "titulo": "Your Floor, Sir?",
+      "url": "https://bandioh-games.itch.io/yourfloorsir",
+      "portada": "https://img.itch.zone/aW1nLzM0OTUwMTgzLmpwZw==/315x250%23c/9zvVSm.jpg",
       "publicado": true,
-      "vistas": 0,
-      "descargas": 7
+      "vistas": 10,
+      "descargas": 10
     }
   }
 }
