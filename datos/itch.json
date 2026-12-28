@@ -1,5 +1,5 @@
 {
-  "actualizado": "27-12-2026",
+  "actualizado": "28-12-2026",
   "juegos": {
     "en-vivo": {
       "titulo": "en-vivo",
@@ -14,7 +14,7 @@
       "url": "https://bandioh-games.itch.io/rezago",
       "portada": "https://img.itch.zone/aW1nLzMxMzgwNTk3LnBuZw==/315x250%23c/A0lmDD.png",
       "publicado": true,
-      "vistas": 176,
+      "vistas": 177,
       "descargas": 44
     },
     "yourfloorsir": {
@@ -22,7 +22,7 @@
       "url": "https://bandioh-games.itch.io/yourfloorsir",
       "portada": "https://img.itch.zone/aW1nLzM0OTUwMTgzLmpwZw==/315x250%23c/9zvVSm.jpg",
       "publicado": true,
-      "vistas": 10,
+      "vistas": 13,
       "descargas": 10
     }
   }
