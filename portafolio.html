@@ -1,159 +1,222 @@
 <!doctype html>
-<html lang="es" data-l="es" data-titulo-en="This portfolio · how I built it">
+<html lang="es" data-l="es" data-titulo-en="This portfolio: how I built it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://bandiohgames.github.io/portafolio">
-<title>Este portafolio · cómo lo hice</title>
-<meta name="description" content="Cómo hice este portafolio: HTML, CSS y JavaScript sin frameworks, con una escena de sobre dibujada por el propio juego REZAGO." data-en="How I built this portfolio: framework-free HTML, CSS and JavaScript, with an envelope scene drawn by the REZAGO game itself.">
-<meta property="og:image" content="https://bandiohgames.github.io/img/web/escena_sobre.jpg">
+<title>Este portafolio: cómo lo hice</title>
+<meta name="description" content="Cómo hice este portafolio: HTML, CSS y JavaScript sin frameworks, los empapelados de mi juego en los muros y modelos 3D dibujados sin tarjeta gráfica." data-en="How I built this portfolio: HTML, CSS and JavaScript with no frameworks, my game’s wallpapers on the walls and 3D models drawn without a graphics card.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Este portafolio: cómo lo hice">
+<meta property="og:description" content="Cómo hice este portafolio: HTML, CSS y JavaScript sin frameworks, los empapelados de mi juego en los muros y modelos 3D dibujados sin tarjeta gráfica.">
+<meta property="og:image" content="https://bandiohgames.github.io/img/og/portafolio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120a0c">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono_32.png">
 <link rel="apple-touch-icon" href="img/icono_180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=6171b0f0">
-<link rel="stylesheet" href="secciones.css?v=7babe574">
-<script src="sitio.js?v=e04ee9ea"></script>
+<link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sitio.css?v=38e41711">
+<script src="sitio.js?v=6c2786b9"></script>
 </head>
-<body class="area-web">
+<body class="de-caso">
 
 <!--comun:cabecera-->
-<header><div class="ancho">
-  <a class="marca" href="./"><img class="logo" decoding="async" src="img/marca.png" alt="bandioh games · inicio" data-alt-en="bandioh games · home"></a>
-  <nav>
+<a class="saltar-a" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<header class="cab"><div class="ancho">
+  <a class="marca" href="./"><img src="img/mapache_barra.svg" width="64" height="64" alt="Inicio" data-alt-en="Home"><img class="letras" src="img/marca_letras.svg" width="752" height="256" alt="bandioh games" data-alt-en="bandioh games"></a>
+  <a class="yo" href="./" tabindex="-1" aria-label="Esteban Flores, inicio" data-aria-label-en="Esteban Flores, home"><i><b>E</b></i><i><b>S</b></i><i><b>T</b></i><i><b>E</b></i><i><b>B</b></i><i><b>A</b></i><i><b>N</b></i><i><b>F</b></i><i><b>L</b></i><i><b>O</b></i><i><b>R</b></i><i><b>E</b></i><i><b>S</b></i></a>
+  <nav aria-label="Principal" data-aria-label-en="Main">
     <a href="juegos"><span lang="es">Juegos</span><span lang="en">Games</span></a>
-    <a href="web" class="activo" aria-current="page">Web</a>
+    <a href="web" aria-current="page">Web</a>
     <a href="pixel">Pixel art</a>
-    <a href="#sobre"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
     <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
   </nav>
-  <button class="animaciones" aria-pressed="true" title="Animaciones: sí" data-title-en="Animations: on"><span class="icono-anim" aria-hidden="true"></span><span lang="es">Animaciones</span><span lang="en">Animations</span></button>
-  <button class="idioma" aria-label="Cambiar idioma / Change language"><span lang="es"><b>ES</b> · EN</span><span lang="en">ES · <b>EN</b></span></button>
+  <button class="idioma" type="button"><span lang="es"><span lang="en-US">En<span class="resto">glish</span></span></span><span lang="en"><span lang="es-CL">Es<span class="resto">pañol</span></span></span></button>
+  <details class="efectos"><summary><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 2l5 5 5-5M3 7h18v13H3zM6 10h9v7H6zM18 11h.01M18 14h.01"/></svg><span lang="es">Efectos</span><span lang="en">Effects</span></summary>
+    <div class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></div></details>
 </div></header>
 <!--/comun:cabecera-->
 
-<main class="ancho caso" style="padding-top:44px">
+<main id="contenido">
 
-<h1 class="mono" style="font-size:40px;line-height:1.1"><span lang="es">Este portafolio</span><span lang="en">This portfolio</span></h1>
-<p class="bajada" style="color:var(--texto-tenue);font-size:19px;margin:10px 0 20px">
-  <span lang="es">El sitio también es un proyecto: HTML, CSS y JavaScript sin frameworks, con la escena del sobre dibujada por el propio REZAGO.</span>
-  <span lang="en">The site is a project too: framework-free HTML, CSS and JavaScript, with the envelope scene drawn by REZAGO itself.</span>
-</p>
-<dl class="resumen-caso" aria-label="Resumen" data-aria-label-en="Summary">
-  <div><dt><span lang="es">Qué hice</span><span lang="en">What I did</span></dt><dd><span lang="es">El diseño y el código, sin frameworks. La escena del sobre la dibuja el propio motor de REZAGO.</span><span lang="en">The design and the code, with no frameworks. The envelope scene is drawn by REZAGO's own engine.</span></dd></div>
-  <div><dt><span lang="es">Qué demuestra</span><span lang="en">What it shows</span></dt><dd><span lang="es">Diseño de interfaz con identidad propia, animación que se puede apagar y automatización (las cifras de itch.io se actualizan solas).</span><span lang="en">Interface design with its own identity, animation you can turn off, and automation (the itch.io figures update themselves).</span></dd></div>
-  <div><dt><span lang="es">Resultado</span><span lang="en">Outcome</span></dt><dd><span lang="es">Un sitio bilingüe en GitHub Pages, con el código público.</span><span lang="en">A bilingual site on GitHub Pages, with public code.</span></dd></div>
-</dl>
-<dl class="ficha-tecnica">
-  <div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Diseño y programación, en solitario</span><span lang="en">Design and programming, solo</span></dd></div>
-  <div><dt><span lang="es">Fecha</span><span lang="en">Date</span></dt><dd><span lang="es">Noviembre de 2026</span><span lang="en">November 2026</span></dd></div>
-  <div><dt><span lang="es">Tecnología</span><span lang="en">Tech</span></dt><dd><span lang="es">HTML, CSS y JavaScript sin frameworks, Python</span><span lang="en">Framework-free HTML, CSS and JavaScript, Python</span></dd></div>
-  <div><dt><span lang="es">Publicación</span><span lang="en">Hosting</span></dt><dd><span lang="es">GitHub Pages, con GitHub Actions para las cifras de itch.io</span><span lang="en">GitHub Pages, with GitHub Actions for the itch.io figures</span></dd></div>
-  <div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></dd></div>
-  <div><dt><span lang="es">Código</span><span lang="en">Code</span></dt><dd><a href="https://github.com/BandiohGames/BandiohGames.github.io" target="_blank" rel="noopener"><span lang="es">Público en GitHub</span><span lang="en">Public on GitHub</span></a></dd></div>
-</dl>
-
-<h2><span lang="es">La idea</span><span lang="en">The idea</span></h2>
-<p lang="es">Quería que el sitio se sintiera como abrir el correo de REZAGO, no como una plantilla. Lo más trabajado es la escena del sobre en la página de juegos, que avanza con la barra de desplazamiento.</p>
-<p lang="en">I wanted the site to feel like opening REZAGO's mail, not like a template. The most polished part is the envelope scene on the games page, which moves as you scroll.</p>
-<figure class="captura"><div class="navegador"><div class="barra"><i></i><i></i><i></i><span>bandiohgames.github.io/juegos</span></div><video src="img/web/escena_sobre.mp4" poster="img/web/escena_sobre.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
-  <figcaption lang="es">La escena completa, grabada bajando con la barra de desplazamiento: el sobre se da vuelta, el abrecartas lo corta, sale la carta y se despliega.</figcaption>
-  <figcaption lang="en">The full scene, recorded while scrolling: the envelope flips, the letter opener cuts it, the letter comes out and unfolds.</figcaption></figure>
-<h2><span lang="es">Cómo funciona</span><span lang="en">How it works</span></h2>
-  <div class="dos-col texto">
-    <ul lang="es">
-      <li>El sobre de REZAGO sigue a la barra de desplazamiento: 127 cuadros dibujados por el propio juego, en un canvas con inercia.</li>
-      <li>La carta se despliega en 3D con tres copias de la hoja real, y calza exacto con ella al terminar.</li>
-      <li>La lupa replica el shader del juego con filtros SVG: aumento central, orilla comprimida y colores separados en el canto.</li>
-    </ul>
-    <ul lang="es">
-      <li>Las cifras de itch.io se actualizan solas cada día con GitHub Actions y la API de itch.</li>
-      <li>Bilingüe, se adapta al celular y respeta a quien pide menos movimiento en su sistema.</li>
-    </ul>
-    <ul lang="en">
-      <li>The REZAGO envelope follows your scroll: 127 frames drawn by the game itself, on a canvas with easing.</li>
-      <li>The letter unfolds in 3D from three copies of the real page, matching it exactly at the end.</li>
-      <li>The magnifier recreates the game's shader with SVG filters: central zoom, compressed rim and split colors at the edge.</li>
-    </ul>
-    <ul lang="en">
-      <li>itch.io figures update daily through GitHub Actions and the itch API.</li>
-      <li>Bilingual, mobile-friendly, and it respects reduced-motion settings.</li>
-    </ul>
-  </div>
-  <figure class="captura"><div class="navegador"><div class="barra"><i></i><i></i><i></i><span lang="es">Cuatro de los 127 cuadros</span><span lang="en">Four of the 127 frames</span></div><img decoding="async" src="img/web/escena_cuadros.webp" alt="Cuatro cuadros de la escena del sobre: de frente, dándose vuelta, con la tira cortada y con la carta asomando" data-alt-en="Four frames of the envelope scene: front, flipping over, with the strip cut, and with the letter peeking out" width="1476" height="333" loading="lazy"></div>
-    <figcaption lang="es"><b>Los cuadros los dibuja el juego.</b> El mismo código de REZAGO que pinta los sobres en la partida exportó cada cuadro del corte; la web solo elige cuál mostrar.</figcaption>
-    <figcaption lang="en"><b>The frames are drawn by the game.</b> The same REZAGO code that paints envelopes in play exported every frame of the cut; the site just picks which one to show.</figcaption></figure>
-<figure class="codigo">
-  <div class="codigo-barra"><b>sitio.js</b><span lang="es">JavaScript · el scroll que mueve el sobre</span><span lang="en">JavaScript · the scroll that drives the envelope</span></div>
-  <pre><code><span class="k">var</span> tramo = <span class="k">function</span> (p, a, b) { <span class="k">return</span> <span class="k">Math</span>.min(<span class="n">1</span>, <span class="k">Math</span>.max(<span class="n">0</span>, (p - a) / (b - a))); };
-
-<span class="k">var</span> leer = <span class="k">function</span> () {
-  <span class="k">var</span> r = escena.getBoundingClientRect();
-  <span class="k">var</span> total = escena.offsetHeight - innerHeight;
-  objetivo = <span class="k">Math</span>.min(<span class="n">1</span>, <span class="k">Math</span>.max(<span class="n">0</span>, -r.top / <span class="k">Math</span>.max(total, <span class="n">1</span>)));
-};
-<span class="k">var</span> paso = <span class="k">function</span> (t) {
-  <span class="k">var</span> dt = <span class="k">Math</span>.min(<span class="n">0.05</span>, (t - ultimo) / <span class="n">1000</span> || <span class="n">0.016</span>); ultimo = t;
-  leer();
-  mostrado += (objetivo - mostrado) * (<span class="n">1</span> - <span class="k">Math</span>.exp(-dt * <span class="n">9</span>));   <span class="c">// inercia: se acerca suave al scroll</span>
-  <span class="k">if</span> (<span class="k">Math</span>.abs(objetivo - mostrado) &lt; <span class="n">0.0003</span>) mostrado = objetivo;
-  <span class="k">if</span> (mostrado !== fijo) { pintar(mostrado); fijo = mostrado; }
-  <span class="k">if</span> (mostrado !== objetivo) requestAnimationFrame(paso); <span class="k">else</span> corriendo = <span class="k">false</span>;
-};
-<span class="c">// dentro de pintar(p): cada etapa ocupa su propio tramo del recorrido</span>
-<span class="k">var</span> gira = tramo(p, <span class="n">0.03</span>, <span class="n">0.17</span>), corte = tramo(p, <span class="n">0.24</span>, <span class="n">0.42</span>);</code></pre>
-  <figcaption lang="es">La escena no es un video: es un <i>canvas</i> que dibuja uno de los 127 cuadros según cuánto has bajado. La posición del scroll se vuelve un número de 0 a 1, ese número se acerca al real con un poco de inercia (así no salta), y cada etapa (darse vuelta, cortar, sacar la carta, desplegarla) ocupa su propio tramo. Si subes, todo vuelve atrás.</figcaption>
-  <figcaption lang="en">The scene isn't a video: it's a <i>canvas</i> that draws one of 127 frames depending on how far you've scrolled. The scroll position becomes a number from 0 to 1, that number eases toward the real one (so it never jumps), and each stage (flip, cut, pull out the letter, unfold it) owns its own slice of the range. Scroll up and everything plays backwards.</figcaption>
-</figure>
-<div class="botones" style="margin-top:14px"><a class="boton lleno" href="juegos"><span lang="es">Ver la escena del sobre</span><span lang="en">See the envelope scene</span></a></div>
-
-<nav class="navegar-caso" aria-label="Más proyectos" data-aria-label-en="More projects">
-  <a class="volver" href="web"><span class="flecha" aria-hidden="true">←</span><span><small lang="es">Volver a</small><small lang="en">Back to</small><b lang="es">Desarrollo web</b><b lang="en">Web development</b></span></a>
-  <a class="siguiente" href="pixel"><span><small lang="es">Siguiente área</small><small lang="en">Next field</small><b lang="es">Pixel art</b><b lang="en">Pixel art</b></span><span class="flecha" aria-hidden="true">→</span></a>
-</nav>
-</main>
-<div class="ancho">
-<!--comun:sobre-->
-<section id="sobre">
-  <h2 class="titulo"><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
-  <div class="sobre">
-    <div>
-      <p lang="es">Soy Analista Programador titulado de INACAP y vivo en Santiago de Chile. Hago videojuegos como <b>bandioh games</b>, aplicaciones web que la gente usa a diario y pixel art desde 2023.</p>
-      <p lang="en">I'm a software developer with a Programmer Analyst degree from INACAP, based in Santiago, Chile. Since 2023 I've been making games as <b>bandioh games</b>, web apps people use every day, and pixel art.</p>
-      <p lang="es">Trabajo en ciclos cortos: construir, ponerlo en manos de alguien, mirar dónde se traba y corregir. Uso IA como herramienta de programación; el diseño, la escritura, el arte y las pruebas los dirijo yo.</p>
-      <p lang="en">I work in short cycles: build it, put it in someone's hands, watch where they get stuck and fix it. I use AI as a programming tool; I direct the design, writing, art and testing.</p>
-    </div>
-    <div class="habilidades">
-      <div><b lang="es">Motores</b><b lang="en">Engines</b><span>Godot 4 (GDScript, 2D y 3D) · Unity (C#)</span></div>
-      <div><b>Web</b><span>React · TypeScript · Node.js · JavaScript · HTML/CSS · Google Apps Script</span></div>
-      <div><b lang="es">Programación</b><b lang="en">Programming</b><span>Python · SQL (PostgreSQL) · Git · C#</span></div>
-      <div><b lang="es">Arte</b><b lang="en">Art</b><span>Aseprite · Blender · Photopea</span></div>
-      <div><b lang="es">Idiomas</b><b lang="en">Languages</b><span lang="es">Español nativo · inglés y portugués intermedio</span><span lang="en">Native Spanish · intermediate English and Portuguese</span></div>
-    </div>
-  </div>
-</section>
-<!--/comun:sobre-->
-
-<!--comun:contacto-->
-<section id="contacto">
-  <h2 class="titulo"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
-  <p class="contacto-intro" lang="es">¿Tienes un proyecto o un puesto en mente? Escríbeme.</p>
-  <p class="contacto-intro" lang="en">Have a project or a role in mind? Get in touch.</p>
-  <div class="contacto">
-    <div class="correos">
-      <a class="sobre-correo blanco" href="mailto:esteban.flores.dio@gmail.com"><small><span lang="es">Escríbeme a</span><span lang="en">Email me at</span></small><b>esteban.flores.dio@gmail.com</b></a>
-    </div>
-    <div class="redes">
-      <a class="red" href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b><small>esteban-flores-pizarro</small></span></a>
-    </div>
-  </div>
-</section>
-<!--/comun:contacto-->
+<section class="tapa"><div class="ancho">
+<p class="migas"><a href="web"><span lang="es">Aplicaciones web</span><span lang="en">Web apps</span></a></p>
+<h1><span lang="es">Este portafolio</span><span lang="en">This portfolio</span></h1>
+<div class="duo">
+<p class="guia" lang="es">El sitio también es un proyecto: HTML, CSS y JavaScript sin frameworks, ambientado en el hotel del juego que estoy desarrollando.</p>
+<p class="guia" lang="en">The site is a project too: HTML, CSS and JavaScript with no frameworks, set in the hotel from the game I’m developing.</p>
+<div class="acciones"><a href="https://github.com/BandiohGames/BandiohGames.github.io" target="_blank" rel="noopener"><span lang="es">Código en GitHub</span><span lang="en">Code on GitHub</span></a></div>
 </div>
+<figure class="tapa-medio figura"><video poster="img/web/sitio_inicio.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="El inicio de arriba abajo: el hotel, los juegos, las aplicaciones, el pixel art, la experiencia, el trabajo con IA y el mapache que gira" data-aria-label-en="The home page from top to bottom: the hotel, the games, the apps, the pixel art, the experience, working with AI and the spinning raccoon"><source src="img/web/sitio_inicio_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/sitio_inicio.mp4" type="video/mp4"></video><figcaption><span lang="es">El inicio, de arriba abajo.</span><span lang="en">The home page, from top to bottom.</span></figcaption></figure>
+<dl class="datos">
+<div><dt><span lang="es">Fecha</span><span lang="en">Date</span></dt><dd><span lang="es">Noviembre de 2026, rediseñado en diciembre</span><span lang="en">November 2026, redesigned in December</span></dd></div>
+<div><dt><span lang="es">Tecnología</span><span lang="en">Tech</span></dt><dd><span lang="es">HTML, CSS y JavaScript sin frameworks, Python</span><span lang="en">Framework-free HTML, CSS and JavaScript, Python</span></dd></div>
+<div><dt><span lang="es">Publicación</span><span lang="en">Hosting</span></dt><dd><span lang="es">GitHub Pages y GitHub Actions</span><span lang="en">GitHub Pages and GitHub Actions</span></dd></div>
+<div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español e inglés</span><span lang="en">Spanish and English</span></dd></div>
+</dl>
+
+</div></section>
+
+<section class="banda capitulo"><div class="ancho con-indice">
+<nav class="indice lateral" style="--partes:6" aria-label="En esta página" data-aria-label-en="On this page"><p><span lang="es">En esta página</span><span lang="en">On this page</span></p>
+<ul>
+<li><a href="#mi-rol"><span lang="es">Mi rol</span><span lang="en">My role</span></a></li>
+<li><a href="#papeles"><span lang="es">Los papeles</span><span lang="en">The wallpapers</span></a></li>
+<li><a href="#filtro"><span lang="es">El filtro de tele</span><span lang="en">The TV filter</span></a></li>
+<li><a href="#mapache"><span lang="es">El mapache</span><span lang="en">The raccoon</span></a></li>
+<li><a href="#cambio"><span lang="es">El cambio</span><span lang="en">The change</span></a></li>
+<li><a href="#tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></a></li>
+</ul></nav>
+<div class="hojas">
+<section class="hoja">
+<h2 id="mi-rol"><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
+<p lang="es">Decidí el diseño y lo programé con Claude Code como asistente. Las escenas, los papeles y los objetos salen de mis propios juegos.</p>
+<p lang="en">I made the design calls and programmed it with Claude Code as an assistant. The scenes, wallpapers and objects come from my own games.</p>
+<p lang="es">Hago juegos, web y pixel art, y las tres cosas se cruzan todo el tiempo. Por eso viven en un solo sitio.</p>
+<p lang="en">I make games, web apps and pixel art, and the three keep crossing over. That’s why they live on one site.</p>
+</section>
+
+<section class="hoja">
+<h2 id="papeles"><span lang="es">Los papeles</span><span lang="en">The wallpapers</span></h2>
+<p lang="es">Cada proyecto tiene su empapelado y su color. Vienen del catálogo de decoración de Your Floor, Sir?, teñidos: el vino del hotel, la madera de REZAGO, el mar de Quila.</p>
+<p lang="en">Each project has its own wallpaper and color. They come from the decoration catalog in Your Floor, Sir?, tinted: the hotel’s burgundy, REZAGO’s wood, Quila’s sea.</p>
+<figure class="figura"><video poster="img/web/sitio_clip_hojas.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Pasan las páginas de seis proyectos, cada una con su papel y su color" data-aria-label-en="Six project pages go by, each with its own wallpaper and color"><source src="img/web/sitio_clip_hojas_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/sitio_clip_hojas.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="hoja">
+<h2 id="filtro"><span lang="es">El filtro de tele</span><span lang="en">The TV filter</span></h2>
+<p lang="es">La portada y los papeles se ven como en un televisor de tubo, y el texto queda limpio. Se apaga en «Efectos», en la barra.</p>
+<p lang="en">The cover and the wallpapers look like they’re on a tube television, while the text stays clean. You can turn it off under “Effects”, in the top bar.</p>
+<figure class="figura"><video poster="img/web/sitio_clip_filtro.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Se abre «Efectos», se apaga el filtro y se vuelve a encender" data-aria-label-en="The Effects menu opens, and the filter is turned off and back on"><source src="img/web/sitio_clip_filtro_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/sitio_clip_filtro.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="hoja">
+<h2 id="mapache"><span lang="es">El mapache</span><span lang="en">The raccoon</span></h2>
+<p lang="es">Es un modelo 3D de mi juego. Lo dibuja un código propio, triángulo por triángulo, y se puede arrastrar. No usa la tarjeta gráfica porque yo navego sin ella, y ahí también tenía que andar bien.</p>
+<p lang="en">It’s a 3D model from my game. My own code draws it, triangle by triangle, and you can drag it. It doesn’t use the graphics card because I browse without one, and it had to run well there too.</p>
+<figure class="figura"><video poster="img/web/sitio_clip_mapache.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="El mapache gira solo y después se arrastra hacia los dos lados" data-aria-label-en="The raccoon spins on its own and is then dragged both ways"><source src="img/web/sitio_clip_mapache_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/sitio_clip_mapache.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="hoja">
+<h2 id="cambio"><span lang="es">El cambio</span><span lang="en">The change</span></h2>
+<p lang="es">Antes todas las páginas compartían un escritorio oscuro, las mismas tarjetas y cuatro tipografías. Se veía el portafolio antes que el trabajo.</p>
+<p lang="en">Every page used to share a dark desk, the same cards and four typefaces. You saw the portfolio before the work.</p>
+<div class="capturas-dos">
+<figure class="captura"><div class="navegador"><img src="img/web/portafolio_antes.webp" width="1440" height="900" alt="La portada anterior: fondo oscuro, un escritorio de madera con fotos y cuatro cajas de cifras" data-alt-en="The previous home page: dark background, a wooden desk with photos and four stat boxes" decoding="async" loading="lazy"></div><figcaption><span lang="es">La portada anterior</span><span lang="en">The previous home page</span></figcaption></figure>
+<figure class="captura"><div class="navegador"><img src="img/web/portada_ahora.webp" width="1440" height="900" alt="La portada actual: mi nombre en la letra del juego sobre el lobby iluminado del hotel" data-alt-en="The current home page: my name in the game’s lettering over the hotel’s lit lobby" decoding="async" loading="lazy"></div><figcaption><span lang="es">La portada de ahora</span><span lang="en">The current one</span></figcaption></figure>
+</div>
+</section>
+
+<section class="hoja">
+<h2 id="tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></h2>
+<p lang="es">Las decisiones y el código, por tema.</p>
+<p lang="en">The decisions and the code, by topic.</p>
+<details class="mas">
+<summary><span lang="es">Qué cambié y por qué</span><span lang="en">What I changed and why</span></summary>
+<div class="antes-despues">
+<h3 class="titulo-cambio"><span lang="es">Una hoja por proyecto</span><span lang="en">A page for each project</span></h3>
+<div><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><span lang="es">Todas las páginas compartían el mismo escritorio oscuro, las mismas tarjetas y cuatro tipografías. Se veía el portafolio antes que el trabajo.</span><span lang="en">Every page shared the same dark desk, the same cards and four typefaces. You saw the portfolio before the work.</span></div>
+<div><h4><span lang="es">Después</span><span lang="en">After</span></h4><span lang="es">Los empapelados salen del catálogo de decoración de mi juego, teñidos con los colores de cada proyecto: el vino del hotel, la madera de REZAGO, el mar de Quila. Las fajas, las fotos con orillo, los botones y el talón del pie también son del catálogo. El papel se apaga donde hay mucho que leer.</span><span lang="en">The wallpapers come from my game’s decoration catalog, tinted with each project’s colors: the hotel’s burgundy, REZAGO’s wood, Quila’s sea. The title strips, the edged photos, the buttons and the order slip in the footer come from the catalog too. The pattern fades where there’s a lot to read.</span></div>
+</div>
+<div class="antes-despues">
+<h3 class="titulo-cambio"><span lang="es">La portada no hace esperar</span><span lang="en">The home page doesn’t make you wait</span></h3>
+<div><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><span lang="es">El sobre de REZAGO se abría bajando, y había que recorrer casi seis pantallas para llegar a lo siguiente.</span><span lang="en">The REZAGO envelope opened as you scrolled, and you had to go through almost six screens to reach whatever came next.</span></div>
+<div><h4><span lang="es">Después</span><span lang="en">After</span></h4><span lang="es">Un paseo lento por cuatro pisos del hotel, grabado del juego, que corre solo detrás del nombre. Primero llega la imagen y el video se baja cuando la página ya cargó, en una versión más chica para celulares.</span><span lang="en">A slow walk through four floors of the hotel, recorded from the game, plays on its own behind the name. The still image comes first and the video downloads once the page has loaded, in a smaller version for phones.</span></div>
+</div>
+<div class="antes-despues">
+<h3 class="titulo-cambio"><span lang="es">Pixel art con los píxeles parejos</span><span lang="en">Pixel art with even pixels</span></h3>
+<div><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><span lang="es">Los dibujos se achicaban al espacio que hubiera: 37 de los 52 quedaban a una escala con decimales, con píxeles de distinto tamaño.</span><span lang="en">Drawings shrank to whatever space there was: 37 of the 52 ended up at a fractional scale, with pixels of different sizes.</span></div>
+<div><h4><span lang="es">Después</span><span lang="en">After</span></h4><span lang="es">Cada dibujo busca el mayor múltiplo entero que cabe, con <code>round()</code> en CSS, así que todos sus píxeles miden lo mismo.</span><span lang="en">Each drawing picks the largest whole multiple that fits, using CSS <code>round()</code>, so all its pixels are the same size.</span></div>
+</div>
+</details>
+<details class="mas">
+<summary><span lang="es">Cómo funciona cada cosa</span><span lang="en">How each thing works</span></summary>
+<ul lang="es">
+<li><b>Los objetos 3D</b>, como el mapache de <a href="./#sobre">Sobre mí</a> o el ascensor de <a href="juegos">Juegos</a>, son modelos de Your Floor, Sir?. Los dibuja un código propio, triángulo a triángulo, sin tarjeta gráfica. Tiemblan como en la PlayStation 1 porque cada vértice cae en un punto entero. Giran solos y se pueden arrastrar.</li>
+<li><b>El filtro de tele</b> muestra los papeles y la portada como un televisor de tubo: líneas, colores que se separan y la portada curva. Se calcula punto por punto en un canvas, sin WebGL. Los textos y las demás fotos quedan limpios. Se apaga en «Efectos», en la barra.</li>
+<li><b>Los papeles</b> los arma un script de Python con los archivos del juego. Cambiar el de un proyecto es editar una línea y volver a correrlo.</li>
+<li><b>La lupa</b> de <a href="rezago">REZAGO</a> copia el shader del juego, punto por punto en un canvas: aumenta al centro, comprime la orilla y separa los colores en el canto.</li>
+<li><b>Las cifras de itch.io</b> se actualizan solas cada día, con GitHub Actions y la API de itch.</li>
+<li><b>Español e inglés</b> en la misma página, sin recargar. Las animaciones se apagan con un botón al pie, y ya vienen apagadas si tu sistema pide menos movimiento.</li>
+</ul>
+<ul lang="en">
+<li><b>The 3D objects</b>, like the raccoon in <a href="./#sobre">About me</a> or the elevator in <a href="juegos">Games</a>, are models from Your Floor, Sir?. My own code draws them triangle by triangle, with no graphics card. They wobble like on the PlayStation 1 because every vertex lands on a whole pixel. They spin on their own and you can drag them.</li>
+<li><b>The TV filter</b> shows the wallpapers and the cover the way a tube television would: scan lines, colors that drift apart and a curved cover. It is computed pixel by pixel on a canvas, without WebGL. The text and the other photos stay clean. You can turn it off under “Effects”, in the top bar.</li>
+<li><b>The wallpapers</b> are put together by a Python script from the game’s files. Changing a project’s wallpaper means editing one line and running it again.</li>
+<li><b>The magnifier</b> in <a href="rezago">REZAGO</a> copies the game’s shader, pixel by pixel on a canvas: it magnifies the center, compresses the rim and splits the colors at the edge.</li>
+<li><b>The itch.io figures</b> update themselves every day, through GitHub Actions and the itch API.</li>
+<li><b>Spanish and English</b> live on the same page, with no reload. A button in the footer turns animations off, and they start off if your system asks for reduced motion.</li>
+</ul>
+</details>
+<details class="mas">
+<summary><span lang="es">El código del 3D</span><span lang="en">The 3D code</span></summary>
+<figure class="codigo">
+<div class="codigo-barra"><b>sitio.js</b><span lang="es">el corazón del dibujante 3D</span><span lang="en">the core of the 3D renderer</span></div>
+<pre><code><span class="c">// cada píxel de la caja del triángulo: ¿está adentro?, ¿tapa a lo que ya había?</span>
+<span class="k">for</span> (<span class="k">var</span> x = izq; x &lt;= der; x++, w1 += ax, w2 += bx) {
+  <span class="k">if</span> (w1 &lt; <span class="n">0</span> || w2 &lt; <span class="n">0</span> || w1 + w2 &gt; <span class="n">1</span>) <span class="k">continue</span>;
+  <span class="k">var</span> z = z0 + w1 * zb + w2 * zd;
+  <span class="k">if</span> (z &lt;= fondo[i + x]) <span class="k">continue</span>;
+  fondo[i + x] = z;
+
+  <span class="c">// la textura del juego, por la luz que se calculó en los vértices, como en la PlayStation 1</span>
+  <span class="k">var</span> t = textura(u0 + w1 * ub + w2 * ud, v0 + w1 * vb + w2 * vd);
+  color[i + x] = mezcla(t, r0 + w1 * rb + w2 * rd);
+}</code></pre>
+<figcaption lang="es">El mapache tiene 2.694 triángulos en un archivo de 69 KB, sin WebGL ni librerías. En mi computador, con la aceleración por hardware apagada, gira a 60 cuadros por segundo. (Fragmento simplificado.)</figcaption>
+<figcaption lang="en">The raccoon is 2,694 triangles in a 69 KB file, with no WebGL or libraries. On my computer, with hardware acceleration off, it spins at 60 frames per second. (Simplified excerpt.)</figcaption>
+</figure>
+</details>
+</section>
+</div>
+</div></section>
+
+<div class="banda cierre"><nav class="sigue ancho" aria-label="Más proyectos" data-aria-label-en="More projects">
+<a class="boton vuelve" href="web"><span lang="es">Volver a Aplicaciones web</span><span lang="en">Back to Web apps</span></a>
+<a class="boton" href="pixel"><span lang="es">Siguiente: Pixel art</span><span lang="en">Next: Pixel art</span></a>
+</nav></div>
+
+</main>
 
 <!--comun:pie-->
-<footer><div class="ancho">© 2026 Esteban Flores Pizarro · bandioh games</div></footer>
+<footer class="pie" id="contacto"><div class="ancho">
+    <div class="escribe"><h2><span lang="es">Escríbeme</span><span lang="en">Email me</span></h2>
+      <a href="mailto:esteban.flores.dio@gmail.com">esteban.flores.dio@gmail.com</a></div>
+    <div class="col">
+      <h2><span lang="es">Currículum en PDF</span><span lang="en">Résumé (PDF)</span></h2>
+      <ul>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Videojuegos.pdf" target="_blank" rel="noopener">Videojuegos</a><a lang="en" href="cv/CV_Esteban_Flores_Game_Developer.pdf" target="_blank" rel="noopener">Games</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Web.pdf" target="_blank" rel="noopener">Web</a><a lang="en" href="cv/CV_Esteban_Flores_Web_Developer.pdf" target="_blank" rel="noopener">Web</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Datos.pdf" target="_blank" rel="noopener">Datos y soporte TI</a><a lang="en" href="cv/CV_Esteban_Flores_Data_IT.pdf" target="_blank" rel="noopener">Data and IT support</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2><span lang="es">En línea</span><span lang="en">Online</span></h2>
+      <ul class="en-dos">
+        <li><a href="https://github.com/BandiohGames" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></li>
+        <li><a href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Esteban Flores</h2>
+      <ul>
+        <li lang="es">Analista Programador titulado de INACAP, en Santiago de Chile.</li>
+        <li lang="en">Higher-level technical degree in programming from INACAP, based in Santiago, Chile.</li>
+        <li><a href="./#sobre"><span lang="es">Sobre mí</span><span lang="en">About me</span></a></li>
+        <li><a href="./#ia"><span lang="es">Cómo trabajo con IA</span><span lang="en">How I work with AI</span></a></li>
+      </ul>
+    </div>
+    <div class="base"><span>© 2026 Esteban Flores Pizarro, bandioh games</span>
+      <span class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></span></div>
+</div></footer>
 <!--/comun:pie-->
-<div id="visor"><img decoding="async" alt=""></div>
+<div id="visor"><img alt=""></div>
 </body>
 </html>

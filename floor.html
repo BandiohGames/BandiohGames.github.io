@@ -1,101 +1,266 @@
 <!doctype html>
-<html lang="es" data-l="es" data-titulo-en="Floor, Sir? · how I'm making it">
+<html lang="es" data-l="es" data-titulo-en="Your Floor, Sir?: how I’m making it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://bandiohgames.github.io/floor">
-<title>Floor, Sir? · cómo lo voy haciendo</title>
-<meta name="description" content="Floor, Sir?: prototipo en 3D de un ascensorista en un hotel de 1928. Sistemas, herramientas, pruebas y qué cambió con los playtests." data-en="Floor, Sir?: a 3D prototype about an elevator operator in a 1928 hotel. Systems, tools, testing and what playtesting changed.">
-<meta property="og:image" content="https://bandiohgames.github.io/img/floor_cabina.jpg">
+<title>Your Floor, Sir?: cómo lo hago</title>
+<meta name="description" content="Your Floor, Sir? es un juego en 3D sobre el ascensorista de un hotel de 1928. Sistemas, herramientas, pruebas y qué cambió al jugarlo." data-en="Your Floor, Sir? is a 3D game about the elevator operator of a 1928 hotel. Systems, tools, testing and what changed by playing it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Floor, Sir?: cómo lo hago">
+<meta property="og:description" content="Your Floor, Sir? es un juego en 3D sobre el ascensorista de un hotel de 1928. Sistemas, herramientas, pruebas y qué cambió al jugarlo.">
+<meta property="og:image" content="https://bandiohgames.github.io/img/og/floor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120a0c">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono_32.png">
 <link rel="apple-touch-icon" href="img/icono_180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=6171b0f0">
-<script src="sitio.js?v=e04ee9ea"></script>
+<link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sitio.css?v=38e41711">
+<script src="sitio.js?v=6c2786b9"></script>
 </head>
-<body class="area-juegos">
+<body class="de-caso">
 
 <!--comun:cabecera-->
-<header><div class="ancho">
-  <a class="marca" href="./"><img class="logo" decoding="async" src="img/marca.png" alt="bandioh games · inicio" data-alt-en="bandioh games · home"></a>
-  <nav>
-    <a href="juegos" class="activo" aria-current="page"><span lang="es">Juegos</span><span lang="en">Games</span></a>
+<a class="saltar-a" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<header class="cab"><div class="ancho">
+  <a class="marca" href="./"><img src="img/mapache_barra.svg" width="64" height="64" alt="Inicio" data-alt-en="Home"><img class="letras" src="img/marca_letras.svg" width="752" height="256" alt="bandioh games" data-alt-en="bandioh games"></a>
+  <a class="yo" href="./" tabindex="-1" aria-label="Esteban Flores, inicio" data-aria-label-en="Esteban Flores, home"><i><b>E</b></i><i><b>S</b></i><i><b>T</b></i><i><b>E</b></i><i><b>B</b></i><i><b>A</b></i><i><b>N</b></i><i><b>F</b></i><i><b>L</b></i><i><b>O</b></i><i><b>R</b></i><i><b>E</b></i><i><b>S</b></i></a>
+  <nav aria-label="Principal" data-aria-label-en="Main">
+    <a href="juegos" aria-current="page"><span lang="es">Juegos</span><span lang="en">Games</span></a>
     <a href="web">Web</a>
     <a href="pixel">Pixel art</a>
-    <a href="#sobre"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
     <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
   </nav>
-  <button class="animaciones" aria-pressed="true" title="Animaciones: sí" data-title-en="Animations: on"><span class="icono-anim" aria-hidden="true"></span><span lang="es">Animaciones</span><span lang="en">Animations</span></button>
-  <button class="idioma" aria-label="Cambiar idioma / Change language"><span lang="es"><b>ES</b> · EN</span><span lang="en">ES · <b>EN</b></span></button>
+  <button class="idioma" type="button"><span lang="es"><span lang="en-US">En<span class="resto">glish</span></span></span><span lang="en"><span lang="es-CL">Es<span class="resto">pañol</span></span></span></button>
+  <details class="efectos"><summary><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 2l5 5 5-5M3 7h18v13H3zM6 10h9v7H6zM18 11h.01M18 14h.01"/></svg><span lang="es">Efectos</span><span lang="en">Effects</span></summary>
+    <div class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></div></details>
 </div></header>
 <!--/comun:cabecera-->
 
-<main class="ancho caso" style="padding-top:44px">
+<main id="contenido" class="p-floor">
 
-<h1 class="mono" style="font-size:40px;line-height:1.1">Floor, Sir?</h1>
-<p class="bajada" style="color:var(--texto-tenue);font-size:19px;margin:10px 0 20px">
-  <span lang="es">Mi segundo juego: un simulador de oficio en 3D, en primera persona y con estética de PlayStation 1. Eres el ascensorista de un hotel en 1928. Todavía es un prototipo, pero ya se juega una semana completa de principio a fin.</span>
-  <span lang="en">My second game: a first-person 3D job simulator with a PlayStation 1 look. You run the elevator of a hotel in 1928. It's still a prototype, but a full week already plays from start to finish.</span>
-</p>
+<section class="tapa"><div class="ancho">
+<p class="migas"><a href="juegos"><span lang="es">Juegos</span><span lang="en">Games</span></a></p>
+<h1>Your Floor, Sir?</h1>
+<div class="duo">
+<p class="guia" lang="es">Manejas a mano el ascensor de un hotel en 1928, y los huéspedes hablan como si no estuvieras. Es mi segundo juego, en 3D y con estética de PlayStation 1, y sigue en desarrollo.</p>
+<p class="guia" lang="en">You run a hotel elevator by hand in 1928, and the guests talk as if you weren’t there. It’s my second game, in 3D with a PlayStation 1 look, and it’s still in development.</p>
+<div class="acciones"><a class="boton" href="https://bandioh-games.itch.io/yourfloorsir" target="_blank" rel="noopener"><span lang="es">Ver en itch.io</span><span lang="en">See it on itch.io</span></a></div>
+</div>
+<div class="tapa-medio"><video src="img/floor_viaje.mp4" poster="img/floor_viaje.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Grabado del juego: se cierra la reja a mano, se empuja la palanca y pasan los pisos" data-aria-label-en="Recorded from the game: the gate closes by hand, the lever goes forward and the floors go by"></video></div>
 
-<dl class="resumen-caso" aria-label="Resumen" data-aria-label-en="Summary">
-  <div><dt><span lang="es">Qué hice</span><span lang="en">What I did</span></dt><dd><span lang="es">La programación y los sistemas (física del ascensor, turnos, historia ramificada) y la dirección de arte; el pixel art de la mano y del primer pasajero es mío.</span><span lang="en">The programming and systems (elevator physics, shifts, branching story) and the art direction; the pixel art of the hand and the first passenger is mine.</span></dd></div>
-  <div><dt><span lang="es">Qué demuestra</span><span lang="en">What it shows</span></dt><dd><span lang="es">Un juego construido para poder probarse: la lógica separada de las escenas, 264 pruebas automatizadas y herramientas propias para auditar la historia.</span><span lang="en">A game built to be tested: logic separated from scenes, 264 automated tests and my own tools to audit the story.</span></dd></div>
-  <div><dt><span lang="es">Resultado</span><span lang="en">Outcome</span></dt><dd><span lang="es">Un prototipo que ya se juega de principio a fin (una semana de 7 turnos). Sigue en desarrollo.</span><span lang="en">A prototype that already plays from start to finish (a 7-shift week). Still in development.</span></dd></div>
+<dl class="datos">
+<div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">En desarrollo, en etapa de pruebas</span><span lang="en">In development, being tested</span></dd></div>
+<div><dt><span lang="es">Desde</span><span lang="en">Since</span></dt><dd><span lang="es">Octubre de 2026</span><span lang="en">October 2026</span></dd></div>
+<div><dt><span lang="es">Plataforma</span><span lang="en">Platform</span></dt><dd>Windows</dd></div>
+<div><dt><span lang="es">Tecnología</span><span lang="en">Tech</span></dt><dd><span lang="es">Godot 4.6, GDScript, shaders propios, Blender</span><span lang="en">Godot 4.6, GDScript, custom shaders, Blender</span></dd></div>
 </dl>
-<dl class="ficha-tecnica">
-  <div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Dirección, diseño, guion y programación (con Claude Code)</span><span lang="en">Direction, design, writing and programming (with Claude Code)</span></dd></div>
-  <div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">Prototipo jugable, en desarrollo</span><span lang="en">Playable prototype, in development</span></dd></div>
-  <div><dt><span lang="es">Desde</span><span lang="en">Since</span></dt><dd><span lang="es">Octubre de 2026</span><span lang="en">October 2026</span></dd></div>
-  <div><dt><span lang="es">Plataforma</span><span lang="en">Platform</span></dt><dd><span lang="es">Windows</span><span lang="en">Windows</span></dd></div>
-  <div><dt><span lang="es">Tecnología</span><span lang="en">Tech</span></dt><dd><span lang="es">Godot 4.6, GDScript, shaders propios</span><span lang="en">Godot 4.6, GDScript, custom shaders</span></dd></div>
-  <div><dt><span lang="es">Pruebas</span><span lang="en">Tests</span></dt><dd><span lang="es">264 automatizadas</span><span lang="en">264 automated</span></dd></div>
-</dl>
+<div class="cifras">
+  <div class="cifra"><b>14</b><span lang="es">noches</span><span lang="en">nights</span></div>
+  <div class="cifra"><b>9</b><span lang="es">finales</span><span lang="en">endings</span></div>
+  <div class="cifra"><b>14</b><span lang="es">pisos, del sótano al 12</span><span lang="en">floors, from the basement to 12</span></div>
+  <div class="cifra"><b>170+</b><span lang="es">pruebas automatizadas</span><span lang="en">automated tests</span></div>
+</div>
+</div></section>
 
-<figure class="figura">
-  <video src="img/floor_cabina.mp4" poster="img/floor_cabina.jpg" muted loop playsinline autoplay preload="metadata" style="width:100%;border-radius:var(--radio);box-shadow:var(--sombra)"></video>
-  <figcaption lang="es">Grabado jugando el prototipo: la manivela, la reja a mano y un pasajero que sube. El arte y los textos todavía son provisorios.</figcaption>
-  <figcaption lang="en">Recorded while playing the prototype: the crank, the hand-pulled gate and a passenger getting on. Art and text are still placeholders.</figcaption>
-</figure>
-
-<h2><span lang="es">La idea</span><span lang="en">The idea</span></h2>
-<p lang="es">Un oficio pequeño y satisfactorio hecho con las manos, en un espacio íntimo donde pasan historias ajenas. Dos placeres que se cruzan: la habilidad de dejar la cabina justo a nivel y la curiosidad por lo que conversan los huéspedes cuando creen que nadie escucha. Todo el juego ocurre dentro del ascensor y en sus alrededores, a lo largo de siete turnos.</p>
-<p lang="en">A small, satisfying job done with your hands, in an intimate space where other people's stories happen. Two pleasures that cross: the skill of stopping the car perfectly level, and the curiosity about what guests say when they think nobody's listening. The whole game takes place in and around the elevator, over seven shifts.</p>
-
-<h2><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
-<p lang="es">Dirección, diseño, guion y dirección de arte, igual que en REZAGO; el pixel art que ya reemplazó a los placeholders (la mano y el primer pasajero) es mío. Programo con Claude Code como asistente: yo decido cómo debe sentirse cada cosa, la pruebo jugando y la mando a rehacer cuando no funciona. La regla del proyecto es que la lógica vive separada de las escenas, así que cada sistema se puede probar solo, sin abrir el juego.</p>
-<p lang="en">Direction, design, writing and art direction, just like REZAGO; the pixel art that has already replaced the placeholders (the hand and the first passenger) is mine. I program with Claude Code as an assistant: I decide how each thing should feel, test it by playing, and send it back when it doesn't work. The project's rule is that logic lives apart from scenes, so every system can be tested on its own without opening the game.</p>
-
-<h2><span lang="es">Sistemas</span><span lang="en">Systems</span></h2>
-<ul lang="es">
-  <li><b>Un ascensor con peso.</b> Manivela de época con muescas y resorte, inercia, frenado y masa que crece con cada pasajero. Al parar se mide el desnivel: a ±2 cm es perfecto y te dan propina; si dejas un escalón, alguien se queja.</li>
-  <li><b>La reja se abre a mano.</b> Agarras el tirador y arrastras. La reja tiene peso: sigue con su inercia al soltarla, la jala un imán al final del recorrido y su sonido cambia con la velocidad. El pestillo solo suelta si estás parado frente a un piso.</li>
-  <li><b>Look de PS1 hecho a medida.</b> El 3D se dibuja a unas 240 líneas en un SubViewport con un shader propio (vértices sobre una grilla, texturas afines, color reducido con tramado), mientras que los textos y la interfaz van a resolución completa para que se lean bien.</li>
-  <li><b>Pasajeros con paciencia propia.</b> Llegan por el pasillo, hacen fila frente a la reja, cruzan hasta su lugar en la cabina y se bajan en su piso. Si los dejas esperando demasiado se cansan y se van, y eso se nota en la boleta del día. Son figuras 2D en pixel art dentro del mundo 3D.</li>
-  <li><b>Historia ramificada en datos.</b> Turnos, pasajeros y diálogos están en JSON. Las respuestas del jugador dejan marcas que cambian lo que se oye después, quién sube y cómo termina la semana. Algunos pasajeros son frágiles: si manejas brusco, sufren.</li>
+<section class="banda capitulo"><div class="ancho con-indice">
+<nav class="indice lateral" style="--partes:9" aria-label="En esta página" data-aria-label-en="On this page"><p><span lang="es">En esta página</span><span lang="en">On this page</span></p>
+<ul>
+<li><a href="#seccion-1"><span lang="es">El hotel</span><span lang="en">The hotel</span></a></li>
+<li><a href="#seccion-2"><span lang="es">Mi rol</span><span lang="en">My role</span></a></li>
+<li><a href="#seccion-3"><span lang="es">Cómo va</span><span lang="en">Where it stands</span></a></li>
+<li><a href="#seccion-4"><span lang="es">Sistemas</span><span lang="en">Systems</span></a></li>
+<li><a href="#seccion-5"><span lang="es">El ascensor</span><span lang="en">The elevator</span></a></li>
+<li><a href="#seccion-6"><span lang="es">Un diálogo</span><span lang="en">A dialogue</span></a></li>
+<li><a href="#seccion-7"><span lang="es">Herramientas</span><span lang="en">Tools</span></a></li>
+<li><a href="#seccion-8"><span lang="es">Cambios</span><span lang="en">Changes</span></a></li>
+<li><a href="#seccion-9"><span lang="es">Aprendizajes</span><span lang="en">Lessons</span></a></li>
+</ul></nav>
+<div class="hojas">
+<section class="hoja">
+<h2 id="seccion-1"><span lang="es">El hotel, piso por piso</span><span lang="en">The hotel, floor by floor</span></h2>
+<p lang="es">El juego se apoya en dos cosas: la habilidad de dejar la cabina justo a nivel y la curiosidad por lo que conversan los huéspedes cuando creen que nadie escucha. El juego dura catorce noches. Entre llamadas se puede recorrer el hotel, de las calderas al invernadero, y arreglar tu cuarto con las propinas.</p>
+<p lang="en">The game rests on two things: the skill of stopping the car perfectly level, and curiosity about what guests say when they think nobody’s listening. The game lasts fourteen nights. Between calls you can walk around the hotel, from the boiler room to the greenhouse, and fix up your room with your tips.</p>
+<ul class="recorrido">
+<li class="activa"><span class="foto"><img src="img/floor_invernadero.webp" width="1600" height="900" alt="Invernadero" data-alt-en="Greenhouse" decoding="async" loading="lazy"></span>
+<div class="piso"><h3><button type="button" aria-expanded="true"><b>12</b><span lang="es">Invernadero</span><span lang="en">Greenhouse</span></button></h3>
+<div class="de-sala"><p lang="es">Está junto a la azotea. Hay parrones, canastas colgantes, una fuente en el muro y la mesa del jardinero.</p>
+<p lang="en">It sits next to the rooftop, with vines, hanging baskets, a wall fountain and the gardener’s table.</p>
+<p class="estado" lang="es"><b>Estado:</b> Construido. Faltan las visitas y poder servirte té.</p>
+<p class="estado" lang="en"><b>Status:</b> Built. Visitors and pouring yourself tea are still to come.</p></div></div></li>
+<li><span class="foto"><img src="img/floor_pasillo.webp" width="1600" height="900" alt="Barbería y salón" data-alt-en="Barbershop and salon" decoding="async" loading="lazy"></span>
+<div class="piso"><h3><button type="button" aria-expanded="false"><b>2</b><span lang="es">Barbería y salón</span><span lang="en">Barbershop and salon</span></button></h3>
+<div class="de-sala"><p lang="es">También está la sala de lectura. Cada piso tiene su propia alfombra; la de hexágonos es la de este.</p>
+<p lang="en">The reading room is here too. Every floor has its own carpet; the hexagons belong to this one.</p>
+<p class="estado" lang="es"><b>Estado:</b> Alfombras y papel mural listos.</p>
+<p class="estado" lang="en"><b>Status:</b> Carpets and wallpaper done.</p></div></div></li>
+<li><span class="foto"><img src="img/floor_lobby.webp" width="1600" height="900" alt="Lobby del Belvedere" data-alt-en="Belvedere lobby" decoding="async" loading="lazy"></span>
+<div class="piso"><h3><button type="button" aria-expanded="false"><b>P</b><span lang="es">Lobby del Belvedere</span><span lang="en">Belvedere lobby</span></button></h3>
+<div class="de-sala"><p lang="es">Recepción, guardarropa y la tienda donde gastas las propinas. Los relojes marcan la hora de varias ciudades en 1928.</p>
+<p lang="en">Reception, cloakroom and the shop where you spend your tips. The clocks show the time in several cities in 1928.</p>
+<p class="estado" lang="es"><b>Estado:</b> Decoración lista. Falta la gente en recepción.</p>
+<p class="estado" lang="en"><b>Status:</b> Decoration done. Reception still needs people.</p></div></div></li>
+<li><span class="foto"><img src="img/floor_calderas.webp" width="1600" height="900" alt="Pasillo del sótano" data-alt-en="Basement hallway" decoding="async" loading="lazy"></span>
+<div class="piso"><h3><button type="button" aria-expanded="false"><b>S</b><span lang="es">Pasillo del sótano</span><span lang="en">Basement hallway</span></button></h3>
+<div class="de-sala"><p lang="es">Por aquí cruzas de tu cuarto a la cabina, con las calderas a un costado. Si salta un fusible, bajas a cambiarlo.</p>
+<p lang="en">You cross it from your room to the elevator, with the boilers off to one side. When a fuse blows, you come down to replace it.</p>
+<p class="estado" lang="es"><b>Estado:</b> Listo.</p>
+<p class="estado" lang="en"><b>Status:</b> Done.</p></div></div></li>
+<li><span class="foto"><img src="img/floor_cuarto_gotico.webp" width="1600" height="900" alt="Tu cuarto" data-alt-en="Your room" decoding="async" loading="lazy"></span>
+<div class="piso"><h3><button type="button" aria-expanded="false"><b>S</b><span lang="es">Tu cuarto</span><span lang="en">Your room</span></button></h3>
+<div class="de-sala"><p lang="es">Aquí despiertas antes de cada turno. Al volver lees la boleta del día y te acuestas.</p>
+<p lang="en">You wake up here before every shift. When you come back, you read the day’s pay slip and go to bed.</p>
+<p class="estado" lang="es"><b>Estado:</b> Ya se decora. Falta poder cambiar los muebles de lugar.</p>
+<p class="estado" lang="en"><b>Status:</b> You can decorate it. Moving the furniture around is next.</p></div></div></li>
+<li><span class="foto"><img src="img/floor_catalogo.webp" width="1600" height="900" alt="Catálogo de muebles" data-alt-en="Furniture catalog" decoding="async" loading="lazy"></span>
+<div class="piso"><h3><button type="button" aria-expanded="false"><b>S</b><span lang="es">Catálogo de muebles</span><span lang="en">Furniture catalog</span></button></h3>
+<div class="de-sala"><p lang="es">Lo pides en la tienda y lo hojeas en tu cuarto, que cambia mientras miras. Hay hasta sombreros para el mapache.</p>
+<p lang="en">You ask for it at the shop and leaf through it in your room, which changes as you look. It even sells hats for the raccoon.</p>
+<p class="estado" lang="es"><b>Estado:</b> Listo, con once páginas.</p>
+<p class="estado" lang="en"><b>Status:</b> Done, with eleven pages.</p></div></div></li>
 </ul>
-<ul lang="en">
-  <li><b>An elevator with weight.</b> A period crank with notches and a spring, inertia, braking, and mass that grows with every passenger. When you stop, the offset is measured: within ±2 cm it's perfect and you get a tip; leave a step and someone complains.</li>
-  <li><b>The gate opens by hand.</b> You grab the handle and drag. The gate has weight: it keeps its momentum when released, a magnet pulls it shut at the end of its travel, and its sound changes with speed. The latch only releases when you're stopped at a floor.</li>
-  <li><b>A custom PS1 look.</b> The 3D renders at about 240 lines in a SubViewport with my own shader (vertex snapping, affine textures, reduced color with dithering), while text and UI stay at full resolution so they're readable.</li>
-  <li><b>Passengers with their own patience.</b> They walk down the hallway, queue at the gate, step in to their spot in the car and get off at their floor. Leave them waiting too long and they give up and leave, which shows up on the day's pay slip. They are 2D pixel-art figures inside the 3D world.</li>
-  <li><b>Branching story as data.</b> Shifts, passengers and dialogue live in JSON. The player's answers leave flags that change what you hear later, who gets on, and how the week ends. Some passengers are fragile: drive roughly and they suffer.</li>
-</ul>
+</section>
 
-<h3 class="subtitulo"><span lang="es">Un diálogo, por dentro</span><span lang="en">A dialogue, from the inside</span></h3>
+<section class="hoja">
+<h2 id="seccion-2"><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
+<div class="partes tres">
+<div class="parte"><h3><span lang="es">Dirección, guion y arte</span><span lang="en">Direction, script and art</span></h3>
+<p lang="es">Me encargo de la dirección, el diseño y el arte. El guion lo trabajo con Claude: propone buena parte, y yo corrijo, cambio y conecto lo que escribe.</p>
+<p lang="en">I handle the direction, design and art. I work on the script with Claude: it drafts a good part, and I correct, change and connect what it writes.</p></div>
+<div class="parte"><h3><span lang="es">Programación</span><span lang="en">Programming</span></h3>
+<p lang="es">Programo con Claude Code como asistente: yo decido cómo debe sentirse cada cosa, la pruebo jugando y la mando a rehacer cuando no funciona.</p>
+<p lang="en">I program with Claude Code as an assistant: I decide how each thing should feel, test it by playing, and send it back when it doesn’t work.</p></div>
+<div class="parte"><h3><span lang="es">Cómo está construido</span><span lang="en">How it’s built</span></h3>
+<p lang="es">Las reglas del juego van separadas de la parte visual. Así, cada sistema se puede probar solo, sin abrir el juego.</p>
+<p lang="en">The game’s rules are kept apart from the visuals. That way, every system can be tested on its own without opening the game.</p></div>
+</div>
+</section>
+
+<section class="hoja">
+<h2 id="seccion-3"><span lang="es">Cómo va</span><span lang="en">Where it stands</span></h2>
+<div class="partes tres">
+<div class="parte"><h3><span lang="es">Hecho</span><span lang="en">Done</span></h3>
+<p lang="es">Las catorce noches están armadas, con el ascensor, los pasajeros, la tienda, el guardado y los finales.</p>
+<p lang="en">All fourteen nights are in place, with the elevator, the passengers, the shop, saving and the endings.</p></div>
+<div class="parte"><h3><span lang="es">Provisorio</span><span lang="en">Placeholder</span></h3>
+<p lang="es">Casi todos los personajes y parte de los textos. Ya dibujé las manos del ascensorista y un personaje, al que le faltan las vistas de lado.</p>
+<p lang="en">Most of the characters and part of the text. I’ve drawn the operator’s hands and one character, whose side views are still to do.</p></div>
+<div class="parte"><h3><span lang="es">Lo que sigue</span><span lang="en">Next</span></h3>
+<p lang="es">Jugar las catorce noches seguidas, probarlo con otras personas y traducirlo al inglés.</p>
+<p lang="en">Playing all fourteen nights in a row, testing it with other people and translating it into English.</p></div>
+</div>
+</section>
+
+<section class="hoja">
+<h2 id="seccion-4"><span lang="es">Sistemas</span><span lang="en">Systems</span></h2>
+<div class="con-objeto">
+<figure class="objeto-caso"><div class="objeto" data-objeto="manivela" tabindex="0" role="application" aria-label="La palanca de latón del ascensor, girando. Con las flechas izquierda y derecha la giras" data-aria-label-en="The elevator’s brass lever, turning. Use the left and right arrow keys to spin it"><img src="img/3d/manivela_quieto.webp" width="280" height="280" alt="" loading="lazy" decoding="async"></div><figcaption><span lang="es">La palanca del ascensor. Arrástrala para girarla.</span><span lang="en">The elevator lever. Drag it to spin it.</span></figcaption></figure>
+<div class="partes">
+<div class="parte"><h3><span lang="es">Un ascensor con peso</span><span lang="en">An elevator with weight</span></h3>
+<p lang="es">La cabina tarda en partir y en frenar, y más si va llena. Si paras a menos de 2 cm del piso, te dan propina. Si dejas un escalón, alguien se queja.</p>
+<p lang="en">The car takes time to start and to stop, and more so when it’s full. Stop within 2 cm of the floor and you get a tip. Leave a step and someone complains.</p></div>
+<div class="parte"><h3><span lang="es">La reja se abre a mano</span><span lang="en">The gate opens by hand</span></h3>
+<p lang="es">Agarras el tirador y arrastras. La reja sigue con su impulso cuando la sueltas, y suena distinto según la velocidad. Solo se abre si estás parado frente a un piso.</p>
+<p lang="en">You grab the handle and drag. The gate keeps its momentum when you let go, and sounds different depending on its speed. It only opens when you’re stopped at a floor.</p></div>
+<div class="parte"><h3><span lang="es">Imagen de PlayStation 1</span><span lang="en">A PlayStation 1 look</span></h3>
+<p lang="es">El 3D se dibuja en baja resolución y un shader propio imita los defectos de la consola: vértices que tiemblan, texturas que se deforman y pocos colores. Los textos sí van nítidos.</p>
+<p lang="en">The 3D renders at low resolution, and my own shader imitates the console’s flaws: wobbling vertices, warping textures and few colors. The text stays sharp.</p></div>
+<div class="parte"><h3><span lang="es">Pasajeros sin paciencia</span><span lang="en">Impatient passengers</span></h3>
+<p lang="es">Llegan por el pasillo, hacen fila, suben y se bajan en su piso. Si esperan demasiado se van, y lo ves en la boleta del día. Algunos son frágiles y sufren si manejas brusco.</p>
+<p lang="en">They walk down the hallway, queue, get on and get off at their floor. If they wait too long they leave, and you see it on the day’s pay slip. Some are fragile and suffer if you drive roughly.</p></div>
+</div>
+</div>
+</section>
+
+<section class="hoja">
+<h2 id="seccion-5"><span lang="es">El ascensor, por dentro</span><span lang="en">The elevator, from the inside</span></h2>
+<div class="con-codigo">
+<div><div class="parte"><h3><span lang="es">La física</span><span lang="en">The physics</span></h3>
+<p lang="es">No uso la física de Godot: la calculo a mano para controlar cómo se siente. La palanca pide una velocidad y la cabina la alcanza de a poco. Cada pasajero suma peso, así que llena cuesta más frenarla.</p>
+<p lang="en">I don’t use Godot’s physics: I calculate it by hand to control how it feels. The lever asks for a speed and the car gets there gradually. Each passenger adds weight, so a full car is harder to stop.</p></div></div>
 <figure class="codigo">
-  <div class="codigo-barra"><b>turno_1.json</b><span lang="es">datos · una conversación con una decisión</span><span lang="en">data · a conversation with a choice</span></div>
+<div class="codigo-barra"><b>ascensor.gd</b><span lang="es">Godot, un paso de la física (abreviado)</span><span lang="en">Godot, one physics step (shortened)</span></div>
+<pre tabindex="0"><code><span class="k">func</span> velocidad_objetivo() -&gt; <span class="k">float</span>:
+    <span class="k">var</span> m := absf(palanca)
+    <span class="k">if</span> m &lt;= ZONA_MUERTA:
+        <span class="k">return</span> <span class="n">0.0</span>
+    <span class="k">var</span> t := (m - ZONA_MUERTA) / (<span class="n">1.0</span> - ZONA_MUERTA)
+    <span class="k">return</span> signf(palanca) * V_MAX * factor_velocidad * t * t
+
+<span class="k">func</span> masa() -&gt; <span class="k">float</span>:
+    <span class="k">var</span> m := <span class="n">1.0</span> + PESO_POR_PASAJERO * pasajeros
+    <span class="k">if</span> pasajeros &gt; CAPACIDAD:
+        m += SOBRECARGA
+    <span class="k">return</span> m
+
+<span class="k">func</span> avanzar(dt: <span class="k">float</span>) -&gt; <span class="k">void</span>:
+    <span class="k">var</span> objetivo := velocidad_objetivo()
+    <span class="k">var</span> a: <span class="k">float</span>
+    <span class="k">if</span> absf(objetivo) &gt; absf(v) <span class="k">and</span> objetivo * v &gt;= <span class="n">0.0</span>:
+        a = ACEL
+    <span class="k">elif</span> objetivo * v &lt; <span class="n">0.0</span>:
+        a = FRENO      <span class="c"># la palanca en sentido contrario</span>
+    <span class="k">else</span>:
+        a = DESACEL
+    a /= masa()
+    v += clampf(objetivo - v, -a * dt, a * dt)
+    y += v * dt</code></pre>
+</figure>
+</div>
+<div class="con-codigo">
+<div><div class="parte"><h3><span lang="es">Una ayuda que se compra</span><span lang="en">Help you can buy</span></h3>
+<p lang="es">La lata de grasa es una mejora de la tienda. Si llegas lento y sueltas la palanca cerca del piso, la cabina se acomoda sola a nivel. Si llegas rápido, fallas igual.</p>
+<p lang="en">The can of grease is an upgrade from the shop. Come in slowly, let go of the lever near the floor, and the car settles level on its own. Come in fast and you still miss.</p></div></div>
+<figure class="codigo">
+<div class="codigo-barra"><b>ascensor.gd</b><span lang="es">Godot, la mejora «grasa»: posarse a nivel</span><span lang="en">Godot, the “grease” upgrade: settling level</span></div>
+<pre tabindex="0"><code><span class="c">## Rueda con lo que trae y frena justo para quedar a nivel, con suavidad.</span>
+<span class="k">func</span> _posarse(dt: <span class="k">float</span>) -&gt; <span class="k">void</span>:
+    <span class="k">var</span> piso := altura_piso(piso_mas_cercano())
+    <span class="k">var</span> falta := piso - y
+    <span class="k">var</span> hacia := signf(falta)
+    <span class="k">var</span> meta := maxf(minf(absf(v), sqrt(<span class="n">1.8</span> * POSA_FRENO * absf(falta))), <span class="n">0.04</span>)
+    v = move_toward(v, hacia * meta, POSA_FRENO * dt)
+    <span class="k">var</span> antes := y
+    y += v * dt
+    <span class="k">if</span> (antes - piso) * (y - piso) &lt;= <span class="n">0.0</span>:   <span class="c"># llegó al piso</span>
+        posando = <span class="k">false</span>
+        <span class="k">if</span> absf(v) &lt;= <span class="n">0.1</span>:
+            y = piso
+            v = <span class="n">0.0</span>
+            posada.emit()</code></pre>
+</figure>
+</div>
+</section>
+
+<section class="hoja">
+<h2 id="seccion-6"><span lang="es">Un diálogo, por dentro</span><span lang="en">A dialogue, from the inside</span></h2>
+<div class="con-codigo">
+<div><div class="parte"><h3><span lang="es">Cada respuesta deja una marca</span><span lang="en">Every answer leaves a flag</span></h3>
+<p lang="es">Los diálogos son archivos de datos, separados del código. Cuando respondes, el juego guarda una marca para recordarlo. Aquí, preguntar «¿Puedo verlo?» deja una, y elogiarlo o quedarte callado deja otra.</p>
+<p lang="en">Dialogue lives in data files, separate from the code. When you answer, the game saves a flag to remember it. Here, asking “¿Puedo verlo?” (Can I see it?) leaves one, and praising him or staying silent leaves another.</p></div></div>
+<figure class="codigo">
+  <div class="codigo-barra"><b>turno_1.json</b><span lang="es">datos, una conversación con una decisión (abreviada)</span><span lang="en">data, a conversation with a choice (shortened)</span></div>
   <pre><code>{ <span class="s">"id"</span>: <span class="s">"d1_ferrer"</span>, <span class="s">"requiere"</span>: [<span class="s">"ferrer"</span>],
   <span class="s">"lineas"</span>: [
-    { <span class="s">"quien"</span>: <span class="s">"ferrer"</span>, <span class="s">"texto"</span>: <span class="s">"Si oye un pío durante el viaje, no se asuste."</span>,
+    { <span class="s">"quien"</span>: <span class="s">"ferrer"</span>, <span class="s">"texto"</span>: <span class="s">"Le gusta que le hablen, hijito. Dígale algo."</span>,
       <span class="s">"elige"</span>: [
-        { <span class="s">"texto"</span>: <span class="s">"Me alegra, señora."</span>,      <span class="s">"marca"</span>: <span class="s">"ferrer_amable"</span> },
-        { <span class="s">"texto"</span>: <span class="s">"¿Puedo ver al canario?"</span>, <span class="s">"marca"</span>: <span class="s">"ferrer_pide"</span> } ],
+        { <span class="s">"texto"</span>: <span class="s">"¿Puedo verlo?"</span>,               <span class="s">"marca"</span>: <span class="s">"ferrer_pide"</span> },
+        { <span class="s">"texto"</span>: <span class="s">"Canta muy bien, don Plácido."</span>, <span class="s">"marca"</span>: <span class="s">"ferrer_amable"</span> } ],
       <span class="s">"silencio"</span>: { <span class="s">"marca"</span>: <span class="s">"ferrer_amable"</span> } } ] }</code></pre>
 </figure>
+</div>
+<div class="con-codigo">
+<div><div class="parte"><h3><span lang="es">Las marcas deciden qué pasa después</span><span lang="en">Flags decide what happens next</span></h3>
+<p lang="es">Una conversación o un pasajero puede pedir ciertas marcas, y solo aparece si las tienes. Esta función lo decide en toda la historia. Va simplificada.</p>
+<p lang="en">A conversation or a passenger can require certain flags, and only shows up if you have them. This function decides it for the whole story. It’s simplified here.</p></div></div>
 <figure class="codigo">
-  <div class="codigo-barra"><b>turno.gd</b><span lang="es">Godot · ¿se cumple esta condición?</span><span lang="en">Godot · is this condition met?</span></div>
+  <div class="codigo-barra"><b>turno.gd</b><span lang="es">Godot, ¿se cumple esta condición?</span><span lang="en">Godot, is this condition met?</span></div>
   <pre><code><span class="c">## "si": ["a", "!b"] → solo si la marca a existe y la b no.</span>
 <span class="k">static func</span> cumple(condicion: <span class="k">Variant</span>, marcas: <span class="k">Dictionary</span>) -&gt; bool:
     <span class="k">if</span> condicion == <span class="k">null</span>:
@@ -109,131 +274,175 @@
         <span class="k">elif not</span> marcas.has(texto):
             <span class="k">return false</span>
     <span class="k">return true</span></code></pre>
-  <figcaption lang="es">El guion no toca el código. Una línea con <i>elige</i> abre opciones; cada respuesta deja una marca, y si no contestas a tiempo, el silencio también cuenta. Días después, una conversación o un viaje con <i>"si"</i> solo aparece si esas marcas existen. Con una función de diez líneas se arma toda la ramificación.</figcaption>
-  <figcaption lang="en">The script never touches code. A line with <i>elige</i> (choose) opens options; each answer leaves a flag, and if you don't answer in time, silence counts too. Days later, a conversation or a trip with <i>"si"</i> (if) only appears when those flags exist. A ten-line function drives the whole branching.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="hoja">
+<h2 id="seccion-7"><span lang="es">Herramientas para no perderme</span><span lang="en">Tools to keep it under control</span></h2>
+<p lang="es">Con decenas de decisiones, no puedo revisar la historia jugándola entera cada vez. Por eso hice herramientas que lo hacen por mí.</p>
+<p lang="en">With dozens of choices, I can’t check the story by replaying all of it every time. So I built tools that do it for me.</p>
+<div class="partes tres">
+<div class="parte"><h3><span lang="es">Panel de pruebas</span><span lang="en">Test panel</span></h3>
+<p lang="es">Salto a cualquier noche con las decisiones que quiera, busco un diálogo o lanzo un final. Se guarda aparte, sin tocar la partida real.</p>
+<p lang="en">I jump to any night with any choices I want, look up a dialogue or trigger an ending. It saves separately, without touching the real game.</p></div>
+<div class="parte"><h3><span lang="es">Auditor de la historia</span><span lang="en">Story auditor</span></h3>
+<p lang="es">Lee toda la historia y avisa de lo que está roto o no sirve. La primera vez encontró que <b>57 de 91 decisiones no cambiaban nada</b>. Las corregí todas.</p>
+<p lang="en">It reads the whole story and reports what’s broken or useless. The first time, it found that <b>57 of 91 choices changed nothing</b>. I fixed them all.</p></div>
+<div class="parte"><h3><span lang="es">Pruebas automáticas</span><span lang="en">Automated tests</span></h3>
+<p lang="es">Son más de 170. Entre ellas, un <b>jugador automático</b> juega cada turno y confirma que se puede completar.</p>
+<p lang="en">There are over 170. Among them, a <b>bot player</b> plays every shift and confirms it can be completed.</p></div>
+</div>
+<div class="con-codigo">
+<div><div class="parte"><h3><span lang="es">Así busca errores el auditor</span><span lang="en">How the auditor finds errors</span></h3>
+<p lang="es">Este trozo revisa cada marca: avisa si una conversación pide una que nadie deja o que recién aparece más adelante, y separa las que no se usan nunca.</p>
+<p lang="en">This part checks every flag: it warns when a conversation asks for one that nothing leaves or that only appears later on, and sets aside the ones that are never used.</p></div></div>
+<figure class="codigo">
+<div class="codigo-barra"><b>auditor.gd</b><span lang="es">Godot, parte del informe (abreviado)</span><span lang="en">Godot, part of the report (shortened)</span></div>
+<pre tabindex="0"><code><span class="k">for</span> m <span class="k">in</span> idx:
+    <span class="k">if</span> idx[m][<span class="s">"pone"</span>].is_empty():
+        huerfanas.append(m)
+    <span class="k">elif</span> idx[m][<span class="s">"lee"</span>].is_empty():
+        decorativas.append(m)
+<span class="k">for</span> m <span class="k">in</span> huerfanas:
+    r.append(<span class="s">"ERROR  la marca «%s» se lee pero nadie la pone."</span> % m)
+
+<span class="c"># Marcas que se leen antes de que ocurran.</span>
+<span class="k">for</span> c <span class="k">in</span> conversaciones():
+    <span class="k">for</span> m <span class="k">in</span> c[<span class="s">"lee"</span>]:
+        <span class="k">if</span> idx.has(m) <span class="k">and</span> <span class="k">not</span> idx[m][<span class="s">"pone"</span>].is_empty():
+            <span class="k">var</span> primero := <span class="n">99</span>
+            <span class="k">for</span> d <span class="k">in</span> idx[m][<span class="s">"pone"</span>]:
+                primero = mini(primero, <span class="k">int</span>(str(d).split(<span class="s">" "</span>)[<span class="n">1</span>]))
+            <span class="k">if</span> primero &gt; c[<span class="s">"dia"</span>]:
+                r.append(<span class="s">"ERROR  %s (día %d) lee «%s», que recién se pone el día %d."</span> % [
+                    c[<span class="s">"id"</span>], c[<span class="s">"dia"</span>], m, primero])</code></pre>
+</figure>
+</div>
+<div class="con-codigo">
+<div><div class="parte"><h3><span lang="es">Una prueba que maneja sola</span><span lang="en">A test that drives on its own</span></h3>
+<p lang="es">Lleva la cabina a tres pisos y comprueba que se puede parar a menos de 2 cm. Si un cambio mío lo vuelve imposible, la prueba falla y me entero.</p>
+<p lang="en">It takes the car to three floors and checks that stopping within 2 cm is possible. If one of my changes makes it impossible, the test fails and I find out.</p></div></div>
+<figure class="codigo">
+<div class="codigo-barra"><b>run_tests.gd</b><span lang="es">Godot, una prueba que maneja el ascensor (abreviada)</span><span lang="en">Godot, a test that drives the elevator (shortened)</span></div>
+<pre tabindex="0"><code><span class="c">## Un «jugador» automático: demuestra que el ±2 cm se puede lograr.</span>
+<span class="k">func</span> prueba_nivelacion_alcanzable() -&gt; <span class="k">void</span>:
+    <span class="k">for</span> destino <span class="k">in</span> [<span class="n">3</span>, <span class="n">9</span>, <span class="n">1</span>]:
+        <span class="k">var</span> a := <span class="k">Ascensor</span>.new()
+        <span class="k">var</span> meta := <span class="k">Ascensor</span>.altura_piso(destino)
+        <span class="k">var</span> t := <span class="n">0.0</span>
+        <span class="k">while</span> t &lt; <span class="n">40.0</span>:
+            <span class="k">var</span> falta := meta - a.y
+            <span class="k">var</span> v_deseada := clampf(falta * <span class="n">1.2</span>, -<span class="k">Ascensor</span>.V_MAX, <span class="k">Ascensor</span>.V_MAX)
+            <span class="k">var</span> tope := sqrt(<span class="n">2.0</span> * <span class="k">Ascensor</span>.DESACEL * <span class="n">0.7</span> * absf(falta))
+            v_deseada = signf(v_deseada) * minf(absf(v_deseada), tope)
+            <span class="k">var</span> t_ratio := sqrt(absf(v_deseada) / <span class="k">Ascensor</span>.V_MAX)
+            a.palanca = <span class="n">0.0</span> <span class="k">if</span> absf(v_deseada) &lt; <span class="n">0.002</span> <span class="k">else</span> signf(v_deseada) * (
+                <span class="k">Ascensor</span>.ZONA_MUERTA + (<span class="n">1.0</span> - <span class="k">Ascensor</span>.ZONA_MUERTA) * t_ratio)
+            a.avanzar(DT)
+            t += DT
+            <span class="k">if</span> absf(falta) &lt; <span class="n">0.01</span> <span class="k">and</span> absf(a.v) &lt; <span class="n">0.02</span>:
+                <span class="k">break</span>
+        ok(absf(a.desnivel()) &lt;= <span class="k">Ascensor</span>.PERFECTO,
+            <span class="s">"un jugador preciso nivela perfecto en el piso %d"</span> % destino)</code></pre>
+</figure>
+</div>
+<div class="con-codigo">
+<div><div class="parte"><h3><span lang="es">Guías para la IA</span><span lang="en">Guides for the AI</span></h3>
+<p lang="es">Claude Code lee nueve guías antes de tocar el juego. Guardan lo que aprobé, lo que rechacé y por qué, para no corregir lo mismo dos veces. Esta regla evita que dos superficies casi pegadas parpadeen en pantalla:</p>
+<p lang="en">Claude Code reads nine guides before touching the game. They record what I approved, what I rejected and why, so I don’t correct the same thing twice. This rule keeps two nearly touching surfaces from flickering on screen:</p></div></div>
+<figure class="codigo" id="guia">
+<div class="codigo-barra"><b>sin-parpadeos/SKILL.md</b><span lang="es">la primera regla de la guía</span><span lang="en">the guide’s first rule, translated</span></div>
+<pre class="prosa" lang="es"><code>1. Nunca a ras ni a 1-2 mm. Piezas CHICAS (molduras de un panel, un cabezal sobre la jamba, una placa) sobresalen ≥ 4 mm. Caras GRANDES (&gt; 0,02 m²: relieves de paneles, vidrios sobre una caja, franjas, discos) ≥ 1 cm (≥ 8 mm sobre curvas o inclinadas, medido A SU ALTURA). O se mete dentro de la otra.</code></pre>
+<pre class="prosa" lang="en"><code>1. Never flush, never 1-2 mm apart. SMALL parts (panel moldings, a header over the jamb, a plate) stick out ≥ 4 mm. LARGE faces (&gt; 0.02 m²: raised panels, glass over a box, stripes, discs) ≥ 1 cm (≥ 8 mm on curved or sloped ones, measured AT THEIR HEIGHT). Or one part goes inside the other.</code></pre>
 </figure>
 
-<h2><span lang="es">Herramientas para no perderme</span><span lang="en">Tools to keep it under control</span></h2>
-<p lang="es">Una historia con decenas de decisiones es imposible de revisar jugando a mano cada vez. Por eso el juego trae herramientas internas, solo en las builds de prueba:</p>
-<p lang="en">A story with dozens of choices can't be checked by replaying it by hand every time. So the game has internal tools, only in test builds:</p>
-<ul lang="es">
-  <li><b>Panel F2.</b> Saltar a cualquier día con las marcas que quiera, buscar cualquier diálogo y verlo con sus opciones, editar marcas en vivo y lanzar cualquier final. Lo que se prueba ahí se guarda aparte, así nunca pisa la partida real.</li>
-  <li><b>Auditor de la historia.</b> Revisa todos los turnos y avisa de marcas que nadie lee, pistas imposibles de conseguir y pasajeros que nunca aparecen. La primera vez encontró que <b>57 de 91 decisiones no cambiaban nada</b>. Hoy están en 0: cada respuesta tiene una consecuencia.</li>
-  <li><b>264 pruebas automatizadas</b> de la física, los turnos, los diálogos, el guardado y las escenas, más un <b>jugador automático</b> que juega cada turno nivelando perfecto. Así mido la dificultad con datos y no a ojo.</li>
-</ul>
-<ul lang="en">
-  <li><b>F2 panel.</b> Jump to any day with any flags, search any line of dialogue and see its options, edit flags live and trigger any ending. Everything tested there is saved separately, so it never overwrites the real save.</li>
-  <li><b>Story auditor.</b> It scans every shift and flags choices nobody reads, clues that can't be obtained and passengers who never show up. The first time, it found that <b>57 of 91 choices changed nothing</b>. Now it's 0: every answer has a consequence.</li>
-  <li><b>264 automated tests</b> covering physics, shifts, dialogue, saving and scenes, plus a <b>bot player</b> that plays each shift with perfect leveling. That way I measure difficulty with data, not by feel.</li>
-</ul>
-
-<div class="cifras" style="margin:20px 0 0">
-  <div class="cifra"><b>264</b><span lang="es">pruebas automatizadas</span><span lang="en">automated tests</span></div>
-  <div class="cifra"><b>7</b><span lang="es">turnos de 7 a 11 minutos</span><span lang="en">shifts of 7 to 11 minutes</span></div>
-  <div class="cifra"><b>0</b><span lang="es">decisiones sin consecuencia</span><span lang="en">choices without consequences</span></div>
-  <div class="cifra"><b>14</b><span lang="es">pisos, todos recorribles</span><span lang="en">floors, all reachable</span></div>
 </div>
+</section>
 
-<h2><span lang="es">Qué cambió con los playtests</span><span lang="en">What playtesting changed</span></h2>
-<p lang="es">Como en REZAGO: juego, anoto dónde me trabo o me aburro, ordeno eso en problemas y decisiones, y recién después se toca el código.</p>
-<p lang="en">Same as REZAGO: play, write down where I get stuck or bored, sort it into problems and decisions, and only then touch the code.</p>
-
-<div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">1. No se sabía dónde parar</span><span lang="en">1. You couldn't tell where to stop</span></div>
-  <div><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><span lang="es">El único indicador estaba sobre la puerta, y desde el asiento no se notaba si la cabina iba llegando a un piso.</span><span lang="en">The only indicator was above the door, and from the seat you couldn't tell when the car was reaching a floor.</span></div>
-  <div><h4><span lang="es">Después</span><span lang="en">After</span></h4><span lang="es">Marcas de nivel pintadas en el hueco, como en los ascensores de la época, con una raya de aviso un metro antes. Ahora se nivela mirando por la reja.</span><span lang="en">Level marks painted in the shaft, like period elevators had, with a warning line one meter before. Now you level by looking through the gate.</span></div>
+<section class="hoja">
+<h2 id="seccion-8"><span lang="es">Qué cambió al jugarlo</span><span lang="en">What changed by playing it</span></h2>
+<p lang="es">Juego, anoto dónde me trabo o me aburro, y con eso decido qué cambiar. Estos cuatro cambios salieron de ahí.</p>
+<p lang="en">I play, write down where I get stuck or bored, and use that to decide what to change. These four changes came from it.</p>
+<div class="con-objeto derecha">
+<div class="cambios">
+<div class="cambio"><h3><span lang="es">Saber dónde parar</span><span lang="en">Knowing where to stop</span></h3>
+<div class="antes"><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><p lang="es">El único indicador estaba sobre la puerta. Desde el asiento no se notaba que venía un piso.</p><p lang="en">The only indicator was above the door. From the seat you couldn’t tell a floor was coming.</p></div>
+<div class="ahora"><h4><span lang="es">Ahora</span><span lang="en">Now</span></h4><p lang="es">Hay marcas pintadas en el hueco del ascensor, con una raya de aviso un metro antes. Las ves por la reja.</p><p lang="en">There are marks painted in the elevator shaft, with a warning line one meter before. You see them through the gate.</p></div></div>
+<div class="cambio"><h3><span lang="es">La primera noche</span><span lang="en">The first night</span></h3>
+<div class="antes"><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><p lang="es">Te llamaban de todos los pisos casi a la vez, cuando recién aprendías a usar la palanca.</p><p lang="en">Every floor called almost at once, when you were only just learning the lever.</p></div>
+<div class="ahora"><h4><span lang="es">Ahora</span><span lang="en">Now</span></h4><p lang="es">Es para aprender: las llamadas llegan espaciadas y te dicen el piso en voz alta. Después se pone más difícil.</p><p lang="en">It’s for learning: calls come spaced out and floors are said out loud. It gets harder after that.</p></div></div>
+<div class="cambio"><h3><span lang="es">Las mejoras de la tienda</span><span lang="en">The shop’s upgrades</span></h3>
+<div class="antes"><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><p lang="es">Con las propinas del primer día comprabas todo, y ninguna mejora se notaba.</p><p lang="en">The first day’s tips bought everything, and no upgrade felt noticeable.</p></div>
+<div class="ahora"><h4><span lang="es">Ahora</span><span lang="en">Now</span></h4><p lang="es">No alcanza para todo, así que eliges. Y se notan: frenas más fuerte o ves el pasillo con la reja cerrada.</p><p lang="en">You can’t afford everything, so you choose. And you feel them: stronger brakes, or seeing the hallway with the gate shut.</p></div></div>
+<div class="cambio"><h3><span lang="es">La historia</span><span lang="en">The story</span></h3>
+<div class="antes"><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><p lang="es">Había un solo misterio, y tus respuestas no cambiaban nada.</p><p lang="en">There was a single mystery, and your answers changed nothing.</p></div>
+<div class="ahora"><h4><span lang="es">Ahora</span><span lang="en">Now</span></h4><p lang="es">Se cruzan varias historias. Lo que les pasa a los pasajeros y el final dependen de cómo manejas y qué respondes.</p><p lang="en">Several stories cross. What happens to the passengers, and the ending, depend on how you drive and what you answer.</p></div></div>
 </div>
-<div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">2. El primer turno desesperaba</span><span lang="en">2. The first shift was overwhelming</span></div>
-  <div><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><span lang="es">Todas las luces del tablero se encendían casi a la vez, justo cuando todavía estabas aprendiendo a usar la manivela.</span><span lang="en">Every light on the call board came on almost at once, right while you were still learning the crank.</span></div>
-  <div><h4><span lang="es">Después</span><span lang="en">After</span></h4><span lang="es">El lunes es un turno de aprendizaje, con llamadas espaciadas y pisos dichos en voz alta. La dificultad sube día a día, y el jugador automático confirma que cada turno se puede completar.</span><span lang="en">Monday is a learning shift, with spaced-out calls and floors said out loud. Difficulty rises day by day, and the bot player confirms every shift can be completed.</span></div>
+<figure class="objeto-caso"><div class="objeto" data-objeto="moai" tabindex="0" role="application" aria-label="El moai de la tienda, girando. Con las flechas izquierda y derecha lo giras" data-aria-label-en="The shop’s moai, turning. Use the left and right arrow keys to spin it"><img src="img/3d/moai_quieto.webp" width="280" height="280" alt="" loading="lazy" decoding="async"></div><figcaption><span lang="es">El moai de la tienda da calma una vez por noche.</span><span lang="en">The shop’s moai grants calm once a night.</span></figcaption></figure>
 </div>
-<div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">3. Las mejoras no pesaban</span><span lang="en">3. Upgrades didn't matter</span></div>
-  <div><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><span lang="es">Con las propinas del primer día alcanzaba para comprar toda la tienda, y ninguna mejora se notaba al jugar.</span><span lang="en">The first day's tips were enough to buy the whole shop, and no upgrade felt noticeable.</span></div>
-  <div><h4><span lang="es">Después</span><span lang="en">After</span></h4><span lang="es">Turnos más largos, precios pensados para una semana completa (no alcanza para todo, hay que elegir) y mejoras que cambian cómo juegas: frenar más fuerte, ver el pasillo con la reja cerrada.</span><span lang="en">Longer shifts, prices balanced for a full week (you can't afford everything, so you choose), and upgrades that change how you play: stronger brakes, seeing the hallway with the gate shut.</span></div>
+</section>
+
+<section class="hoja">
+<h2 id="seccion-9"><span lang="es">Qué estoy aprendiendo</span><span lang="en">What I’m learning</span></h2>
+<div class="partes tres">
+<div class="parte"><h3><span lang="es">El 3D trae otros problemas</span><span lang="en">3D brings other problems</span></h3>
+<p lang="es">La mitad del trabajo fue lograr que nada parpadeara y que la cámara no mareara.</p>
+<p lang="en">Half the work was keeping things from flickering and the camera from causing motion sickness.</p></div>
+<div class="parte"><h3><span lang="es">Las herramientas, temprano</span><span lang="en">Tools, early on</span></h3>
+<p lang="es">Sin el auditor no habría notado que la mayoría de las decisiones no cambiaba nada.</p>
+<p lang="en">Without the auditor I wouldn’t have noticed that most choices changed nothing.</p></div>
+<div class="parte"><h3><span lang="es">Las sensaciones se prueban</span><span lang="en">Feel has to be tested</span></h3>
+<p lang="es">El peso de la reja o el resorte de la palanca se ajustan jugando, no en el papel.</p>
+<p lang="en">The gate’s weight and the lever’s spring are tuned by playing, not on paper.</p></div>
 </div>
-<div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">4. La historia era corta y lineal</span><span lang="en">4. The story was short and linear</span></div>
-  <div><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><span lang="es">Un solo misterio, y lo que contestabas no cambiaba nada.</span><span lang="en">A single mystery, and nothing you answered changed anything.</span></div>
-  <div><h4><span lang="es">Después</span><span lang="en">After</span></h4><span lang="es">Varios hilos que se cruzan, pasajeros cuyo destino depende de cómo manejas y de lo que respondes, y varios finales. Para eso nacieron las marcas, las condiciones y el auditor.</span><span lang="en">Several threads that cross, passengers whose fate depends on how you drive and what you say, and multiple endings. That's why flags, conditions and the auditor were built.</span></div>
+</section>
 </div>
+</div></section>
 
-<h2><span lang="es">Dónde está hoy</span><span lang="en">Where it is today</span></h2>
-<ul lang="es">
-  <li><b>Hecho:</b> la semana completa se juega de principio a fin, con la física del ascensor, la reja, los pasajeros que caminan, la tienda, el guardado, los finales y las herramientas de prueba.</li>
-  <li><b>Provisorio:</b> casi todo el arte y los textos. Ahora voy reemplazando las piezas con mi propio pixel art (la mano en primera persona y el primer pasajero ya son míos) y reescribiendo el guion.</li>
-  <li><b>Sigue:</b> sprites de todos los pasajeros, sonido final y una ronda de playtests con otras personas.</li>
-</ul>
-<ul lang="en">
-  <li><b>Done:</b> the full week plays start to finish, with the elevator physics, the gate, walking passengers, the shop, saving, the endings and the test tools.</li>
-  <li><b>Placeholder:</b> most of the art and text. I'm now replacing pieces with my own pixel art (the first-person hand and the first passenger are already mine) and rewriting the script.</li>
-  <li><b>Next:</b> sprites for every passenger, final sound, and a round of playtests with other people.</li>
-</ul>
+<div class="banda cierre"><nav class="sigue ancho" aria-label="Más proyectos" data-aria-label-en="More projects">
+<a class="boton vuelve" href="juegos"><span lang="es">Volver a Juegos</span><span lang="en">Back to Games</span></a>
+<a class="boton" href="rezago"><span lang="es">Siguiente: REZAGO</span><span lang="en">Next: REZAGO</span></a>
+</nav></div>
 
-<h2><span lang="es">Qué estoy aprendiendo</span><span lang="en">What I'm learning</span></h2>
-<ul lang="es">
-  <li>Pasar de 2D a 3D cambia los problemas: la mitad del trabajo fue que nada parpadeara y que la cámara no mareara.</li>
-  <li>Una historia ramificada necesita herramientas desde temprano. Sin el auditor no habría notado que la mayoría de las decisiones eran decorativas.</li>
-  <li>La sensación de las manos (el peso de la reja, el resorte de la manivela) se ajusta jugando, no se diseña en papel.</li>
-</ul>
-<ul lang="en">
-  <li>Going from 2D to 3D changes the problems: half the work was keeping things from flickering and the camera from causing motion sickness.</li>
-  <li>A branching story needs tools early. Without the auditor I wouldn't have noticed most choices were decorative.</li>
-  <li>How things feel in your hands (the gate's weight, the crank's spring) is tuned by playing, not designed on paper.</li>
-</ul>
-
-<nav class="navegar-caso" aria-label="Más proyectos" data-aria-label-en="More projects">
-  <a class="volver" href="juegos"><span class="flecha" aria-hidden="true">←</span><span><small lang="es">Volver a</small><small lang="en">Back to</small><b lang="es">Juegos</b><b lang="en">Games</b></span></a>
-  <a class="siguiente" href="envivo"><span><small lang="es">Siguiente caso</small><small lang="en">Next case study</small><b>En Vivo</b></span><span class="flecha" aria-hidden="true">→</span></a>
-</nav>
 </main>
-<div class="ancho">
-<!--comun:sobre-->
-<section id="sobre">
-  <h2 class="titulo"><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
-  <div class="sobre">
-    <div>
-      <p lang="es">Soy Analista Programador titulado de INACAP y vivo en Santiago de Chile. Hago videojuegos como <b>bandioh games</b>, aplicaciones web que la gente usa a diario y pixel art desde 2023.</p>
-      <p lang="en">I'm a software developer with a Programmer Analyst degree from INACAP, based in Santiago, Chile. Since 2023 I've been making games as <b>bandioh games</b>, web apps people use every day, and pixel art.</p>
-      <p lang="es">Trabajo en ciclos cortos: construir, ponerlo en manos de alguien, mirar dónde se traba y corregir. Uso IA como herramienta de programación; el diseño, la escritura, el arte y las pruebas los dirijo yo.</p>
-      <p lang="en">I work in short cycles: build it, put it in someone's hands, watch where they get stuck and fix it. I use AI as a programming tool; I direct the design, writing, art and testing.</p>
-    </div>
-    <div class="habilidades">
-      <div><b lang="es">Motores</b><b lang="en">Engines</b><span>Godot 4 (GDScript, 2D y 3D) · Unity (C#)</span></div>
-      <div><b>Web</b><span>React · TypeScript · Node.js · JavaScript · HTML/CSS · Google Apps Script</span></div>
-      <div><b lang="es">Programación</b><b lang="en">Programming</b><span>Python · SQL (PostgreSQL) · Git · C#</span></div>
-      <div><b lang="es">Arte</b><b lang="en">Art</b><span>Aseprite · Blender · Photopea</span></div>
-      <div><b lang="es">Idiomas</b><b lang="en">Languages</b><span lang="es">Español nativo · inglés y portugués intermedio</span><span lang="en">Native Spanish · intermediate English and Portuguese</span></div>
-    </div>
-  </div>
-</section>
-<!--/comun:sobre-->
-
-<!--comun:contacto-->
-<section id="contacto">
-  <h2 class="titulo"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
-  <p class="contacto-intro" lang="es">¿Tienes un proyecto o un puesto en mente? Escríbeme.</p>
-  <p class="contacto-intro" lang="en">Have a project or a role in mind? Get in touch.</p>
-  <div class="contacto">
-    <div class="correos">
-      <a class="sobre-correo aereo" href="mailto:bandioh.games@gmail.com"><small><span lang="es">Escríbeme a</span><span lang="en">Email me at</span></small><b>bandioh.games@gmail.com</b></a>
-    </div>
-    <div class="redes">
-      <a class="red" href="https://bandioh.itch.io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></svg><span><b>itch.io</b><small>bandioh</small></span></a>
-      <a class="red" href="https://www.youtube.com/@Bandiohgames" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span><b>YouTube</b><small>@Bandiohgames</small></span></a>
-      <a class="red" href="https://www.tiktok.com/@bandioh.games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span><b>TikTok</b><small>@bandioh.games</small></span></a>
-      <a class="red" href="https://www.instagram.com/bandioh.games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg><span><b>Instagram</b><small>@bandioh.games</small></span></a>
-      <a class="red" href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b><small>esteban-flores-pizarro</small></span></a>
-    </div>
-  </div>
-</section>
-<!--/comun:contacto-->
-</div>
 
 <!--comun:pie-->
-<footer><div class="ancho">© 2026 Esteban Flores Pizarro · bandioh games</div></footer>
+<footer class="pie" id="contacto"><div class="ancho">
+    <div class="escribe"><h2><span lang="es">Escríbeme</span><span lang="en">Email me</span></h2>
+      <a href="mailto:bandioh.games@gmail.com">bandioh.games@gmail.com</a></div>
+    <div class="col">
+      <h2><span lang="es">Currículum en PDF</span><span lang="en">Résumé (PDF)</span></h2>
+      <ul>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Videojuegos.pdf" target="_blank" rel="noopener">Videojuegos</a><a lang="en" href="cv/CV_Esteban_Flores_Game_Developer.pdf" target="_blank" rel="noopener">Games</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Web.pdf" target="_blank" rel="noopener">Web</a><a lang="en" href="cv/CV_Esteban_Flores_Web_Developer.pdf" target="_blank" rel="noopener">Web</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Datos.pdf" target="_blank" rel="noopener">Datos y soporte TI</a><a lang="en" href="cv/CV_Esteban_Flores_Data_IT.pdf" target="_blank" rel="noopener">Data and IT support</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2><span lang="es">En línea</span><span lang="en">Online</span></h2>
+      <ul class="en-dos">
+        <li><a href="https://bandioh-games.itch.io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></svg>itch.io</a></li>
+        <li><a href="https://www.youtube.com/@Bandiohgames" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a></li>
+        <li><a href="https://www.tiktok.com/@bandioh.games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></li>
+        <li><a href="https://www.instagram.com/bandioh.games" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>Instagram</a></li>
+        <li><a href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Esteban Flores</h2>
+      <ul>
+        <li lang="es">Analista Programador titulado de INACAP, en Santiago de Chile.</li>
+        <li lang="en">Higher-level technical degree in programming from INACAP, based in Santiago, Chile.</li>
+        <li><a href="./#sobre"><span lang="es">Sobre mí</span><span lang="en">About me</span></a></li>
+        <li><a href="./#ia"><span lang="es">Cómo trabajo con IA</span><span lang="en">How I work with AI</span></a></li>
+      </ul>
+    </div>
+    <div class="base"><span>© 2026 Esteban Flores Pizarro, bandioh games</span>
+      <span class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></span></div>
+</div></footer>
 <!--/comun:pie-->
-<div id="visor"><img decoding="async" alt=""></div>
+<div id="visor"><img alt=""></div>
 </body>
 </html>

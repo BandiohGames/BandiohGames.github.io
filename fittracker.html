@@ -1,100 +1,222 @@
 <!doctype html>
-<html lang="es" data-l="es" data-titulo-en="FitTracker · how I built it">
+<html lang="es" data-l="es" data-titulo-en="FitTracker: how I built it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://bandiohgames.github.io/fittracker">
-<title>FitTracker · cómo lo hice</title>
-<meta name="description" content="Caso de estudio de FitTracker: una app web de entrenamiento y nutrición hecha en solitario, de Google Apps Script a React, Node y PostgreSQL." data-en="FitTracker case study: a training and nutrition web app built solo, from Google Apps Script to React, Node and PostgreSQL.">
-<meta property="og:image" content="https://bandiohgames.github.io/img/web/ft_hist.webp">
+<title>FitTracker: cómo lo hice</title>
+<meta name="description" content="FitTracker, una app web de entrenamiento y nutrición hecha en solitario: de Google Apps Script a React, Node y PostgreSQL, con un coach con IA." data-en="FitTracker, a training and nutrition web app built solo: from Google Apps Script to React, Node and PostgreSQL, with an AI coach.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FitTracker: cómo lo hice">
+<meta property="og:description" content="FitTracker, una app web de entrenamiento y nutrición hecha en solitario: de Google Apps Script a React, Node y PostgreSQL, con un coach con IA.">
+<meta property="og:image" content="https://bandiohgames.github.io/img/og/fittracker.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120a0c">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono_32.png">
 <link rel="apple-touch-icon" href="img/icono_180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=6171b0f0">
-<link rel="stylesheet" href="secciones.css?v=7babe574">
-<script src="sitio.js?v=e04ee9ea"></script>
+<link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sitio.css?v=38e41711">
+<script src="sitio.js?v=6c2786b9"></script>
 </head>
-<body class="area-web">
+<body class="de-caso">
 
 <!--comun:cabecera-->
-<header><div class="ancho">
-  <a class="marca" href="./"><img class="logo" decoding="async" src="img/marca.png" alt="bandioh games · inicio" data-alt-en="bandioh games · home"></a>
-  <nav>
+<a class="saltar-a" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<header class="cab"><div class="ancho">
+  <a class="marca" href="./"><img src="img/mapache_barra.svg" width="64" height="64" alt="Inicio" data-alt-en="Home"><img class="letras" src="img/marca_letras.svg" width="752" height="256" alt="bandioh games" data-alt-en="bandioh games"></a>
+  <a class="yo" href="./" tabindex="-1" aria-label="Esteban Flores, inicio" data-aria-label-en="Esteban Flores, home"><i><b>E</b></i><i><b>S</b></i><i><b>T</b></i><i><b>E</b></i><i><b>B</b></i><i><b>A</b></i><i><b>N</b></i><i><b>F</b></i><i><b>L</b></i><i><b>O</b></i><i><b>R</b></i><i><b>E</b></i><i><b>S</b></i></a>
+  <nav aria-label="Principal" data-aria-label-en="Main">
     <a href="juegos"><span lang="es">Juegos</span><span lang="en">Games</span></a>
-    <a href="web" class="activo" aria-current="page">Web</a>
+    <a href="web" aria-current="page">Web</a>
     <a href="pixel">Pixel art</a>
-    <a href="#sobre"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
     <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
   </nav>
-  <button class="animaciones" aria-pressed="true" title="Animaciones: sí" data-title-en="Animations: on"><span class="icono-anim" aria-hidden="true"></span><span lang="es">Animaciones</span><span lang="en">Animations</span></button>
-  <button class="idioma" aria-label="Cambiar idioma / Change language"><span lang="es"><b>ES</b> · EN</span><span lang="en">ES · <b>EN</b></span></button>
+  <button class="idioma" type="button"><span lang="es"><span lang="en-US">En<span class="resto">glish</span></span></span><span lang="en"><span lang="es-CL">Es<span class="resto">pañol</span></span></span></button>
+  <details class="efectos"><summary><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 2l5 5 5-5M3 7h18v13H3zM6 10h9v7H6zM18 11h.01M18 14h.01"/></svg><span lang="es">Efectos</span><span lang="en">Effects</span></summary>
+    <div class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></div></details>
 </div></header>
 <!--/comun:cabecera-->
 
-<main class="ancho caso" style="padding-top:44px">
-<h1 class="mono" style="font-size:40px;line-height:1.1">FitTracker</h1>
-<p class="bajada" style="color:var(--texto-tenue);font-size:19px;margin:10px 0 20px">
-  <span lang="es">Una app web de entrenamiento y nutrición, hecha en solitario: primero sobre Google Apps Script y una planilla, y después migrada a React, Node y PostgreSQL.</span>
-  <span lang="en">A training and nutrition web app, built solo: first on Google Apps Script and a spreadsheet, then migrated to React, Node and PostgreSQL.</span>
-</p>
+<main id="contenido" class="p-fit">
 
-<dl class="resumen-caso" aria-label="Resumen" data-aria-label-en="Summary">
-  <div><dt><span lang="es">Qué hice</span><span lang="en">What I did</span></dt><dd><span lang="es">Todo, en solitario: datos, servidor, interfaz y diseño. La migré de Apps Script a React, Node y PostgreSQL y después la rediseñé.</span><span lang="en">Everything, solo: data, server, interface and design. I migrated it from Apps Script to React, Node and PostgreSQL, then redesigned it.</span></dd></div>
-  <div><dt><span lang="es">Qué demuestra</span><span lang="en">What it shows</span></dt><dd><span lang="es">Desarrollo full stack de punta a punta: migración con datos reales, rendimiento medido, pruebas automatizadas, una IA con herramientas acotadas y una interfaz con identidad propia.</span><span lang="en">End-to-end full-stack work: a migration with real data, measured performance, automated tests, an AI with tightly scoped tools and an interface with its own identity.</span></dd></div>
-  <div><dt><span lang="es">Resultado</span><span lang="en">Outcome</span></dt><dd><span lang="es">Publicada, con demo abierta: guardar una serie tarda 0,18 s, tiene 37 pruebas, un coach con IA que cambia la rutina y su núcleo es público en GitHub.</span><span lang="en">Live, with an open demo: saving a set takes 0.18 s, it has 37 tests, an AI coach that changes the routine and its core is public on GitHub.</span></dd></div>
-</dl>
-<dl class="ficha-tecnica">
-  <div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Todo, en solitario</span><span lang="en">Everything, solo</span></dd></div>
-  <div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">Publicada; la usé con frecuencia en mis entrenamientos</span><span lang="en">Live; I used it regularly for my workouts</span></dd></div>
-  <div><dt><span lang="es">Antes</span><span lang="en">Before</span></dt><dd>Google Apps Script y Google Sheets</dd></div>
-  <div><dt><span lang="es">Ahora</span><span lang="en">Now</span></dt><dd>React, TypeScript, Node, PostgreSQL (Neon), Render, Gemini API</dd></div>
-  <div><dt><span lang="es">Pruebas</span><span lang="en">Tests</span></dt><dd><span lang="es">37 automatizadas</span><span lang="en">37 automated</span></dd></div>
-  <div><dt><span lang="es">Código</span><span lang="en">Code</span></dt><dd><a href="https://github.com/BandiohGames/fittracker-nucleo" target="_blank" rel="noopener"><span lang="es">Núcleo público en GitHub</span><span lang="en">Public core on GitHub</span></a></dd></div>
-  <div><dt><span lang="es">Probar</span><span lang="en">Try it</span></dt><dd><a href="https://fittracker-9y5d.onrender.com" target="_blank" rel="noopener">fittracker-9y5d.onrender.com</a></dd></div>
-</dl>
-<div class="franja-datos" style="margin-bottom:26px">
-  <div><b><span lang="es">~7.400</span><span lang="en">~7,400</span></b><span lang="es">líneas de código</span><span lang="en">lines of code</span></div>
-  <div><b>43</b><span lang="es">funciones de servidor</span><span lang="en">server functions</span></div>
-  <div><b>9</b><span lang="es">hojas como base de datos</span><span lang="en">sheets as a database</span></div>
-  <div><b>0 $</b><span lang="es">en servidores</span><span lang="en">in hosting</span></div>
+<section class="tapa"><div class="ancho">
+<p class="migas"><a href="web"><span lang="es">Aplicaciones web</span><span lang="en">Web apps</span></a></p>
+<h1>FitTracker</h1>
+<div class="duo">
+<p class="guia" lang="es">Una app web de entrenamiento y nutrición que hice para mí: primero sobre Google Apps Script y una planilla, y después migrada a React, Node y PostgreSQL.</p>
+<p class="guia" lang="en">A training and nutrition web app I built for myself: first on Google Apps Script and a spreadsheet, then migrated to React, Node and PostgreSQL.</p>
+<div class="acciones"><a class="boton" href="https://fittracker-9y5d.onrender.com" target="_blank" rel="noopener"><span lang="es">Probar la demo</span><span lang="en">Try the demo</span></a><a href="https://github.com/BandiohGames/fittracker-nucleo" target="_blank" rel="noopener"><span lang="es">Código en GitHub</span><span lang="en">Code on GitHub</span></a></div>
 </div>
-
-<div class="telefonos">
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_plan_lun.webp" alt="Hoy: el entreno del día, el agua, la proteína y el acceso al coach" data-alt-en="Today: the day's workout, water, protein and access to the coach" loading="lazy"></div><figcaption lang="es">Hoy</figcaption><figcaption lang="en">Today</figcaption></figure>
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_entreno_mie.webp" alt="Serie en curso: la figura grande, los sets en segmentos y Registrar abajo" data-alt-en="Set in progress: a large figure, sets as segments and Log at the bottom" loading="lazy"></div><figcaption lang="es">Serie en curso</figcaption><figcaption lang="en">Set in progress</figcaption></figure>
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_descanso.webp" alt="Descanso con el reloj y Saltar abajo" data-alt-en="Rest with the timer and Skip at the bottom" loading="lazy"></div><figcaption lang="es">Descanso</figcaption><figcaption lang="en">Rest</figcaption></figure>
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_coach.webp" alt="Conversación con el coach con IA, que anota la lesión y cambia ejercicios" data-alt-en="Conversation with the AI coach, which logs the injury and swaps exercises" loading="lazy"></div><figcaption lang="es">Coach con IA</figcaption><figcaption lang="en">AI coach</figcaption></figure>
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_hist.webp" alt="Progreso" data-alt-en="Progress" loading="lazy"></div><figcaption lang="es">Progreso</figcaption><figcaption lang="en">Progress</figcaption></figure>
+<div class="tapa-medio telefonos">
+<figure class="telefono"><div class="marco-cel"><img src="img/web/ft_plan_lun.webp" width="780" height="1688" alt="Hoy: el entreno del día, el agua, la proteína y el acceso al coach" data-alt-en="Today: the day’s workout, water, protein and access to the coach" decoding="async"></div><figcaption><span lang="es">Hoy</span><span lang="en">Today</span></figcaption></figure>
+<figure class="telefono"><div class="marco-cel"><img src="img/web/ft_entreno_mie.webp" width="780" height="1688" alt="Serie en curso: la figura grande, los sets en segmentos y Registrar abajo" data-alt-en="Set in progress: a large figure, sets as segments and Log at the bottom" decoding="async"></div><figcaption><span lang="es">Serie en curso</span><span lang="en">Set in progress</span></figcaption></figure>
+<figure class="telefono"><div class="marco-cel"><img src="img/web/ft_descanso.webp" width="780" height="1688" alt="Descanso con el reloj y Saltar abajo" data-alt-en="Rest with the timer and Skip at the bottom" decoding="async"></div><figcaption><span lang="es">Descanso</span><span lang="en">Rest</span></figcaption></figure>
+<figure class="telefono"><div class="marco-cel"><img src="img/web/ft_coach.webp" width="780" height="1688" alt="Conversación con el coach con IA, que anota la lesión y cambia ejercicios" data-alt-en="Conversation with the AI coach, which logs the injury and swaps exercises" decoding="async"></div><figcaption><span lang="es">Coach con IA</span><span lang="en">AI coach</span></figcaption></figure>
+<figure class="telefono"><div class="marco-cel"><img src="img/web/ft_hist.webp" width="780" height="1688" alt="Progreso: cifras, volumen semanal y grupos musculares" data-alt-en="Progress: totals, weekly volume and muscle groups" decoding="async"></div><figcaption><span lang="es">Progreso</span><span lang="en">Progress</span></figcaption></figure>
 </div>
+<dl class="datos">
+<div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">Publicada, con demo abierta</span><span lang="en">Live, with an open demo</span></dd></div>
+<div><dt><span lang="es">Ahora</span><span lang="en">Now</span></dt><dd>React, TypeScript, Node, Express, PostgreSQL (Neon), Render, Gemini API</dd></div>
+<div><dt><span lang="es">Antes</span><span lang="en">Before</span></dt><dd><span lang="es">Google Apps Script y Google Sheets</span><span lang="en">Google Apps Script and Google Sheets</span></dd></div>
+<div><dt><span lang="es">Pruebas</span><span lang="en">Tests</span></dt><dd><span lang="es">40 automatizadas, con Vitest</span><span lang="en">40 automated, with Vitest</span></dd></div>
+</dl>
 
-<h2 id="objetivo" data-corto-es="Objetivo" data-corto-en="Goal"><span lang="es">El objetivo</span><span lang="en">The goal</span></h2>
+</div></section>
+
+<section class="banda capitulo"><div class="ancho con-indice">
+<nav class="indice lateral" style="--partes:10" aria-label="En esta página" data-aria-label-en="On this page"><p><span lang="es">En esta página</span><span lang="en">On this page</span></p>
+<ul>
+<li><a href="#mi-rol"><span lang="es">Mi rol</span><span lang="en">My role</span></a></li>
+<li><a href="#hoy"><span lang="es">Hoy</span><span lang="en">Today</span></a></li>
+<li><a href="#serie"><span lang="es">La serie</span><span lang="en">The set</span></a></li>
+<li><a href="#biblioteca"><span lang="es">La biblioteca</span><span lang="en">The library</span></a></li>
+<li><a href="#coach-ia"><span lang="es">El coach con IA</span><span lang="en">The AI coach</span></a></li>
+<li><a href="#tablero"><span lang="es">El tablero</span><span lang="en">The dashboard</span></a></li>
+<li><a href="#rediseno"><span lang="es">El rediseño</span><span lang="en">The redesign</span></a></li>
+<li><a href="#migracion"><span lang="es">La migración</span><span lang="en">The migration</span></a></li>
+<li><a href="#aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></a></li>
+<li><a href="#tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></a></li>
+</ul></nav>
+<div class="hojas">
+<section class="hoja">
+<h2 id="mi-rol"><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
+<p lang="es">Hice todo: datos, servidor, interfaz, gráficos, animaciones y sonido. Programé con asistencia de IA. Las reglas de entrenamiento, el diseño y las pruebas en uso real los decidí yo.</p>
+<p lang="en">I made all of it: data, server, interface, charts, animations and sound. I programmed with AI assistance. I set the training rules, the design and the real-use testing.</p>
+<p class="nota" lang="es">La demo abre con datos inventados y sin crear cuenta.</p>
+<p class="nota" lang="en">The demo opens with made-up data and no account.</p>
+</section>
+
+<section class="hoja con-cel">
+<div class="dicho">
+<h2 id="hoy"><span lang="es">Hoy</span><span lang="en">Today</span></h2>
+<p lang="es">Quería que la app me dijera qué toca hoy. Junta el entreno, el agua, la proteína y los hábitos en una pantalla, y todo se guarda al tocarlo.</p>
+<p lang="en">I wanted the app to tell me what’s on for today. Workout, water, protein and habits share one screen, and everything saves on tap.</p>
+</div>
+<figure class="telefono"><div class="marco-cel"><video poster="img/web/ft_clip_dia.webp" width="600" height="1298" muted loop playsinline preload="none" aria-label="Se suman un vaso y una botella de agua, se marca el día sin bebidas azucaradas y se abre la lista de ejercicios" data-aria-label-en="A glass and a bottle of water are added, the day is marked as sugar-free and the exercise list opens"><source src="img/web/ft_clip_dia.mp4" type="video/mp4"></video></div></figure>
+</section>
+
+<section class="hoja con-cel">
+<div class="dicho">
+<h2 id="serie"><span lang="es">La serie</span><span lang="en">The set</span></h2>
+<p lang="es">Se usa con una mano y sin bajar la pantalla. Arriba, la figura del ejercicio; abajo, las repeticiones y «Registrar». Al guardar parte el descanso, y si es récord, se celebra.</p>
+<p lang="en">It works one-handed, with no scrolling. The exercise figure sits on top, the reps and the Log button at the bottom. Saving starts the rest timer, and a record gets a celebration.</p>
+<p lang="es">Si llegas al techo del rango dos sesiones seguidas, propone subir la carga. Tú confirmas.</p>
+<p lang="en">If you hit the top of the range two sessions in a row, it suggests a heavier load. You confirm.</p>
+</div>
+<figure class="telefono"><div class="marco-cel"><video poster="img/web/ft_clip_serie.webp" width="600" height="1298" muted loop playsinline preload="none" aria-label="Se suben las repeticiones, se registra la serie, sale un récord nuevo y empieza el descanso" data-aria-label-en="The reps go up, the set is logged, a new record appears and the rest timer starts"><source src="img/web/ft_clip_serie.mp4" type="video/mp4"></video></div></figure>
+</section>
+
+<section class="hoja con-cel">
+<div class="dicho">
+<h2 id="biblioteca"><span lang="es">La biblioteca</span><span lang="en">The library</span></h2>
+<p lang="es">Tiene 1.324 ejercicios en español, con músculos y pasos. Cualquiera de la rutina se cambia por otro equivalente, sin perder el historial.</p>
+<p lang="en">It has 1,324 exercises in Spanish, with muscles and steps. Any exercise in the routine can be swapped for a similar one without losing its history.</p>
+</div>
+<figure class="telefono"><div class="marco-cel"><video poster="img/web/ft_clip_cambio.webp" width="600" height="1298" muted loop playsinline preload="none" aria-label="Se busca un curl martillo en la biblioteca y reemplaza a otro ejercicio de la rutina" data-aria-label-en="A hammer curl is found in the library and replaces another exercise in the routine"><source src="img/web/ft_clip_cambio.mp4" type="video/mp4"></video></div></figure>
+</section>
+
+<section class="hoja con-cel">
+<div class="dicho">
+<h2 id="coach-ia"><span lang="es">El coach con IA</span><span lang="en">The AI coach</span></h2>
+<p lang="es">Le cuentas que te torciste un tobillo, lo anota y cambia los ejercicios que lo cargan. Solo puede usar seis herramientas, y cada cambio se puede deshacer.</p>
+<p lang="en">Tell it you twisted an ankle: it takes note and swaps the exercises that load it. It can only use six tools, and every change can be undone.</p>
+<p class="nota" lang="es">La respuesta del video la dio Gemini en una prueba real. Aquí se repite con datos de ejemplo.</p>
+<p class="nota" lang="en">The reply in the video came from Gemini in a real test. It’s replayed here with sample data.</p>
+</div>
+<figure class="telefono"><div class="marco-cel"><video poster="img/web/ft_clip_coach.webp" width="600" height="1298" muted loop playsinline preload="none" aria-label="Se le escribe al coach que hay un tobillo torcido; responde, lo anota y cambia cuatro ejercicios" data-aria-label-en="The coach is told about a twisted ankle; it replies, takes note and swaps four exercises"><source src="img/web/ft_clip_coach.mp4" type="video/mp4"></video></div></figure>
+</section>
+
+<section class="hoja">
+<h2 id="tablero"><span lang="es">El tablero</span><span lang="en">The dashboard</span></h2>
+<p lang="es">En el computador, Progreso usa todo el ancho: volumen semanal, grupos musculares, peso y constancia de un vistazo.</p>
+<p lang="en">On a computer, Progress uses the full width: weekly volume, muscle groups, weight and consistency at a glance.</p>
+<figure class="captura">
+  <div class="navegador"><img decoding="async" width="1280" height="800" src="img/web/ft_escritorio.webp" alt="Progreso en el computador: tablero con cifras, volumen, grupos musculares, peso y constancia" data-alt-en="Progress on desktop: a dashboard with totals, volume, muscle groups, weight and consistency" loading="lazy"></div>
+  
+  
+</figure>
+</section>
+
+<section class="hoja">
+<h2 id="rediseno"><span lang="es">El rediseño</span><span lang="en">The redesign</span></h2>
+<p lang="es">Antes era negra con neón, como tantas. Probé tres direcciones sobre la app real y elegí la de la sala de pesas: grafito, tiza y el rojo de los discos.</p>
+<p lang="en">It used to be black with neon, like so many others. I tried three directions on the real app and chose the weight room: graphite, chalk and plate red.</p>
+<div class="telefonos telefonos-2 par">
+<figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_v1_entreno_mie.webp" alt="Entreno antes del rediseño" data-alt-en="Workout before the redesign" loading="lazy"></div><figcaption lang="es">Antes</figcaption><figcaption lang="en">Before</figcaption></figure>
+<figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_entreno_mie.webp" alt="Entreno después del rediseño, con los controles abajo" data-alt-en="Workout after the redesign, with the controls at the bottom" loading="lazy"></div><figcaption lang="es">Después</figcaption><figcaption lang="en">After</figcaption></figure>
+</div>
+</section>
+
+<section class="hoja">
+<h2 id="migracion"><span lang="es">La migración</span><span lang="en">The migration</span></h2>
+<p lang="es">Partió en Google Apps Script, con una planilla como base de datos. La pasé a React, Node y PostgreSQL con mis datos reales.</p>
+<p lang="en">It started on Google Apps Script, with a spreadsheet as its database. I moved it to React, Node and PostgreSQL with my real data.</p>
+<div class="cifras">
+  <div class="cifra"><b>40</b><span lang="es">pruebas automáticas (API y coach)</span><span lang="en">automated tests (API and coach)</span></div>
+  <div class="cifra"><b>244</b><span lang="es">series migradas de la planilla</span><span lang="en">sets migrated from the spreadsheet</span></div>
+  <div class="cifra"><b><span lang="es">0,18 s</span><span lang="en">0.18 s</span></b><span lang="es">guardar una serie (antes 0,84 s)</span><span lang="en">saving a set (was 0.84 s)</span></div>
+  <div class="cifra"><b>$0</b><span lang="es">Render + Neon, planes gratis</span><span lang="en">Render + Neon, free plans</span></div>
+</div>
+</section>
+
+<section class="hoja">
+<h2 id="aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></h2>
+<p lang="es">Lo difícil de migrar no fue reescribir: fue traer los datos tal como estaban, con sus errores, sin perder nada.</p>
+<p lang="en">Rewriting wasn’t the hard part of the migration. The hard part was bringing the data over as it was, mistakes included, without losing any.</p>
+</section>
+
+<section class="hoja">
+<h2 id="tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></h2>
+<p lang="es">El coach tenía un error: contaba series y no sesiones, así que dos series buenas el mismo día ya proponían subir la carga. Ahora guarda el día que contó. Agregué pruebas para ese caso y una migración que corrige los contadores guardados.</p>
+<p lang="en">The coach had a bug: it counted sets instead of sessions, so two good sets on the same day were enough to suggest a heavier load. Now it stores the day it counted. I added tests for that case and a migration that corrects the saved counters.</p>
+<figure class="codigo">
+<div class="codigo-barra"><b>coach.ts</b><span lang="es">TypeScript, el arreglo (abreviado)</span><span lang="en">TypeScript, the fix (shortened)</span></div>
+<pre tabindex="0"><code><span class="c">// el contador es de sesiones, no de series</span>
+<span class="k">const</span> yaConto = e.fechaCumplida !== <span class="k">null</span> &amp;&amp; s.fecha &lt;= e.fechaCumplida;
+<span class="k">const</span> sesiones = yaConto ? e.sesionesCumpliendo : e.sesionesCumpliendo + <span class="n">1</span>;
+<span class="k">const</span> fechaCumplida = yaConto ? e.fechaCumplida : s.fecha;
+
+<span class="k">const</span> margenGrande = valor - e.repMax &gt;= <span class="n">4</span>;
+<span class="k">if</span> (sesiones &lt; <span class="n">2</span> &amp;&amp; !margenGrande) {
+  <span class="k">return</span> { evento: <span class="s">'sin_cambio'</span>, esRecord, valor,
+           sesionesCumpliendo: sesiones, fechaCumplida, subida: <span class="k">null</span> };
+}</code></pre>
+</figure>
+<p lang="es">Lo demás, por tema:</p>
+<p lang="en">The rest, by topic:</p>
+<details class="mas">
+<summary><span lang="es">La primera versión, en Apps Script</span><span lang="en">The first version, on Apps Script</span></summary>
 <p lang="es">Quería una app para entrenar en casa que hiciera lo que una planilla no hace: decirme qué toca hoy, cuánto peso o cuántas repeticiones intentar y si de verdad estoy avanzando. Tenía que abrir rápido en el celular, no costar nada y dejar mis datos en un lugar que pudiera revisar a mano.</p>
-<p lang="en">I wanted a home-training app that does what a spreadsheet can't: tell me what today's session is, how much weight or how many reps to try, and whether I'm actually progressing. It had to open fast on a phone, cost nothing and keep my data somewhere I could check by hand.</p>
-
-<h2 id="rol" data-corto-es="Mi rol" data-corto-en="My role"><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
-<p lang="es">Todo, en solitario: modelo de datos, servidor, interfaz, gráficos, animaciones y sonido. Programé con asistencia de IA; las reglas de entrenamiento, el diseño y las pruebas en uso real los decidí yo.</p>
-<p lang="en">I handled the entire project on my own: data model, server, interface, charts, animations and sound. I programmed with AI assistance; I set the training rules, the design and the real-use testing.</p>
-
-<h2 id="decisiones" data-corto-es="Decisiones" data-corto-en="Decisions"><span lang="es">Decisiones técnicas</span><span lang="en">Technical decisions</span></h2>
-
+<p lang="en">I wanted a home-training app that does what a spreadsheet can’t: tell me what today’s session is, how much weight or how many reps to try, and whether I’m actually progressing. It had to open fast on a phone, cost nothing and keep my data somewhere I could check by hand.</p>
+<div class="cifras">
+  <div class="cifra"><b><span lang="es">~7.400</span><span lang="en">~7,400</span></b><span lang="es">líneas de código</span><span lang="en">lines of code</span></div>
+  <div class="cifra"><b>43</b><span lang="es">funciones de servidor</span><span lang="en">server functions</span></div>
+  <div class="cifra"><b>9</b><span lang="es">hojas como base de datos</span><span lang="en">sheets as a database</span></div>
+  <div class="cifra"><b>$0</b><span lang="es">en servidores</span><span lang="en">in hosting</span></div>
+</div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">1. Una planilla de Google como base de datos</span><span lang="en">1. A Google spreadsheet as the database</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Una planilla de Google como base de datos</span><span lang="en">A Google spreadsheet as the database</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Un servidor y una base de datos de verdad cuestan dinero y mantención, para una app de una sola persona.</span><span lang="en">A dedicated server and database would add unnecessary cost and maintenance for a single-user app.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Apps Script sirve la app gratis y 9 hojas guardan rutinas, historial, nutrición, peso, calendario, equipamiento, logros, ajustes y el estado del coach. Las hojas se crean y se migran solas al cambiar de versión.</span><span lang="en">Apps Script serves the app for free, and 9 sheets store routines, history, nutrition, weight, calendar, equipment, achievements, settings and coach state. Sheets are created and migrated automatically on each version change.</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">2. Que abra al instante aunque Apps Script sea lento</span><span lang="en">2. Opening instantly even though Apps Script is slow</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Que abra al instante aunque Apps Script sea lento</span><span lang="en">Opening instantly even though Apps Script is slow</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Cada llamada al servidor tarda segundos, y revisar las hojas en cada llamada lo hacía peor.</span><span lang="en">Every server call takes seconds, and checking the sheets on every call made it worse.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Caché en dos niveles. El servidor recuerda por 6 horas que las hojas están listas, con una clave por versión. El celular muestra al tiro la semana guardada y la actualiza por detrás; sin conexión, sigue mostrándola con un aviso.</span><span lang="en">Two-level caching. The server remembers for 6 hours that the sheets are ready, keyed by version. The app instantly displays the cached weekly plan and refreshes it in the background; offline, it keeps showing it with a notice.</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">3. Un coach que sube la carga con reglas claras</span><span lang="en">3. A coach that raises the load with clear rules</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Un coach que sube la carga con reglas claras</span><span lang="en">A coach that raises the load with clear rules</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Decidir cuándo subir peso o repeticiones a ojo hace que te estanques o que te lesiones.</span><span lang="en">Deciding by feel when to add weight or reps leads to plateaus or injuries.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Cada ejercicio tiene un tipo (con peso, peso corporal o isométrico) y un rango objetivo. Cuando llegas al techo dos sesiones seguidas, o lo pasas por 4 o más, la app propone subir: la mancuerna siguiente o un rango más alto. Propone y espera tu confirmación, y los récords se guardan siempre.</span><span lang="en">Each exercise has a type (weighted, bodyweight or isometric) and a target range. When you hit the top of the range two sessions in a row, or beat it by 4 or more, the app suggests a step up: the next dumbbell or a higher range. It suggests and waits for your confirmation, and records are always saved.</span></div>
 </div>
 <figure class="codigo">
-  <div class="codigo-barra"><b>Código.gs</b><span lang="es">Apps Script · cuándo subir la carga</span><span lang="en">Apps Script · when to raise the load</span></div>
+  <div class="codigo-barra"><b>Código.gs</b><span lang="es">Apps Script, cuándo subir la carga</span><span lang="en">Apps Script, when to raise the load</span></div>
   <pre><code><span class="c">// ¿Cumplió o superó el techo del rango?</span>
 <span class="k">const</span> cumpleTecho = valorComparable &gt;= repMax;
 
@@ -123,118 +245,93 @@
     evento = margenGrande ? <span class="s">'subio_mucho'</span> : <span class="s">'subio_poco'</span>;
   }
 }</code></pre>
-  <figcaption lang="es">El corazón del coach, tal como está en el servidor. Con dos sesiones llegando al techo del rango (o una muy por encima) propone subir: si hay una mancuerna más pesada en casa (5, 10 o 15 kg) sube el peso, y si no, las repeticiones. Nunca lo aplica solo: la subida queda pendiente hasta que la persona la confirma.</figcaption>
-  <figcaption lang="en">The heart of the coach, as it is on the server. After two sessions hitting the top of the range (or one well above it) it suggests a step up: the next dumbbell available at home, if there is one (5, 10 or 15 kg), otherwise more reps. It never applies it on its own: the step up waits until the user confirms it.</figcaption>
+  <figcaption lang="es">El corazón del coach en la primera versión, con el error todavía: suma uno por cada serie, no por cada sesión. Con dos llegando al techo del rango (o una muy por encima) propone subir: si hay una mancuerna más pesada en casa (5, 10 o 15 kg) sube el peso, y si no, las repeticiones. Nunca lo aplica solo: la subida queda pendiente hasta que la persona la confirma.</figcaption>
+  <figcaption lang="en">The heart of the coach in the first version, bug included: it adds one per set, not per session. After two hitting the top of the range (or one well above it) it suggests a step up: the next dumbbell available at home, if there is one (5, 10 or 15 kg), otherwise more reps. It never applies it on its own: the step up waits until the user confirms it.</figcaption>
 </figure>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">4. Que den ganas de volver</span><span lang="en">4. Making you want to come back</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Que den ganas de volver</span><span lang="en">Making you want to come back</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Una app de registro aburrida se deja de usar a las pocas semanas.</span><span lang="en">Users tend to abandon an unengaging tracking app after a few weeks.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Rachas, logros con celebración, descanso guiado con consejos según el músculo, gráficos propios en canvas, animaciones, sonidos y cuatro temas de color, todo pensado primero para el celular.</span><span lang="en">Streaks, celebrated achievements, guided rest with tips for each muscle group, custom canvas charts, animations, sounds and four color themes, all designed mobile-first.</span></div>
 </div>
-
-<h2 id="migracion" data-corto-es="Migración" data-corto-en="Migration"><span lang="es">La migración: de Apps Script a React, Node y PostgreSQL</span><span lang="en">The migration: from Apps Script to React, Node and PostgreSQL</span></h2>
-<p lang="es">Apps Script me sirvió para empezar gratis, pero me ataba a Google y a un stack que casi ninguna oferta pide. Así que pasé la app completa a un stack estándar, sin perder nada: mis datos reales, el diseño original y todas las funciones. La versión nueva es la que usé en mis entrenamientos.</p>
-<p lang="en">Apps Script let me start for free, but it tied me to Google and to a stack few employers look for. So I moved the whole app to a standard stack without losing anything: my real data, the original design and every feature. The new version is the one I used for my workouts.</p>
-
-<div class="franja-datos" style="margin:18px 0 22px">
-  <div><b>37</b><span lang="es">pruebas automáticas (API y coach)</span><span lang="en">automated tests (API and coach)</span></div>
-  <div><b>244</b><span lang="es">series migradas de la planilla</span><span lang="en">sets migrated from the spreadsheet</span></div>
-  <div><b>0,18 s</b><span lang="es">guardar una serie (antes 0,84 s)</span><span lang="en">saving a set (was 0.84 s)</span></div>
-  <div><b>0 $</b><span lang="es">Render + Neon, planes gratis</span><span lang="en">Render + Neon, free plans</span></div>
-</div>
-
+</details>
+<details class="mas">
+<summary><span lang="es">La migración a React, Node y PostgreSQL</span><span lang="en">The migration to React, Node and PostgreSQL</span></summary>
+<p lang="es">Apps Script me sirvió para empezar gratis, pero me ataba a Google y no me dejaba tener servidor y base de datos propios. Así que pasé la app completa a un stack estándar, sin perder nada: mis datos reales, el diseño original y todas las funciones. La versión nueva es la que usé en mis entrenamientos.</p>
+<p lang="en">Apps Script let me start for free, but it tied me to Google and kept me from having my own server and database. So I moved the whole app to a standard stack without losing anything: my real data, the original design and every feature. The new version is the one I used for my workouts.</p>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">Antes y después</span><span lang="en">Before and after</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Antes y después</span><span lang="en">Before and after</span></h3>
   <div><h4><span lang="es">Antes</span><span lang="en">Before</span></h4><span lang="es">HTML y JavaScript sin framework servidos por Apps Script; 43 funciones de servidor; 9 hojas de una planilla como base de datos; la cuenta de Google como sesión.</span><span lang="en">Framework-free HTML and JavaScript served by Apps Script; 43 server functions; 9 spreadsheet sheets as the database; the Google account as the session.</span></div>
-  <div><h4><span lang="es">Ahora</span><span lang="en">Now</span></h4><span lang="es">React 19 + TypeScript (Vite, TanStack Query); API REST en Node 24 + Express 5 validada con zod; PostgreSQL en Neon con migraciones versionadas; sesión con JWT en cookie httpOnly; desplegada en Render.</span><span lang="en">React 19 + TypeScript (Vite, TanStack Query); a REST API on Node 24 + Express 5 validated with zod; PostgreSQL on Neon with versioned migrations; JWT session in an httpOnly cookie; deployed on Render.</span></div>
+  <div><h4><span lang="es">Ahora</span><span lang="en">Now</span></h4><span lang="es">React 19 + TypeScript (Vite, TanStack Query); API REST en Node 24 + Express 5 validada con zod; PostgreSQL en Neon con migraciones versionadas; sesión con JWT en cookie httpOnly; desplegada en Render.</span><span lang="en">React 19 + TypeScript (Vite, TanStack Query); a REST API on Node 24 + Express 5 validated with zod; PostgreSQL on Neon with versioned migrations; JWT session in an httpOnly cookie; deployed on Render.</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">Mover los datos reales</span><span lang="en">Moving the real data</span></div>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">La planilla fue cambiando de forma con cada versión: columnas que aparecían, filas viejas sin la columna «nota», nombres de ejercicios que se renombraron y la nutrición guardada varias veces por día.</span><span lang="en">The spreadsheet changed shape with every version: columns that appeared later, old rows missing the «note» column, renamed exercises and nutrition saved several times a day.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Un script que lee el .xlsx por nombre de columna, une los ejercicios renombrados, se queda con el último guardado de cada día y se puede correr varias veces sin duplicar. Primero en modo prueba (deshace todo al final) y después de verdad.</span><span lang="en">A script that reads the .xlsx by column name, merges renamed exercises, keeps each day's last save and can be rerun safely without creating duplicates. First as a dry run (everything is rolled back) and then for real.</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Mover los datos reales</span><span lang="en">Moving the real data</span></h3>
+  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">La planilla fue cambiando de forma con cada versión: columnas que aparecían, filas viejas sin la columna «nota», nombres de ejercicios que se renombraron y la nutrición guardada varias veces por día.</span><span lang="en">The spreadsheet changed shape with every version: columns that appeared later, old rows missing the “note” column, renamed exercises and nutrition saved several times a day.</span></div>
+  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Un script que lee el .xlsx por nombre de columna, une los ejercicios renombrados, se queda con el último guardado de cada día y se puede correr varias veces sin duplicar. Primero en modo prueba (deshace todo al final) y después de verdad.</span><span lang="en">A script that reads the .xlsx by column name, merges renamed exercises, keeps each day’s last save and can be rerun safely without creating duplicates. First as a dry run (everything is rolled back) and then for real.</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">Que se sienta igual de rápido</span><span lang="en">Keeping it just as fast</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Que se sienta igual de rápido</span><span lang="en">Keeping it just as fast</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">La base quedó en São Paulo y el servidor en Estados Unidos: cada consulta cruza el continente. Armar la demo tardaba 151 segundos y guardar una serie casi un segundo.</span><span lang="en">The database is in São Paulo and the server in the US: every query crosses the continent. Building the demo took 151 seconds and saving a set almost a second.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Menos viajes: inserciones en bloque (<code>jsonb_to_recordset</code>) y consultas que leen o escriben todo de una vez. La demo bajó a 2 segundos y guardar una serie a 0,18.</span><span lang="en">Fewer round trips: bulk inserts (<code>jsonb_to_recordset</code>) and queries that read or write everything at once. The demo dropped to 2 seconds and saving a set to 0.18.</span></div>
 </div>
-
 <figure class="codigo">
-  <div class="codigo-barra"><b>datos.ts</b><span lang="es">TypeScript + SQL · guardar una serie y el coach en una consulta</span><span lang="en">TypeScript + SQL · saving a set and the coach in one query</span></div>
+  <div class="codigo-barra"><b>datos.ts</b><span lang="es">TypeScript + SQL, guardar una serie y el coach en una consulta</span><span lang="en">TypeScript + SQL, saving a set and the coach in one query</span></div>
   <pre><code><span class="c">// Guardar una serie y actualizar el coach: una sola consulta (un CTE que modifica, atómico).</span>
 <span class="c">// Antes eran 7 viajes al servidor; con la base en otro continente, cada viaje se nota.</span>
 <span class="k">await</span> db.query(
   <span class="s">`WITH guardada AS (
-     INSERT INTO series (usuario_id, fecha, ejercicio_id, numero, reps, peso_kg, tiempo_seg, nota)
+     INSERT INTO series
+       (usuario_id, fecha, ejercicio_id, numero, reps, peso_kg, tiempo_seg, nota)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-     ON CONFLICT (usuario_id, fecha, ejercicio_id, numero)          -- corregir una serie no la duplica
+     ON CONFLICT (usuario_id, fecha, ejercicio_id, numero)  -- corregir una serie no la duplica
      DO UPDATE SET reps = EXCLUDED.reps, peso_kg = EXCLUDED.peso_kg, registrada = now()
      RETURNING 1)
    UPDATE coach_estado SET sesiones_cumpliendo = $9,
-          subida_pendiente = coalesce($10::jsonb, subida_pendiente)  -- la sugerencia espera tu confirmación
+          subida_pendiente = coalesce($10::jsonb, subida_pendiente)  -- espera tu confirmación
     WHERE usuario_id = $1 AND ejercicio_id = $3 AND EXISTS (SELECT 1 FROM guardada)`</span>,
   [...datosSerie, r.sesionesCumpliendo, r.subida ? JSON.stringify(r.subida) : <span class="k">null</span>]);</code></pre>
   <figcaption lang="es">En la planilla, guardar una serie era buscar la fila a mano, escribirla y después leer y escribir el estado del coach. En PostgreSQL es una sola sentencia: <code>ON CONFLICT</code> corrige la serie si ya existía, y el <code>WITH</code> hace que el coach solo se actualice si la serie quedó guardada.</figcaption>
-  <figcaption lang="en">In the spreadsheet, saving a set meant finding the row by hand, writing it, then reading and writing the coach state. In PostgreSQL it's one statement: <code>ON CONFLICT</code> fixes the set if it already existed, and the <code>WITH</code> makes the coach update only if the set was saved.</figcaption>
+  <figcaption lang="en">In the spreadsheet, saving a set meant finding the row by hand, writing it, then reading and writing the coach state. In PostgreSQL it’s one statement: <code>ON CONFLICT</code> fixes the set if it already existed, and the <code>WITH</code> makes the coach update only if the set was saved.</figcaption>
 </figure>
-
-<div class="botones" style="margin-top:16px">
-  <a class="boton lleno" href="https://fittracker-9y5d.onrender.com" target="_blank" rel="noopener"><span lang="es">Probar la demo</span><span lang="en">Try the demo</span></a>
-  <a class="boton" href="https://github.com/BandiohGames/fittracker-nucleo" target="_blank" rel="noopener"><span lang="es">Ver el código del coach</span><span lang="en">See the coach code</span></a>
-</div>
-<p class="nota" lang="es">Con datos inventados, sin crear cuenta. Está en un plan gratis: al abrir esta página ya se empezó a despertar, así que normalmente abre en pocos segundos.</p>
-<p class="nota" lang="en">With made-up data, no account needed. It runs on a free plan: opening this page already started waking it up, so it usually opens within a few seconds.</p>
-
-<h2 id="rediseno" data-corto-es="Rediseño" data-corto-en="Redesign"><span lang="es">El rediseño: más rápida, cómoda y con identidad propia</span><span lang="en">The redesign: faster, easier to use and with its own identity</span></h2>
-<p lang="es">Migrada, la app funcionaba, pero seguía pareciéndose a cualquier app hecha con IA: negro con neón cian y violeta, una columna de 560 px en el computador y una primera carga de 46 segundos. La rehíce en ocho pasos, probando cada uno en el celular y en el computador antes de pasar al siguiente.</p>
-<p lang="en">Once migrated, the app worked, but it still looked like any AI-made app: black with cyan and violet neon, a 560 px column on desktop and a 46-second first load. I redid it in eight steps, testing each one on phone and desktop before moving on.</p>
-<div class="franja-datos" style="margin:18px 0 22px">
-  <div><b>864 → 14 KB</b><span lang="es">fuente de íconos (solo los 76 que se usan)</span><span lang="en">icon font (only the 76 in use)</span></div>
-  <div><b>346 → 123 KB</b><span lang="es">de CSS</span><span lang="en">of CSS</span></div>
-  <div><b>4.400 → 2.500 px</b><span lang="es">de alto de Progreso en el celular</span><span lang="en">Progress page height on a phone</span></div>
-  <div><b>2</b><span lang="es">temas: Hierro y Concreto (claro)</span><span lang="en">themes: Iron and Concrete (light)</span></div>
+</details>
+<details class="mas">
+<summary><span lang="es">El rediseño, paso a paso</span><span lang="en">The redesign, step by step</span></summary>
+<p lang="es">Migrada, la app funcionaba, pero el diseño no decía nada del entrenamiento: negro con neón cian y violeta, una columna de 560 px en el computador y una primera carga de 46 segundos. La rehíce en ocho pasos, probando cada uno en el celular y en el computador antes de pasar al siguiente.</p>
+<p lang="en">Once migrated, the app worked, but the design said nothing about training: black with cyan and violet neon, a 560 px column on desktop and a 46-second first load. I redid it in eight steps, testing each one on phone and desktop before moving on.</p>
+<div class="cifras">
+  <div class="cifra"><b>14 KB</b><span lang="es">fuente de íconos, antes 864 (solo los 76 que se usan)</span><span lang="en">icon font, down from 864 (only the 76 in use)</span></div>
+  <div class="cifra"><b>123 KB</b><span lang="es">de CSS, antes 346</span><span lang="en">of CSS, down from 346</span></div>
+  <div class="cifra"><b><span lang="es">2.500 px</span><span lang="en">2,500 px</span></b><span lang="es">de alto de Progreso en el celular, antes 4.400</span><span lang="en">Progress page height on a phone, down from 4,400</span></div>
+  <div class="cifra"><b>2</b><span lang="es">temas: Hierro y Concreto (claro)</span><span lang="en">themes: Iron and Concrete (light)</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">1. El arranque</span><span lang="en">1. Startup</span></div>
+  <h3 class="titulo-cambio"><span lang="es">El arranque</span><span lang="en">Startup</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">El servidor gratis se duerme sin visitas: la primera carga eran 46 segundos de pantalla en blanco, y quien llegaba desde aquí se iba antes.</span><span lang="en">The free server sleeps when idle: the first load was 46 seconds of blank screen, and anyone coming from here left before it finished.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Este portafolio lo despierta apenas abres esta página. La app es instalable y abre al instante desde su caché (solo los datos esperan), con una pantalla que explica la espera si la hay. Además, menos peso: íconos recortados y pantallas que se bajan al abrirlas.</span><span lang="en">This portfolio wakes it up as soon as you open this page. The app is installable and opens instantly from its cache (only the data waits), with a screen that explains any wait. Plus less weight: trimmed icons and screens that load when opened.</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">2. El celular, a una mano</span><span lang="en">2. One-handed on a phone</span></div>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Las pestañas iban arriba y «Progreso» quedaba cortado. En el entreno, lo primero que se veía eran cajas de récord, y el botón para registrar la serie quedaba lejos del pulgar.</span><span lang="en">The tabs sat at the top and «Progress» was cut off. During a workout the first thing on screen was record boxes, and the button to log a set was far from your thumb.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Barra de navegación abajo, con una píldora que se desliza a la pestaña activa. El entreno ocupa toda la pantalla: arriba el ejercicio y el reloj, y fijos abajo el contador de repeticiones y «Registrar» (en el descanso, −15 s, Saltar y +15 s).</span><span lang="en">A bottom navigation bar with a pill that slides to the active tab. The workout fills the screen: the exercise and timer at the top, and the rep counter and «Log» fixed at the bottom (during rest, −15 s, Skip and +15 s).</span></div>
+  <h3 class="titulo-cambio"><span lang="es">El celular, a una mano</span><span lang="en">One-handed on a phone</span></h3>
+  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Las pestañas iban arriba y «Progreso» quedaba cortado. En el entreno, lo primero que se veía eran cajas de récord, y el botón para registrar la serie quedaba lejos del pulgar.</span><span lang="en">The tabs sat at the top and “Progress” was cut off. During a workout the first thing on screen was record boxes, and the button to log a set was far from your thumb.</span></div>
+  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Barra de navegación abajo, con una píldora que se desliza a la pestaña activa. El entreno ocupa toda la pantalla: arriba el ejercicio y el reloj, y fijos abajo el contador de repeticiones y «Registrar» (en el descanso, −15 s, Saltar y +15 s).</span><span lang="en">A bottom navigation bar with a pill that slides to the active tab. The workout fills the screen: the exercise and timer at the top, and the rep counter and “Log” fixed at the bottom (during rest, −15 s, Skip and +15 s).</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">3. El computador</span><span lang="en">3. Desktop</span></div>
+  <h3 class="titulo-cambio"><span lang="es">El computador</span><span lang="en">Desktop</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Todo vivía en una columna angosta al medio de la pantalla, y el entreno, pensado en tres columnas, quedaba apretado.</span><span lang="en">Everything lived in a narrow column in the middle of the screen, and the three-column workout view was squeezed.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Cada pantalla usa el ancho: Progreso es un tablero en grilla, Nutrición separa el día de los alimentos, y el entreno muestra sus tres columnas (controles, reloj y cola de ejercicios).</span><span lang="en">Every screen uses the width: Progress is a grid dashboard, Nutrition splits the day from the foods, and the workout shows its three columns (controls, timer and exercise queue).</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">4. Una identidad: Hierro y tiza</span><span lang="en">4. An identity: Iron and Chalk</span></div>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">El neón cian y violeta no decía nada del entrenamiento y es justo el estilo genérico que se repite en apps hechas con IA.</span><span lang="en">The cyan and violet neon said nothing about training, and it's exactly the generic style repeated across AI-made apps.</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Una identidad: Hierro y tiza</span><span lang="en">An identity: Iron and Chalk</span></h3>
+  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">El neón cian y violeta no decía nada del entrenamiento y es justo el estilo genérico que se repite en apps hechas con IA.</span><span lang="en">The cyan and violet neon said nothing about training, and it’s exactly the generic style repeated across AI-made apps.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Probé tres direcciones sobre la app real y elegí la de la sala de pesas: grafito, blanco tiza y el rojo de los discos de competición, con cifras en letra condensada de marcador. El color tiene significado: rojo es acción, acero es descanso, verde es hecho y ámbar es récord. Otra de las direcciones quedó como tema claro.</span><span lang="en">I tried three directions on the real app and picked the weight room: graphite, chalk white and the red of competition plates, with numbers in a condensed scoreboard typeface. Color carries meaning: red is action, steel is rest, green is done and amber is a record. Another direction became the light theme.</span></div>
 </div>
-<div class="antes-despues-capturas">
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_v1_hist.webp" alt="Progreso antes del rediseño, en neón cian y violeta" data-alt-en="Progress before the redesign, in cyan and violet neon" loading="lazy"></div><figcaption lang="es">Antes</figcaption><figcaption lang="en">Before</figcaption></figure>
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_hist.webp" alt="Progreso después del rediseño, en grafito y rojo" data-alt-en="Progress after the redesign, in graphite and red" loading="lazy"></div><figcaption lang="es">Después</figcaption><figcaption lang="en">After</figcaption></figure>
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_v1_entreno_mie.webp" alt="Entreno antes del rediseño" data-alt-en="Workout before the redesign" loading="lazy"></div><figcaption lang="es">Antes</figcaption><figcaption lang="en">Before</figcaption></figure>
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_entreno_mie.webp" alt="Entreno después del rediseño, con los controles abajo" data-alt-en="Workout after the redesign, with the controls at the bottom" loading="lazy"></div><figcaption lang="es">Después</figcaption><figcaption lang="en">After</figcaption></figure>
-</div>
 <figure class="captura">
-  <div class="navegador"><div class="barra"><i></i><i></i><i></i><span>fittracker-9y5d.onrender.com/progreso</span></div><img decoding="async" width="1280" height="800" src="img/web/ft_escritorio.webp" alt="Progreso en el computador: tablero con cifras, volumen, grupos musculares, peso y constancia" data-alt-en="Progress on desktop: a dashboard with totals, volume, muscle groups, weight and consistency" loading="lazy"></div>
-  <figcaption lang="es"><b>En el computador,</b> Progreso es un tablero.</figcaption>
-  <figcaption lang="en"><b>On desktop,</b> Progress is a dashboard.</figcaption>
-</figure>
-<figure class="captura">
-  <div class="navegador"><div class="barra"><i></i><i></i><i></i><span>fittracker-9y5d.onrender.com/progreso</span></div><img decoding="async" width="1280" height="800" src="img/web/ft_escritorio_claro.webp" alt="El mismo tablero con el tema claro Concreto" data-alt-en="The same dashboard with the light Concrete theme" loading="lazy"></div>
+  <div class="navegador"><img decoding="async" width="1280" height="800" src="img/web/ft_escritorio_claro.webp" alt="El mismo tablero con el tema claro Concreto" data-alt-en="The same dashboard with the light Concrete theme" loading="lazy"></div>
   <figcaption lang="es"><b>Tema claro «Concreto»:</b> gris cemento y naranja de seguridad, para usarla de día.</figcaption>
-  <figcaption lang="en"><b>«Concrete» light theme:</b> cement grey and safety orange, for daytime use.</figcaption>
+  <figcaption lang="en"><b>“Concrete” light theme:</b> cement grey and safety orange, for daytime use.</figcaption>
 </figure>
-
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">5. Una biblioteca de ejercicios y cambiar los de la rutina</span><span lang="en">5. An exercise library and swapping routine exercises</span></div>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">La rutina venía fija: si un ejercicio no te acomodaba o no tenías el equipo, no había cómo cambiarlo sin tocar la base de datos.</span><span lang="en">The routine was fixed: if an exercise didn't suit you or you lacked the equipment, there was no way to change it without touching the database.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Una biblioteca de 1.324 ejercicios con búsqueda, filtros por músculo y equipo, mapa muscular y pasos en español, armada con los datos de un dataset abierto (licencia MIT; sin sus imágenes, que no son libres). Traduje los 1.324 nombres al español: la mayoría con un glosario propio y el resto a mano. Desde Plan, cualquier ejercicio se cambia por uno equivalente: el servidor conserva series y descanso, ajusta el peso al equipo, le da al nuevo su propio progreso del coach y recuerda el original para volver. El historial no se toca.</span><span lang="en">A library of 1,324 exercises with search, muscle and equipment filters, a muscle map and steps in Spanish, built from an open dataset (MIT license; without its images, which aren't free). I translated all 1,324 names into Spanish: most with my own glossary and the rest by hand. From the Plan, any exercise can be swapped for an equivalent: the server keeps sets and rest, adjusts the weight to the equipment, gives the new one its own coach progress and remembers the original so you can go back. The history is untouched.</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Una biblioteca de ejercicios y cambiar los de la rutina</span><span lang="en">An exercise library and swapping routine exercises</span></h3>
+  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">La rutina venía fija: si un ejercicio no te acomodaba o no tenías el equipo, no había cómo cambiarlo sin tocar la base de datos.</span><span lang="en">The routine was fixed: if an exercise didn’t suit you or you lacked the equipment, there was no way to change it without touching the database.</span></div>
+  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Una biblioteca de 1.324 ejercicios con búsqueda, filtros por músculo y equipo, mapa muscular y pasos en español, armada con los datos de un dataset abierto (licencia MIT; sin sus imágenes, que no son libres). Traduje los 1.324 nombres al español: la mayoría con un glosario propio y el resto a mano. Desde Plan, cualquier ejercicio se cambia por uno equivalente: el servidor conserva series y descanso, ajusta el peso al equipo, le da al nuevo su propio progreso del coach y recuerda el original para volver. El historial no se toca.</span><span lang="en">A library of 1,324 exercises with search, muscle and equipment filters, a muscle map and steps in Spanish, built from an open dataset (MIT license; without its images, which aren’t free). I translated all 1,324 names into Spanish: most with my own glossary and the rest by hand. From the Plan, any exercise can be swapped for an equivalent: the server keeps sets and rest, adjusts the weight to the equipment, gives the new one its own coach progress and remembers the original so you can go back. The history is untouched.</span></div>
 </div>
 <div class="telefonos telefonos-4">
   <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_biblioteca.webp" alt="Biblioteca de ejercicios filtrada por espalda" data-alt-en="Exercise library filtered by back" loading="lazy"></div><figcaption lang="es">Biblioteca</figcaption><figcaption lang="en">Library</figcaption></figure>
@@ -242,148 +339,141 @@
   <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_cambiar.webp" alt="Elegir con qué cambiar un ejercicio de la rutina" data-alt-en="Choosing what to swap a routine exercise for" loading="lazy"></div><figcaption lang="es">Cambiar un ejercicio</figcaption><figcaption lang="en">Swap an exercise</figcaption></figure>
   <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_cambiar_confirmar.webp" alt="Confirmación del cambio" data-alt-en="Swap confirmation" loading="lazy"></div><figcaption lang="es">Confirmar el cambio</figcaption><figcaption lang="en">Confirm the swap</figcaption></figure>
 </div>
-
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">6. Ordenar: Hoy, hábitos y una bienvenida que arma el plan</span><span lang="en">6. Tidying up: Today, habits and a welcome that builds your plan</span></div>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Cada pantalla repetía la misma lista de ejercicios, la cabecera ocupaba más que el contenido y el rojo estaba en todas partes, así que nada se veía como lo principal. Además, una cuenta nueva llegaba a un plan genérico que no era suyo.</span><span lang="en">Every screen repeated the same exercise list, the header took more room than the content and red was everywhere, so nothing looked like the main thing. A new account also landed on a generic plan that wasn't theirs.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Cuatro pestañas (Hoy, Progreso, Biblioteca, Tú) y una pantalla Hoy con lo que importa ese día: el entreno, el agua con autoguardado, la proteína, cuántos entrenos van esta semana y los días sin bebidas azucaradas, cada uno con su racha. El rojo quedó solo para la acción. Cambié la animación de la llama por una propia en SVG (la librería de la anterior pesaba 169 KB) y el JavaScript bajó de 360 a 293 KB. La cuenta nueva empieza con siete preguntas, una por pantalla (objetivo, días, tiempo, lugar y equipo, nivel y medidas), y con eso el servidor arma el plan: ajusta días y nivel, calcula la meta de proteína según el peso y el objetivo, y cambia los ejercicios que necesitan un equipo que la persona no tiene. Registrarse está limitado a 5 intentos por hora por IP.</span><span lang="en">Four tabs (Today, Progress, Library, You) and a Today screen with what matters that day: the workout, water with autosave, protein, how many workouts this week and days without sugary drinks, each with its own streak. Red is now only for action. I replaced the flame animation with my own SVG (the previous library weighed 169 KB) and the JavaScript dropped from 360 to 293 KB. A new account starts with seven questions, one per screen (goal, days, time, place and equipment, level and measurements), and the server builds the plan from them: it adjusts days and level, works out the protein target from weight and goal, and swaps exercises that need equipment the person doesn't have. Signing up is limited to 5 attempts per hour per IP.</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Ordenar: Hoy, hábitos y una bienvenida que arma el plan</span><span lang="en">Tidying up: Today, habits and a welcome that builds your plan</span></h3>
+  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Cada pantalla repetía la misma lista de ejercicios, la cabecera ocupaba más que el contenido y el rojo estaba en todas partes, así que nada se veía como lo principal. Además, una cuenta nueva llegaba a un plan genérico que no era suyo.</span><span lang="en">Every screen repeated the same exercise list, the header took more room than the content and red was everywhere, so nothing looked like the main thing. A new account also landed on a generic plan that wasn’t theirs.</span></div>
+  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Cuatro pestañas (Hoy, Progreso, Biblioteca, Tú) y una pantalla Hoy con lo que importa ese día: el entreno, el agua con autoguardado, la proteína, cuántos entrenos van esta semana y los días sin bebidas azucaradas, cada uno con su racha. El rojo quedó solo para la acción. Cambié la animación de la llama por una propia en SVG (la librería de la anterior pesaba 169 KB) y el JavaScript bajó de 360 a 293 KB. La cuenta nueva empieza con siete preguntas, una por pantalla (objetivo, días, tiempo, lugar y equipo, nivel y medidas), y con eso el servidor arma el plan: ajusta días y nivel, calcula la meta de proteína según el peso y el objetivo, y cambia los ejercicios que necesitan un equipo que la persona no tiene. Registrarse está limitado a 5 intentos por hora por IP.</span><span lang="en">Four tabs (Today, Progress, Library, You) and a Today screen with what matters that day: the workout, water with autosave, protein, how many workouts this week and days without sugary drinks, each with its own streak. Red is now only for action. I replaced the flame animation with my own SVG (the previous library weighed 169 KB) and the JavaScript dropped from 360 to 293 KB. A new account starts with seven questions, one per screen (goal, days, time, place and equipment, level and measurements), and the server builds the plan from them: it adjusts days and level, works out the protein target from weight and goal, and swaps exercises that need equipment the person doesn’t have. Signing up is limited to 5 attempts per hour per IP.</span></div>
 </div>
 <div class="telefonos telefonos-2">
   <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_bienvenida.webp" alt="Primera pregunta de la bienvenida: qué quieres lograr" data-alt-en="First welcome question: what do you want to achieve" loading="lazy"></div><figcaption lang="es">Bienvenida</figcaption><figcaption lang="en">Welcome</figcaption></figure>
   <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_nutri.webp" alt="Nutrición con proteína, porciones, agua y los últimos 14 días" data-alt-en="Nutrition with protein, portions, water and the last 14 days" loading="lazy"></div><figcaption lang="es">Nutrición</figcaption><figcaption lang="en">Nutrition</figcaption></figure>
 </div>
-
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">7. La serie en el celular, sin scroll</span><span lang="en">7. The set on a phone, without scrolling</span></div>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Aun con los controles abajo, la serie seguía pidiendo scroll: la pantalla medía unos 1.070 px en un celular de 800, y el récord, la carga y el músculo quedaban escondidos tras el botón. El anillo del reloj salía ovalado (203 × 265 px en un ancho de 390) porque una regla pensada para el computador lo limitaba, y la figura del ejercicio, que es lo que se mira para hacerlo bien, medía unos 100 px.</span><span lang="en">Even with the controls at the bottom, the set screen still needed scrolling: it was about 1,070 px tall on an 800 px phone, and the record, the load and the muscle hid behind the button. The timer ring came out oval (203 × 265 px on a 390 px-wide screen) because a desktop rule was capping it, and the exercise figure, the thing you look at to do it right, was about 100 px.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Miré cómo lo resuelven las apps de entreno y repartí la pantalla por prioridad: arriba el ejercicio y los sets como segmentos; al centro la figura, que usa todo el alto que sobra (unos 360 px en un iPhone); una fila con la última vez, el récord, el objetivo y la carga; y abajo, fijos, las repeticiones y «Registrar». Lo secundario (la nota, el músculo, saltar o terminar) vive en una hoja que sube desde abajo. El anillo grande quedó para el descanso, donde sí importa la cuenta regresiva. Lo probé con capturas automáticas en dos tamaños, 390 × 844 y 360 × 640: en ambos cabe entera, sin scroll.</span><span lang="en">I looked at how workout apps solve it and split the screen by priority: the exercise and the sets as segments at the top; the figure in the middle, using all the spare height (about 360 px on an iPhone); a row with last time, record, target and load; and fixed at the bottom, the reps and «Log». The secondary things (the note, the muscle, skip or finish) live in a sheet that slides up. The big ring was kept for the rest screen, where the countdown matters. I tested it with automated screenshots at two sizes, 390 × 844 and 360 × 640: on both it fits whole, with no scrolling.</span></div>
+  <h3 class="titulo-cambio"><span lang="es">La serie en el celular, sin scroll</span><span lang="en">The set on a phone, without scrolling</span></h3>
+  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Aun con los controles abajo, la serie seguía pidiendo scroll: la pantalla medía unos 1.070 px en un celular de 800, y el récord, la carga y el músculo quedaban escondidos tras el botón. El anillo del reloj salía ovalado (203 × 265 px en un ancho de 390) porque una regla pensada para el computador lo limitaba, y la figura del ejercicio, que es lo que se mira para hacerlo bien, medía unos 100 px.</span><span lang="en">Even with the controls at the bottom, the set screen still needed scrolling: it was about 1,070 px tall on an 800 px phone, and the record, the load and the muscle hid behind the button. The timer ring came out oval (203 × 265 px on a 390 px-wide screen) because a desktop rule was capping it, and the exercise figure, the thing you look at to do it right, was about 100 px.</span></div>
+  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Miré cómo lo resuelven las apps de entreno y repartí la pantalla por prioridad: arriba el ejercicio y los sets como segmentos; al centro la figura, que usa todo el alto que sobra (unos 360 px en un iPhone); una fila con la última vez, el récord, el objetivo y la carga; y abajo, fijos, las repeticiones y «Registrar». Lo secundario (la nota, el músculo, saltar o terminar) vive en una hoja que sube desde abajo. El anillo grande quedó para el descanso, donde sí importa la cuenta regresiva. Lo probé con capturas automáticas en dos tamaños, 390 × 844 y 360 × 640: en ambos cabe entera, sin scroll.</span><span lang="en">I looked at how workout apps solve it and split the screen by priority: the exercise and the sets as segments at the top; the figure in the middle, using all the spare height (about 360 px on an iPhone); a row with last time, record, target and load; and fixed at the bottom, the reps and “Log”. The secondary things (the note, the muscle, skip or finish) live in a sheet that slides up. The big ring was kept for the rest screen, where the countdown matters. I tested it with automated screenshots at two sizes, 390 × 844 and 360 × 640: on both it fits whole, with no scrolling.</span></div>
 </div>
 <div class="telefonos telefonos-3">
   <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_v2_entreno.webp" alt="La serie antes: anillo ovalado y chico, y la pantalla pide scroll" data-alt-en="The set before: a small oval ring, and the screen needs scrolling" loading="lazy"></div><figcaption lang="es">Antes</figcaption><figcaption lang="en">Before</figcaption></figure>
   <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_entreno_mie.webp" alt="La serie después: figura grande, datos en una fila y los controles abajo" data-alt-en="The set after: large figure, data in one row and controls at the bottom" loading="lazy"></div><figcaption lang="es">Después</figcaption><figcaption lang="en">After</figcaption></figure>
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_mas.webp" alt="La hoja «Más»: nota de la serie, músculo, saltar y terminar" data-alt-en="The «More» sheet: set note, muscle, skip and finish" loading="lazy"></div><figcaption lang="es">La hoja «Más»</figcaption><figcaption lang="en">The «More» sheet</figcaption></figure>
+  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_mas.webp" alt="La hoja «Más»: nota de la serie, músculo, saltar y terminar" data-alt-en="The “More” sheet: set note, muscle, skip and finish" loading="lazy"></div><figcaption lang="es">La hoja «Más»</figcaption><figcaption lang="en">The “More” sheet</figcaption></figure>
 </div>
-
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">8. Que nunca quede en negro</span><span lang="en">8. Never stuck on a black screen</span></div>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">En el celular, a veces la app se quedaba cargando en negro. La causa estaba en dos lugares a la vez: cuando se pedía un archivo que ya no existía tras publicar una versión nueva, el servidor contestaba con la página de inicio y un «todo bien», y el service worker (la caché que hace abrir la app al instante) guardaba esa página como si fuera el código de la pantalla. Además, la recarga automática ocurría una sola vez por sesión, y una app instalada vive días abierta.</span><span lang="en">On the phone, the app sometimes got stuck loading on black. The cause was in two places at once: when a file that no longer existed after a new release was requested, the server answered with the home page and a «success», and the service worker (the cache that makes the app open instantly) stored that page as if it were the screen's code. On top of that, the automatic reload happened only once per session, and an installed app stays open for days.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Un archivo que no existe responde «no existe» (404). La caché pasó a una versión nueva que borra lo que estaba dañado, y la app abre buscando primero la versión nueva: usa la copia guardada solo si el servidor tarda más de 3 segundos (el plan gratis de Render se duerme). Al detectar una versión nueva se recarga sola, nunca en medio de un entreno, y la busca cada vez que vuelves a abrirla. La primera consulta tiene un plazo de 20 segundos y se reintenta, también cuando Render contesta con error mientras despierta.</span><span lang="en">A file that doesn't exist now answers «not found» (404). The cache moved to a new version that wipes whatever was corrupted, and the app opens by trying the new version first: it uses the saved copy only if the server takes more than 3 seconds (Render's free plan sleeps). When it detects a new version it reloads itself, never in the middle of a workout, and it looks for one every time you reopen it. The first request has a 20-second limit and is retried, including when Render answers with an error while waking up.</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Que nunca quede en negro</span><span lang="en">Never stuck on a black screen</span></h3>
+  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">En el celular, a veces la app se quedaba cargando en negro. La causa estaba en dos lugares a la vez: cuando se pedía un archivo que ya no existía tras publicar una versión nueva, el servidor contestaba con la página de inicio y un «todo bien», y el service worker (la caché que hace abrir la app al instante) guardaba esa página como si fuera el código de la pantalla. Además, la recarga automática ocurría una sola vez por sesión, y una app instalada vive días abierta.</span><span lang="en">On the phone, the app sometimes got stuck loading on black. The cause was in two places at once: when a file that no longer existed after a new release was requested, the server answered with the home page and a “success”, and the service worker (the cache that makes the app open instantly) stored that page as if it were the screen’s code. On top of that, the automatic reload happened only once per session, and an installed app stays open for days.</span></div>
+  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Un archivo que no existe responde «no existe» (404). La caché pasó a una versión nueva que borra lo que estaba dañado, y la app abre buscando primero la versión nueva: usa la copia guardada solo si el servidor tarda más de 3 segundos (el plan gratis de Render se duerme). Al detectar una versión nueva se recarga sola, nunca en medio de un entreno, y la busca cada vez que vuelves a abrirla. La primera consulta tiene un plazo de 20 segundos y se reintenta, también cuando Render contesta con error mientras despierta.</span><span lang="en">A file that doesn’t exist now answers “not found” (404). The cache moved to a new version that wipes whatever was corrupted, and the app opens by trying the new version first: it uses the saved copy only if the server takes more than 3 seconds (Render’s free plan sleeps). When it detects a new version it reloads itself, never in the middle of a workout, and it looks for one every time you reopen it. The first request has a 20-second limit and is retried, including when Render answers with an error while waking up.</span></div>
 </div>
-
-
-<h2 id="coach-ia" data-corto-es="Coach con IA" data-corto-en="AI coach"><span lang="es">El coach con IA</span><span lang="en">The AI coach</span></h2>
+</details>
+<details class="mas">
+<summary><span lang="es">El coach con IA y sus límites</span><span lang="en">The AI coach and its limits</span></summary>
 <p lang="es">El coach de reglas solo mira números: repeticiones y pesos. No puede saber que te torciste un tobillo ni que hoy solo tienes 15 minutos. Le sumé un coach con IA: conversas con él como con un entrenador y no solo responde, también actúa sobre tu plan.</p>
-<p lang="en">The rules-based coach only looks at numbers: reps and weights. It can't know you twisted an ankle or that you only have 15 minutes today. I added an AI coach: you talk to it like you would a trainer, and it doesn't just answer, it also acts on your plan.</p>
-
+<p lang="en">The rules-based coach only looks at numbers: reps and weights. It can’t know you twisted an ankle or that you only have 15 minutes today. I added an AI coach: you talk to it like you would a trainer, and it doesn’t just answer, it also acts on your plan.</p>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">1. Una IA que actúa, con herramientas acotadas</span><span lang="en">1. An AI that acts, with tightly scoped tools</span></div>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Un chat que solo da consejos no cambia nada, porque los ajustes los tendrías que hacer tú. Y una IA con acceso libre a la base de datos sería un riesgo.</span><span lang="en">A chat that only gives advice changes nothing, because you'd have to make the adjustments yourself. And an AI with free access to the database would be a risk.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Gemini (plan gratuito) recibe el contexto de la persona: perfil, rutina de hoy, cómo viene entrenando y sus notas. Para actuar solo tiene seis herramientas: anotar o borrar una nota, ver las rutinas, buscar ejercicios en la biblioteca (con palabras que debe evitar, por ejemplo «salto» si el problema es un tobillo), cambiar un ejercicio y volver al original. Son las mismas funciones que usa la app, así que cada cambio es real, queda anotado bajo su respuesta y se puede deshacer.</span><span lang="en">Gemini (free plan) gets the person's context: profile, today's routine, how they've been training and their notes. To act it has just six tools: write or delete a note, list the routines, search the library for exercises (with words to avoid, for example «jump» if the problem is an ankle), swap an exercise and go back to the original. They are the same functions the app uses, so every change is real, shown under its reply and reversible.</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Una IA que actúa, con herramientas acotadas</span><span lang="en">An AI that acts, with tightly scoped tools</span></h3>
+  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Un chat que solo da consejos no cambia nada, porque los ajustes los tendrías que hacer tú. Y una IA con acceso libre a la base de datos sería un riesgo.</span><span lang="en">A chat that only gives advice changes nothing, because you’d have to make the adjustments yourself. And an AI with free access to the database would be a risk.</span></div>
+  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Gemini (plan gratuito) recibe el contexto de la persona: perfil, rutina de hoy, cómo viene entrenando y sus notas. Para actuar solo tiene seis herramientas: anotar o borrar una nota, ver las rutinas, buscar ejercicios en la biblioteca (con palabras que debe evitar, por ejemplo «salto» si el problema es un tobillo), cambiar un ejercicio y volver al original. Son las mismas funciones que usa la app, así que cada cambio es real, queda anotado bajo su respuesta y se puede deshacer.</span><span lang="en">Gemini (free plan) gets the person’s context: profile, today’s routine, how they’ve been training and their notes. To act it has just six tools: write or delete a note, list the routines, search the library for exercises (with words to avoid, for example “jump” if the problem is an ankle), swap an exercise and go back to the original. They are the same functions the app uses, so every change is real, shown under its reply and reversible.</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">2. Ponerle límites a una IA</span><span lang="en">2. Putting limits on an AI</span></div>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Un modelo puede inventar, saturarse o gastar la cuota gratuita, y con una lesión no puede improvisar.</span><span lang="en">A model can make things up, get overloaded or burn through the free quota, and with an injury it can't improvise.</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Ponerle límites a una IA</span><span lang="en">Putting limits on an AI</span></h3>
+  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Un modelo puede inventar, saturarse o gastar la cuota gratuita, y con una lesión no puede improvisar.</span><span lang="en">A model can make things up, get overloaded or burn through the free quota, and with an injury it can’t improvise.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Sus instrucciones le prohíben diagnosticar o recetar y le piden que, ante dolor fuerte, hinchazón o síntomas como mareo, recomiende ver a un profesional. Puede encadenar hasta 8 rondas de herramientas por mensaje y en la última se le obliga a contestar. Hay un tope de 20 mensajes por día por cuenta (40 compartidos en la demo). Lo que recuerda de ti son notas visibles que puedes borrar. Si el modelo principal está saturado, prueba con otros dos gratuitos, y si Gemini falla o no hay clave, la app sigue con el coach de reglas. En pantalla se avisa que, en el plan gratuito, Google puede usar las conversaciones.</span><span lang="en">Its instructions forbid diagnosing or prescribing and tell it to recommend seeing a professional when there is strong pain, swelling or symptoms like dizziness. It can chain up to 8 rounds of tools per message, and on the last one it is forced to answer. There is a cap of 20 messages per day per account (40 shared on the demo). What it remembers about you is visible notes you can delete. If the main model is overloaded it tries two other free ones, and if Gemini fails or there is no key the app carries on with the rules-based coach. The screen warns that, on the free plan, Google may use the conversations.</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">3. Probar una IA sin gastar cuota</span><span lang="en">3. Testing an AI without spending quota</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Probar una IA sin gastar cuota</span><span lang="en">Testing an AI without spending quota</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Probar contra la API real es lento, gasta cuota y no da el mismo resultado dos veces.</span><span lang="en">Testing against the real API is slow, spends quota and never gives the same result twice.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">La llamada a Gemini se inyecta como una dependencia. Las pruebas automáticas usan un «Gemini» falso con respuestas guionadas y comprueban, sin red ni clave, que ante una lesión el coach anota, busca ejercicios sin cargar la zona y cambia el de la rutina; que si el modelo principal está saturado responde con el de respaldo; que la última ronda contesta sin herramientas, y que se respeta el límite diario.</span><span lang="en">The Gemini call is injected as a dependency. The automated tests use a fake «Gemini» with scripted replies and check, with no network or key, that for an injury the coach logs a note, searches for exercises that spare the area and swaps the routine's one; that if the main model is overloaded it answers with the backup; that the last round answers without tools; and that the daily limit is respected.</span></div>
+  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">La llamada a Gemini se inyecta como una dependencia. Las pruebas automáticas usan un «Gemini» falso con respuestas guionadas y comprueban, sin red ni clave, que ante una lesión el coach anota, busca ejercicios sin cargar la zona y cambia el de la rutina; que si el modelo principal está saturado responde con el de respaldo; que la última ronda contesta sin herramientas, y que se respeta el límite diario.</span><span lang="en">The Gemini call is injected as a dependency. The automated tests use a fake “Gemini” with scripted replies and check, with no network or key, that for an injury the coach logs a note, searches for exercises that spare the area and swaps the routine’s one; that if the main model is overloaded it answers with the backup; that the last round answers without tools; and that the daily limit is respected.</span></div>
 </div>
 <figure class="codigo">
-  <div class="codigo-barra"><b>coach_ia.ts</b><span lang="es">TypeScript · un mensaje del coach (resumido)</span><span lang="en">TypeScript · one coach message (condensed)</span></div>
-  <pre><code><span class="c">// Un mensaje: el modelo responde o pide herramientas; se ejecutan aquí, contra la base, y se le devuelve el resultado.</span>
+  <div class="codigo-barra"><b>coach_ia.ts</b><span lang="es">TypeScript, un mensaje del coach (resumido)</span><span lang="en">TypeScript, one coach message (condensed)</span></div>
+  <pre><code><span class="c">// Un mensaje: el modelo responde o pide herramientas; se ejecutan aquí,
+// contra la base, y se le devuelve el resultado.</span>
 <span class="k">for</span> (<span class="k">let</span> vuelta = <span class="n">0</span>; vuelta &lt;= VUELTAS; vuelta++) {
-  <span class="k">const</span> res = <span class="k">await</span> llamar({ model: modelos[m], system_instruction: sistema, input: entrada, tools: HERRAMIENTAS, store: <span class="k">false</span>,
+  <span class="k">const</span> res = <span class="k">await</span> llamar({ model: modelos[m], system_instruction: sistema, input: entrada,
+      tools: HERRAMIENTAS, store: <span class="k">false</span>,
     generation_config: { max_output_tokens: <span class="n">900</span>,
-      tool_choice: vuelta === VUELTAS ? <span class="s">'none'</span> : <span class="s">'auto'</span> } });   <span class="c">// la última vuelta obliga a contestar</span>
+      tool_choice: vuelta === VUELTAS ? <span class="s">'none'</span> : <span class="s">'auto'</span> } });   <span class="c">// la última solo responde</span>
 
   <span class="k">const</span> llamadas = res.steps.filter((p) =&gt; p.type === <span class="s">'function_call'</span>);
   <span class="k">if</span> (!llamadas.length || vuelta === VUELTAS) { respuesta = textoDe(res.steps); <span class="k">break</span>; }
 
   entrada.push(...res.steps);
   <span class="k">for</span> (<span class="k">const</span> c <span class="k">of</span> llamadas) {
-    <span class="k">const</span> r = <span class="k">await</span> ejecutar(db, u, hoy, c.name, c.arguments, acciones);   <span class="c">// las mismas funciones que usa la app</span>
-    entrada.push({ type: <span class="s">'function_result'</span>, call_id: c.id, name: c.name, result: JSON.stringify(r) });
+    <span class="k">const</span> r = <span class="k">await</span> ejecutar(db, u, hoy, c.name, c.arguments, acciones);
+    entrada.push({ type: <span class="s">'function_result'</span>, call_id: c.id, name: c.name,
+                   result: JSON.stringify(r) });
   }
 }</code></pre>
   <figcaption lang="es">El corazón del coach con IA, resumido del servidor. El modelo nunca toca la base de datos: pide una herramienta, el servidor la ejecuta con las funciones de la app y le devuelve el resultado. Si el modelo principal está saturado, el bucle pasa al de respaldo, y la última ronda no deja pedir más herramientas.</figcaption>
-  <figcaption lang="en">The heart of the AI coach, condensed from the server. The model never touches the database: it asks for a tool, the server runs it with the app's own functions and hands the result back. If the main model is overloaded the loop moves to the backup one, and the last round doesn't allow more tool calls.</figcaption>
+  <figcaption lang="en">The heart of the AI coach, condensed from the server. The model never touches the database: it asks for a tool, the server runs it with the app’s own functions and hands the result back. If the main model is overloaded the loop moves to the backup one, and the last round doesn’t allow more tool calls.</figcaption>
 </figure>
-<div class="telefonos telefonos-2">
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_plan_lun.webp" alt="Hoy, con el acceso «¿Algo cambió hoy?» al coach" data-alt-en="Today, with the «Did anything change today?» shortcut to the coach" loading="lazy"></div><figcaption lang="es">Desde Hoy</figcaption><figcaption lang="en">From Today</figcaption></figure>
-  <figure class="telefono"><div class="marco-cel"><img decoding="async" width="780" height="1688" src="img/web/ft_coach.webp" alt="El coach anota la lesión y cambia cuatro ejercicios de la rutina" data-alt-en="The coach logs the injury and swaps four exercises in the routine" loading="lazy"></div><figcaption lang="es">Anota y cambia la rutina</figcaption><figcaption lang="en">Logs it and changes the routine</figcaption></figure>
-</div>
-
-<h2 id="aprendi" data-corto-es="Aprendizajes" data-corto-en="Lessons"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></h2>
+</details>
+<details class="mas">
+<summary><span lang="es">Otros aprendizajes</span><span lang="en">Other lessons</span></summary>
 <ul lang="es">
   <li>Migrar es más que reescribir: lo difícil fue traer los datos reales tal como estaban, con sus versiones y sus errores, sin perder nada.</li>
-  <li>Con un servidor lento, lo que más se nota es hacer menos viajes y mostrar algo de inmediato, más que optimizar el código.</li>
+  <li>Con un servidor lento, sirvió más hacer menos viajes y mostrar algo de inmediato que optimizar el código.</li>
   <li>Separar sugerir de decidir: la app propone la subida, pero la persona confirma, y eso le da confianza en el coach.</li>
   <li>Versionar el esquema de datos desde el principio permitió agregar hojas y columnas sin romper el historial ya guardado.</li>
   <li>Para salir del diseño genérico sirvió probar varias direcciones sobre la app real, no sobre bocetos: así se nota qué funciona con los datos de verdad.</li>
-  <li>Con una IA importa más lo que no la dejas hacer que lo que sabe: herramientas acotadas, límites de uso, un respaldo que no depende de ella y pruebas con una IA simulada.</li>
+  <li>A la IA hay que ponerle límites: herramientas acotadas, límites de uso, un respaldo que no depende de ella y pruebas con una IA simulada.</li>
   <li>Un fallo que ocurre «a veces» suele tener dos causas: aquí, un servidor que respondía «todo bien» sin ser cierto y una caché que se lo creía.</li>
 </ul>
 <ul lang="en">
   <li>Migrating is more than rewriting: the hard part was bringing the real data as it was, with its versions and its mistakes, without losing anything.</li>
-  <li>With a slow server, what you notice most is making fewer round trips and showing something right away, more than optimizing code.</li>
+  <li>With a slow server, making fewer round trips and showing something right away helped more than optimizing code.</li>
   <li>Separating suggesting from deciding: the app proposes the step up but the person confirms it, which builds trust in the coach.</li>
   <li>Versioning the data schema from the start let me add sheets and columns without breaking the saved history.</li>
   <li>To move away from a generic design, trying several directions on the real app, not on sketches, showed what works with real data.</li>
-  <li>With an AI, what you don't let it do matters more than what it knows: scoped tools, usage limits, a fallback that doesn't depend on it and tests with a simulated AI.</li>
-  <li>A failure that happens «sometimes» usually has two causes: here, a server that answered «all good» when it wasn't and a cache that believed it.</li>
+  <li>An AI needs limits: scoped tools, usage limits, a fallback that doesn’t depend on it and tests with a simulated AI.</li>
+  <li>A failure that happens “sometimes” usually has two causes: here, a server that answered “all good” when it wasn’t and a cache that believed it.</li>
 </ul>
-<div class="etiquetas"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Vitest</span><span>JavaScript</span><span>Google Apps Script</span><span>Canvas</span><span>PWA</span><span>Service Worker</span><span>Gemini API</span><span lang="es">Diseño de interfaz</span><span lang="en">UI design</span></div>
+</details>
 <p class="nota" lang="es">Capturas de la app real con datos de ejemplo; las marcadas «Antes» son del diseño anterior. En la conversación del coach con IA, la respuesta es la que dio Gemini en una prueba real, repetida aquí con datos de ejemplo. El código completo es privado; el núcleo (el coach con sus pruebas y el generador de la biblioteca) es <a href="https://github.com/BandiohGames/fittracker-nucleo" target="_blank" rel="noopener">público en GitHub</a>.</p>
-<p class="nota" lang="en">Screenshots of the real app with sample data; those marked «Before» show the previous design. In the AI coach conversation, the reply is the one Gemini gave in a real test, repeated here with sample data. The full code is private; its core (the coach with its tests and the library builder) is <a href="https://github.com/BandiohGames/fittracker-nucleo" target="_blank" rel="noopener">public on GitHub</a>.</p>
-
-<nav class="navegar-caso" aria-label="Más proyectos" data-aria-label-en="More projects">
-  <a class="volver" href="web"><span class="flecha" aria-hidden="true">←</span><span><small lang="es">Volver a</small><small lang="en">Back to</small><b lang="es">Desarrollo web</b><b lang="en">Web development</b></span></a>
-  <a class="siguiente" href="quila"><span><small lang="es">Siguiente proyecto</small><small lang="en">Next project</small><b>Quila Surf Club</b></span><span class="flecha" aria-hidden="true">→</span></a>
-</nav>
-</main>
-<div class="ancho">
-<!--comun:sobre-->
-<section id="sobre">
-  <h2 class="titulo"><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
-  <div class="sobre">
-    <div>
-      <p lang="es">Soy Analista Programador titulado de INACAP y vivo en Santiago de Chile. Hago videojuegos como <b>bandioh games</b>, aplicaciones web que la gente usa a diario y pixel art desde 2023.</p>
-      <p lang="en">I'm a software developer with a Programmer Analyst degree from INACAP, based in Santiago, Chile. Since 2023 I've been making games as <b>bandioh games</b>, web apps people use every day, and pixel art.</p>
-      <p lang="es">Trabajo en ciclos cortos: construir, ponerlo en manos de alguien, mirar dónde se traba y corregir. Uso IA como herramienta de programación; el diseño, la escritura, el arte y las pruebas los dirijo yo.</p>
-      <p lang="en">I work in short cycles: build it, put it in someone's hands, watch where they get stuck and fix it. I use AI as a programming tool; I direct the design, writing, art and testing.</p>
-    </div>
-    <div class="habilidades">
-      <div><b lang="es">Motores</b><b lang="en">Engines</b><span>Godot 4 (GDScript, 2D y 3D) · Unity (C#)</span></div>
-      <div><b>Web</b><span>React · TypeScript · Node.js · JavaScript · HTML/CSS · Google Apps Script</span></div>
-      <div><b lang="es">Programación</b><b lang="en">Programming</b><span>Python · SQL (PostgreSQL) · Git · C#</span></div>
-      <div><b lang="es">Arte</b><b lang="en">Art</b><span>Aseprite · Blender · Photopea</span></div>
-      <div><b lang="es">Idiomas</b><b lang="en">Languages</b><span lang="es">Español nativo · inglés y portugués intermedio</span><span lang="en">Native Spanish · intermediate English and Portuguese</span></div>
-    </div>
-  </div>
+<p class="nota" lang="en">Screenshots of the real app with sample data; those marked “Before” show the previous design. In the AI coach conversation, the reply is the one Gemini gave in a real test, repeated here with sample data. The full code is private; its core (the coach with its tests and the library builder) is <a href="https://github.com/BandiohGames/fittracker-nucleo" target="_blank" rel="noopener">public on GitHub</a>.</p>
 </section>
-<!--/comun:sobre-->
-
-<!--comun:contacto-->
-<section id="contacto">
-  <h2 class="titulo"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
-  <p class="contacto-intro" lang="es">¿Tienes un proyecto o un puesto en mente? Escríbeme.</p>
-  <p class="contacto-intro" lang="en">Have a project or a role in mind? Get in touch.</p>
-  <div class="contacto">
-    <div class="correos">
-      <a class="sobre-correo blanco" href="mailto:esteban.flores.dio@gmail.com"><small><span lang="es">Escríbeme a</span><span lang="en">Email me at</span></small><b>esteban.flores.dio@gmail.com</b></a>
-    </div>
-    <div class="redes">
-      <a class="red" href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b><small>esteban-flores-pizarro</small></span></a>
-    </div>
-  </div>
-</section>
-<!--/comun:contacto-->
 </div>
+</div></section>
+
+<div class="banda cierre"><nav class="sigue ancho" aria-label="Más proyectos" data-aria-label-en="More projects">
+<a class="boton vuelve" href="web"><span lang="es">Volver a Aplicaciones web</span><span lang="en">Back to Web apps</span></a>
+<a class="boton" href="quila"><span lang="es">Siguiente: Quila Surf Club</span><span lang="en">Next: Quila Surf Club</span></a>
+</nav></div>
+
+</main>
+
 <!--comun:pie-->
-<footer><div class="ancho">© 2026 Esteban Flores Pizarro · bandioh games</div></footer>
+<footer class="pie" id="contacto"><div class="ancho">
+    <div class="escribe"><h2><span lang="es">Escríbeme</span><span lang="en">Email me</span></h2>
+      <a href="mailto:esteban.flores.dio@gmail.com">esteban.flores.dio@gmail.com</a></div>
+    <div class="col">
+      <h2><span lang="es">Currículum en PDF</span><span lang="en">Résumé (PDF)</span></h2>
+      <ul>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Videojuegos.pdf" target="_blank" rel="noopener">Videojuegos</a><a lang="en" href="cv/CV_Esteban_Flores_Game_Developer.pdf" target="_blank" rel="noopener">Games</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Web.pdf" target="_blank" rel="noopener">Web</a><a lang="en" href="cv/CV_Esteban_Flores_Web_Developer.pdf" target="_blank" rel="noopener">Web</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Datos.pdf" target="_blank" rel="noopener">Datos y soporte TI</a><a lang="en" href="cv/CV_Esteban_Flores_Data_IT.pdf" target="_blank" rel="noopener">Data and IT support</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2><span lang="es">En línea</span><span lang="en">Online</span></h2>
+      <ul class="en-dos">
+        <li><a href="https://github.com/BandiohGames" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></li>
+        <li><a href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Esteban Flores</h2>
+      <ul>
+        <li lang="es">Analista Programador titulado de INACAP, en Santiago de Chile.</li>
+        <li lang="en">Higher-level technical degree in programming from INACAP, based in Santiago, Chile.</li>
+        <li><a href="./#sobre"><span lang="es">Sobre mí</span><span lang="en">About me</span></a></li>
+        <li><a href="./#ia"><span lang="es">Cómo trabajo con IA</span><span lang="en">How I work with AI</span></a></li>
+      </ul>
+    </div>
+    <div class="base"><span>© 2026 Esteban Flores Pizarro, bandioh games</span>
+      <span class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></span></div>
+</div></footer>
 <!--/comun:pie-->
-<div id="visor"><img decoding="async" alt=""></div>
+<div id="visor"><img alt=""></div>
 </body>
 </html>

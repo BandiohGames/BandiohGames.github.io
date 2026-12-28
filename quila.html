@@ -1,93 +1,162 @@
 <!doctype html>
-<html lang="es" data-l="es" data-titulo-en="Quila Surf Club · how I built it">
+<html lang="es" data-l="es" data-titulo-en="Quila Surf Club: how I built it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://bandiohgames.github.io/quila">
-<title>Quila Surf Club · cómo lo hice</title>
-<meta name="description" content="Caso de estudio de Quila Surf Club: arriendo de tablas y escuela de surf en React y TypeScript, con panel del dueño, mostrador con QR y tres idiomas." data-en="Quila Surf Club case study: surfboard rental and surf school in React and TypeScript, with an owner dashboard, a QR counter and three languages.">
-<meta property="og:image" content="https://bandiohgames.github.io/img/web/quila_portada.jpg">
+<title>Quila Surf Club: cómo lo hice</title>
+<meta name="description" content="Quila Surf Club: arriendo de tablas y escuela de surf en React y TypeScript, con panel del dueño, mostrador con QR y tres idiomas." data-en="Quila Surf Club: surfboard rental and a surf school in React and TypeScript, with an owner dashboard, a QR counter and three languages.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quila Surf Club: cómo lo hice">
+<meta property="og:description" content="Quila Surf Club: arriendo de tablas y escuela de surf en React y TypeScript, con panel del dueño, mostrador con QR y tres idiomas.">
+<meta property="og:image" content="https://bandiohgames.github.io/img/og/quila.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120a0c">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono_32.png">
 <link rel="apple-touch-icon" href="img/icono_180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=6171b0f0">
-<link rel="stylesheet" href="secciones.css?v=7babe574">
-<script src="sitio.js?v=e04ee9ea"></script>
+<link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sitio.css?v=38e41711">
+<script src="sitio.js?v=6c2786b9"></script>
 </head>
-<body class="area-web">
+<body class="de-caso">
 
 <!--comun:cabecera-->
-<header><div class="ancho">
-  <a class="marca" href="./"><img class="logo" decoding="async" src="img/marca.png" alt="bandioh games · inicio" data-alt-en="bandioh games · home"></a>
-  <nav>
+<a class="saltar-a" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<header class="cab"><div class="ancho">
+  <a class="marca" href="./"><img src="img/mapache_barra.svg" width="64" height="64" alt="Inicio" data-alt-en="Home"><img class="letras" src="img/marca_letras.svg" width="752" height="256" alt="bandioh games" data-alt-en="bandioh games"></a>
+  <a class="yo" href="./" tabindex="-1" aria-label="Esteban Flores, inicio" data-aria-label-en="Esteban Flores, home"><i><b>E</b></i><i><b>S</b></i><i><b>T</b></i><i><b>E</b></i><i><b>B</b></i><i><b>A</b></i><i><b>N</b></i><i><b>F</b></i><i><b>L</b></i><i><b>O</b></i><i><b>R</b></i><i><b>E</b></i><i><b>S</b></i></a>
+  <nav aria-label="Principal" data-aria-label-en="Main">
     <a href="juegos"><span lang="es">Juegos</span><span lang="en">Games</span></a>
-    <a href="web" class="activo" aria-current="page">Web</a>
+    <a href="web" aria-current="page">Web</a>
     <a href="pixel">Pixel art</a>
-    <a href="#sobre"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
     <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
   </nav>
-  <button class="animaciones" aria-pressed="true" title="Animaciones: sí" data-title-en="Animations: on"><span class="icono-anim" aria-hidden="true"></span><span lang="es">Animaciones</span><span lang="en">Animations</span></button>
-  <button class="idioma" aria-label="Cambiar idioma / Change language"><span lang="es"><b>ES</b> · EN</span><span lang="en">ES · <b>EN</b></span></button>
+  <button class="idioma" type="button"><span lang="es"><span lang="en-US">En<span class="resto">glish</span></span></span><span lang="en"><span lang="es-CL">Es<span class="resto">pañol</span></span></span></button>
+  <details class="efectos"><summary><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 2l5 5 5-5M3 7h18v13H3zM6 10h9v7H6zM18 11h.01M18 14h.01"/></svg><span lang="es">Efectos</span><span lang="en">Effects</span></summary>
+    <div class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></div></details>
 </div></header>
 <!--/comun:cabecera-->
 
-<main class="ancho caso" style="padding-top:44px">
-<h1 class="mono" style="font-size:40px;line-height:1.1">Quila Surf Club</h1>
-<p class="bajada" style="color:var(--texto-tenue);font-size:19px;margin:10px 0 20px">
-  <span lang="es">Un sitio de arriendo de tablas y escuela de surf para evaluar un negocio familiar en Brasil: la tienda para el cliente, el panel del dueño y el mostrador del trabajador, en tres idiomas.</span>
-  <span lang="en">A surfboard rental and surf school site to evaluate a family business in Brazil: the shop for customers, the owner's dashboard and the staff counter, in three languages.</span>
-</p>
+<main id="contenido" class="p-quila">
 
-<dl class="resumen-caso" aria-label="Resumen" data-aria-label-en="Summary">
-  <div><dt><span lang="es">Qué hice</span><span lang="en">What I did</span></dt><dd><span lang="es">Todo, en solitario: diseño, interfaz, lógica de reservas, panel del dueño y mostrador con lector de QR.</span><span lang="en">Everything, solo: design, interface, booking logic, owner dashboard and a counter with a QR reader.</span></dd></div>
-  <div><dt><span lang="es">Qué demuestra</span><span lang="en">What it shows</span></dt><dd><span lang="es">Un frontend grande en React y TypeScript pensado para tres tipos de usuario, con idiomas, monedas y unidades desde el principio, y problemas de rendimiento encontrados y medidos.</span><span lang="en">A large React and TypeScript frontend built for three kinds of users, with languages, currencies and units from the start, and performance problems found and measured.</span></dd></div>
-  <div><dt><span lang="es">Resultado</span><span lang="en">Outcome</span></dt><dd><span lang="es">Demo publicada y revisada en celulares de 360 a 412 px y en cuatro temas de luz. Los datos son simulados hasta que el negocio exista.</span><span lang="en">A live demo, checked on phones from 360 to 412 px and in four light themes. The data is simulated until the business exists.</span></dd></div>
-</dl>
-<dl class="ficha-tecnica">
-  <div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Todo, en solitario</span><span lang="en">Everything, solo</span></dd></div>
-  <div><dt><span lang="es">Estado</span><span lang="en">Status</span></dt><dd><span lang="es">Demo publicada, con datos simulados</span><span lang="en">Live demo, with simulated data</span></dd></div>
-  <div><dt><span lang="es">Hecho con</span><span lang="en">Built with</span></dt><dd>React 19, TypeScript, Vite, Tailwind, React Router, Render</dd></div>
-  <div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español, portugués e inglés</span><span lang="en">Spanish, Portuguese and English</span></dd></div>
-  <div><dt><span lang="es">Probar</span><span lang="en">Try it</span></dt><dd><a href="https://quila-surf.onrender.com" target="_blank" rel="noopener">quila-surf.onrender.com</a></dd></div>
-  <div><dt><span lang="es">Acceso demo</span><span lang="en">Demo access</span></dt><dd><span lang="es">Panel: <code>dueno@quilasurf.demo</code> / <code>olas2026</code> · Mostrador: PIN <code>1234</code></span><span lang="en">Dashboard: <code>dueno@quilasurf.demo</code> / <code>olas2026</code> · Counter: PIN <code>1234</code></span></dd></div>
-</dl>
-<div class="franja-datos" style="margin-bottom:26px">
-  <div><b><span lang="es">~15.000</span><span lang="en">~15,000</span></b><span lang="es">líneas de TypeScript</span><span lang="en">lines of TypeScript</span></div>
-  <div><b><span lang="es">~1.080</span><span lang="en">~1,080</span></b><span lang="es">textos traducidos por idioma</span><span lang="en">strings translated per language</span></div>
-  <div><b>4</b><span lang="es">temas de luz</span><span lang="en">light themes</span></div>
-  <div><b>0 $</b><span lang="es">en servidores</span><span lang="en">in hosting</span></div>
+<section class="tapa"><div class="ancho">
+<p class="migas"><a href="web"><span lang="es">Aplicaciones web</span><span lang="en">Web apps</span></a></p>
+<h1>Quila Surf Club</h1>
+<div class="duo">
+<p class="guia" lang="es">Un sitio de arriendo de tablas y escuela de surf, para evaluar un posible negocio familiar en Brasil: la tienda para el cliente, el panel del dueño y el mostrador del trabajador, en tres idiomas.</p>
+<p class="guia" lang="en">A surfboard rental and surf school site, built to evaluate a possible family business in Brazil: the shop for customers, the owner’s dashboard and the staff counter, in three languages.</p>
+<div class="acciones"><a class="boton" href="https://quila-surf.onrender.com" target="_blank" rel="noopener"><span lang="es">Ver la demo</span><span lang="en">See the demo</span></a></div>
 </div>
+<figure class="tapa-medio figura"><video class="sin-barra" src="img/web/quila_portada.mp4" poster="img/web/quila_portada.jpg" width="1600" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Recorrido por la página de inicio de Quila Surf Club" data-aria-label-en="A tour of Quila Surf Club’s home page"></video><figcaption><span lang="es">La página de inicio. El mar y las palmeras se mueven, y después baja por el rack de tablas a escala, la pizarra con el pronóstico, la escuela y el comprobante de reserva.</span><span lang="en">The home page. The sea and palm trees move, then it scrolls through the rack of boards to scale, the forecast board, the school and the booking receipt.</span></figcaption></figure>
+<dl class="datos">
+<div><dt><span lang="es">Tamaño</span><span lang="en">Size</span></dt><dd><span lang="es">Unas 15.000 líneas de TypeScript</span><span lang="en">About 15,000 lines of TypeScript</span></dd></div>
+<div><dt><span lang="es">Hecho con</span><span lang="en">Built with</span></dt><dd>React 19, TypeScript, Vite, Tailwind, React Router, Render</dd></div>
+<div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español, portugués e inglés, con unos 1.080 textos cada uno</span><span lang="en">Spanish, Portuguese and English, with about 1,080 strings each</span></dd></div>
+<div><dt><span lang="es">Para entrar a la demo</span><span lang="en">Demo sign-in</span></dt><dd><span lang="es">Panel: <code>dueno@quilasurf.demo</code>, clave <code>olas2026</code>. Mostrador: PIN <code>1234</code></span><span lang="en">Dashboard: <code>dueno@quilasurf.demo</code>, password <code>olas2026</code>. Counter: PIN <code>1234</code></span></dd></div>
+</dl>
 
-<figure class="captura">
-  <div class="navegador"><div class="barra"><i></i><i></i><i></i><span>quila-surf.onrender.com</span></div><video src="img/web/quila_portada.mp4" poster="img/web/quila_portada.jpg" width="1600" height="900" muted loop playsinline autoplay preload="metadata" aria-label="Recorrido por la página de inicio de Quila Surf Club" data-aria-label-en="A tour of Quila Surf Club's home page"></video></div>
-  <figcaption lang="es"><b>La página de inicio.</b> El mar y las palmeras se mueven, y después baja por el rack de tablas a escala, la pizarra con el pronóstico, la escuela y el comprobante de reserva.</figcaption>
-  <figcaption lang="en"><b>The home page.</b> The sea and palm trees move, then it scrolls through the rack of boards to scale, the forecast board, the school and the booking receipt.</figcaption>
-</figure>
+</div></section>
 
-<h2 id="objetivo" data-corto-es="Objetivo" data-corto-en="Goal"><span lang="es">El objetivo</span><span lang="en">The goal</span></h2>
+<section class="banda capitulo"><div class="ancho con-indice">
+<nav class="indice lateral" style="--partes:9" aria-label="En esta página" data-aria-label-en="On this page"><p><span lang="es">En esta página</span><span lang="en">On this page</span></p>
+<ul>
+<li><a href="#mi-rol"><span lang="es">Mi rol</span><span lang="en">My role</span></a></li>
+<li><a href="#estatura"><span lang="es">La estatura</span><span lang="en">Your height</span></a></li>
+<li><a href="#reserva"><span lang="es">La reserva</span><span lang="en">The booking</span></a></li>
+<li><a href="#idiomas"><span lang="es">Los idiomas</span><span lang="en">The languages</span></a></li>
+<li><a href="#mostrador"><span lang="es">El mostrador</span><span lang="en">The counter</span></a></li>
+<li><a href="#panel"><span lang="es">El panel</span><span lang="en">The dashboard</span></a></li>
+<li><a href="#rendimiento"><span lang="es">Sin trabar</span><span lang="en">No stutter</span></a></li>
+<li><a href="#aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></a></li>
+<li><a href="#tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></a></li>
+</ul></nav>
+<div class="hojas">
+<section class="hoja">
+<h2 id="mi-rol"><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
+<p lang="es">Hice todo: diseño, interfaz, reservas, panel y mostrador. Programé con asistencia de IA (Claude Code). Las decisiones de diseño y de negocio, y la revisión, las hice yo.</p>
+<p lang="en">I made all of it: design, interface, bookings, dashboard and counter. I programmed with AI assistance (Claude Code). I made the design and business decisions and did the review.</p>
+<p lang="es">Mi familia evalúa abrir una escuela de surf en Brasil. Quería que vieran cómo funcionaría por dentro antes de invertir.</p>
+<p lang="en">My family is considering opening a surf school in Brazil. I wanted them to see how it would run before investing.</p>
+</section>
+
+<section class="hoja">
+<h2 id="estatura"><span lang="es">La estatura</span><span lang="en">Your height</span></h2>
+<p lang="es">Las 13 tablas están dibujadas a escala. Mueves tu estatura y ves cuáles te superan. El dato queda guardado para todo el sitio.</p>
+<p lang="en">All 13 boards are drawn to scale. Move your height and see which ones are taller than you. The whole site remembers it.</p>
+<figure class="figura"><video poster="img/web/quila_clip_rack.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Al mover la estatura, una línea sube y baja sobre el rack de tablas; después se elige una" data-aria-label-en="As the height slider moves, a line goes up and down across the rack of boards; then one is picked"><source src="img/web/quila_clip_rack_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/quila_clip_rack.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="hoja">
+<h2 id="reserva"><span lang="es">La reserva</span><span lang="en">The booking</span></h2>
+<p lang="es">Eliges tabla y días, y el comprobante se va llenando al lado con el total.</p>
+<p lang="en">Pick a board and days, and the receipt next to it fills in with the total.</p>
+<figure class="figura"><video poster="img/web/quila_clip_reserva.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Se elige una tabla, se suman días y el comprobante cambia el total" data-aria-label-en="A board is chosen, days are added and the receipt updates the total"><source src="img/web/quila_clip_reserva_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/quila_clip_reserva.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="hoja">
+<h2 id="idiomas"><span lang="es">Los idiomas</span><span lang="en">The languages</span></h2>
+<p lang="es">Portugués para el público local, español para nosotros e inglés para los turistas. Los precios se ven en reales, pesos o dólares.</p>
+<p lang="en">Portuguese for locals, Spanish for us and English for tourists. Prices show in reais, pesos or dollars.</p>
+<figure class="figura"><video poster="img/web/quila_clip_idiomas.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="La página de la escuela pasa de español a portugués y a inglés, y los precios, de reales a dólares" data-aria-label-en="The school page goes from Spanish to Portuguese to English, and prices from reais to dollars"><source src="img/web/quila_clip_idiomas_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/quila_clip_idiomas.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="hoja con-cel">
+<div class="dicho">
+<h2 id="mostrador"><span lang="es">El mostrador</span><span lang="en">The counter</span></h2>
+<p lang="es">El trabajador entrega y recibe tablas en la playa, desde un celular. Revisa la tabla, confirma, y pasa a «por recibir».</p>
+<p lang="en">Staff hand out and take back boards on the beach, from a phone. They check the board, confirm, and it moves to “to be returned”.</p>
+<p lang="es">Si el QR está rayado, sirve una foto o escribir el código. «sb 244 b» también lo encuentra.</p>
+<p lang="en">If the QR code is scratched, a photo or the typed code works too. Even “sb 244 b” finds it.</p>
+</div>
+<figure class="telefono"><div class="marco-cel"><video poster="img/web/quila_clip_mostrador.webp" width="600" height="1298" muted loop playsinline preload="none" aria-label="Se revisa y entrega una tabla, y después se busca otra escribiendo su código" data-aria-label-en="A board is checked and handed out, then another is found by typing its code"><source src="img/web/quila_clip_mostrador.mp4" type="video/mp4"></video></div></figure>
+</section>
+
+<section class="hoja">
+<h2 id="panel"><span lang="es">El panel</span><span lang="en">The dashboard</span></h2>
+<p lang="es">El dueño ve los ingresos, qué tabla está arrendada cada día y las etiquetas QR para imprimir. Los datos son simulados: el negocio todavía no existe.</p>
+<p lang="en">The owner sees income, which board is rented each day, and QR labels to print. The data is simulated: the business doesn’t exist yet.</p>
+<figure class="figura"><video poster="img/web/quila_clip_panel.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="El panel del dueño: ingresos por día, calendario de arriendos y etiquetas QR" data-aria-label-en="The owner’s dashboard: income per day, rental calendar and QR labels"><source src="img/web/quila_clip_panel_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/quila_clip_panel.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="hoja">
+<h2 id="rendimiento"><span lang="es">Sin trabar</span><span lang="en">No stutter</span></h2>
+<p lang="es">La portada se mueve, y con un stream abierto al lado lo trababa. Ahora se congela cuando miras otra ventana: de unos 300 cuadros dibujados en 5 segundos a 0.</p>
+<p lang="en">The home page moves, and with a stream open next to it, it made the stream stutter. Now it freezes when you look at another window: from about 300 frames drawn in 5 seconds to 0.</p>
+</section>
+
+<section class="hoja">
+<h2 id="aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></h2>
+<p lang="es">Una misma tabla es una foto para el cliente, una fila del calendario para el dueño y un código QR para el trabajador. Diseñar para los tres me obligó a pensar cada dato de tres formas.</p>
+<p lang="en">The same board is a photo for the customer, a calendar row for the owner and a QR code for the staff. Designing for all three made me think about each piece of data in three ways.</p>
+</section>
+
+<section class="hoja">
+<h2 id="tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></h2>
+<p lang="es">Las decisiones, el código y las medidas, por tema.</p>
+<p lang="en">The decisions, the code and the numbers, by topic.</p>
+<details class="mas">
+<summary><span lang="es">El objetivo y las decisiones técnicas</span><span lang="en">The goal and the technical decisions</span></summary>
 <p lang="es">Mi familia evalúa abrir una escuela de surf con arriendo de tablas en Brasil. Antes de invertir, quería que pudieran ver cómo funcionaría el negocio por dentro: qué ve el cliente al reservar, qué controla el dueño y cómo entrega las tablas el trabajador. Por eso tenía que estar en portugués para el público local, en español para nosotros y en inglés para los turistas, con reales, pesos o dólares y medidas en centímetros o en pies.</p>
 <p lang="en">My family is considering opening a surf school with board rentals in Brazil. Before investing, I wanted them to see how the business would work from the inside: what customers see when booking, what the owner keeps track of and how staff hand out the boards. So it had to be in Portuguese for locals, Spanish for us and English for tourists, with reais, pesos or dollars and sizes in centimeters or feet.</p>
-
-<h2 id="rol" data-corto-es="Mi rol" data-corto-en="My role"><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
-<p lang="es">Todo, en solitario: diseño, interfaz, lógica de reservas y disponibilidad, el panel del dueño y el mostrador. Programé con asistencia de IA (Claude Code); las decisiones de diseño y de negocio, y la revisión en celulares y temas, las hice yo.</p>
-<p lang="en">I built it on my own: design, interface, booking and availability logic, the owner's dashboard and the counter. I programmed with AI assistance (Claude Code); I made the design and business decisions and did the review across phones and themes.</p>
-
-<h2 id="decisiones" data-corto-es="Decisiones" data-corto-en="Decisions"><span lang="es">Decisiones técnicas</span><span lang="en">Technical decisions</span></h2>
-
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">1. Tu estatura, una sola vez para todo el sitio</span><span lang="en">1. Your height, once for the whole site</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Tu estatura, una sola vez para todo el sitio</span><span lang="en">Your height, once for the whole site</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Elegir tabla depende de tu estatura, y aparece en la portada, el catálogo, cada ficha y la pizarra. Pedirla en cada lugar, o que cada parte guarde su propia copia, terminaría con números distintos en la misma pantalla.</span><span lang="en">Choosing a board depends on your height, and it appears on the home page, the catalog, each board page and the forecast board. Asking for it everywhere, or letting each part keep its own copy, would end up showing different numbers on the same screen.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Un solo dato compartido con <code>useSyncExternalStore</code>: al moverlo en cualquier parte, todas las tablas se vuelven a comparar contigo («+28 cm, más alta que tú»). Por dentro todo se guarda en centímetros y kilos; cm o pies es solo cómo se muestra.</span><span lang="en">A single shared value with <code>useSyncExternalStore</code>: change it anywhere and every board is compared with you again (“+28 cm, taller than you”). Internally everything is stored in centimeters and kilos; cm or feet is only how it's displayed.</span></div>
+  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Un solo dato compartido con <code>useSyncExternalStore</code>: al moverlo en cualquier parte, todas las tablas se vuelven a comparar contigo («+28 cm, más alta que tú»). Por dentro todo se guarda en centímetros y kilos; cm o pies es solo cómo se muestra.</span><span lang="en">A single shared value with <code>useSyncExternalStore</code>: change it anywhere and every board is compared with you again (“+28 cm, taller than you”). Internally everything is stored in centimeters and kilos; cm or feet is only how it’s displayed.</span></div>
 </div>
 <figure class="codigo">
-  <div class="codigo-barra"><b>estatura.ts</b><span lang="es">TypeScript · un dato compartido por todo el sitio</span><span lang="en">TypeScript · one value shared across the site</span></div>
+  <div class="codigo-barra"><b>estatura.ts</b><span lang="es">TypeScript, un dato compartido por todo el sitio</span><span lang="en">TypeScript, one value shared across the site</span></div>
   <pre><code><span class="k">let</span> actual = leer();                 <span class="c">// lo guardado en el navegador, o 170 cm</span>
 <span class="k">const</span> oyentes = <span class="k">new</span> Set&lt;() =&gt; <span class="k">void</span>&gt;();
 
 <span class="k">export function</span> fijarEstatura(cm: <span class="k">number</span>) {
   actual = Math.min(ESTATURA_MAX, Math.max(ESTATURA_MIN, Math.round(cm)));
-  <span class="k">try</span> { localStorage.setItem(CLAVE, String(actual)); } <span class="k">catch</span> { <span class="c">/* sin almacenamiento: dura la visita */</span> }
+  <span class="k">try</span> { localStorage.setItem(CLAVE, String(actual)); } <span class="k">catch</span> { <span class="c">/* dura la visita */</span> }
   oyentes.forEach((f) =&gt; f());       <span class="c">// avisa a todos los componentes que la usan</span>
 }
 
@@ -97,76 +166,76 @@
   <figcaption lang="es">Cualquier componente lee la estatura con <code>useEstatura()</code> y la cambia con <code>fijarEstatura()</code>. No hace falta pasarla de padre a hijo ni un contexto: el rack, el catálogo y el afiche de la pizarra se actualizan juntos.</figcaption>
   <figcaption lang="en">Any component reads the height with <code>useEstatura()</code> and changes it with <code>fijarEstatura()</code>. No prop drilling and no context needed: the rack, the catalog and the forecast board poster update together.</figcaption>
 </figure>
-
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">2. Tres idiomas y tres monedas desde el primer día</span><span lang="en">2. Three languages and three currencies from day one</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Tres idiomas y tres monedas desde el primer día</span><span lang="en">Three languages and three currencies from day one</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Traducir al final obliga a revisar cada pantalla, y los textos en portugués o inglés suelen ser más largos: botones que se cortan y tarjetas que cambian de alto.</span><span lang="en">Translating at the end means going back over every screen, and Portuguese or English texts are often longer: buttons get cut off and cards change height.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Cada texto pasa por <code>t()</code> con el español como clave y diccionarios de portugués e inglés (unos 1.080 textos cada uno). Los precios viven en reales y se convierten al mostrarlos, con montos cortos según el país («R$ 78,3 mil», «US$ 14.7K»). Donde un texto cambia de largo, el espacio se reserva para su versión más larga y nada salta al cambiar de idioma o de nivel.</span><span lang="en">Every string goes through <code>t()</code> with Spanish as the key and Portuguese and English dictionaries (about 1,080 strings each). Prices live in reais and are converted for display, with short amounts by country (“R$ 78,3 mil”, “US$ 14.7K”). Where a text changes length, space is reserved for its longest version, so nothing jumps when switching language or level.</span></div>
 </div>
-
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">3. Un mostrador que funciona con lo que haya</span><span lang="en">3. A counter that works with whatever is at hand</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Un mostrador que funciona con lo que haya</span><span lang="en">A counter that works with whatever is at hand</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">El trabajador entrega y recibe tablas en la playa, con un celular cualquiera. La cámara puede no tener permiso, la etiqueta puede estar mojada o rayada, y el lector de QR pesa.</span><span lang="en">Staff hand out and take back boards on the beach, with any phone. The camera may not have permission, the label may be wet or scratched, and the QR reader is heavy.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Tres caminos para la misma tabla: escanear con la cámara, sacarle una foto a la etiqueta o escribir el código. El lector se descarga solo al abrir el mostrador (importación dinámica), así no pesa para los clientes. Y el código escrito se normaliza: «sb 244 a» y «SB-244-A» llevan a la misma tabla.</span><span lang="en">Three ways to the same board: scan with the camera, take a photo of the label or type the code. The reader is only downloaded when the counter opens (dynamic import), so it adds no weight for customers. And typed codes are normalized: “sb 244 a” and “SB-244-A” lead to the same board.</span></div>
 </div>
 <div class="capturas-dos">
   <figure class="captura">
-    <div class="navegador"><div class="barra"><i></i><i></i><i></i><span>quila-surf.onrender.com/admin</span></div><img decoding="async" src="img/web/quila_d_etiquetas.webp" alt="Etiquetas QR imprimibles, una por tabla, con su código de inventario" data-alt-en="Printable QR labels, one per board, with its inventory code" width="1920" height="1080" loading="lazy"></div>
+    <div class="navegador"><img class="sin-barra" decoding="async" src="img/web/quila_d_etiquetas.webp" alt="Etiquetas QR imprimibles, una por tabla, con su código de inventario" data-alt-en="Printable QR labels, one per board, with its inventory code" width="1920" height="1080" loading="lazy"></div>
     <figcaption lang="es"><b>Etiquetas QR.</b> El dueño las imprime desde el panel, una por tabla física.</figcaption>
     <figcaption lang="en"><b>QR labels.</b> The owner prints them from the dashboard, one per physical board.</figcaption>
   </figure>
   <figure class="captura">
-    <div class="navegador"><div class="barra"><i></i><i></i><i></i><span>quila-surf.onrender.com/admin</span></div><img decoding="async" src="img/web/quila_d_arriendos.webp" alt="Carta Gantt de arriendos: cada fila es una tabla física y cada barra una reserva" data-alt-en="Rental Gantt chart: each row is a physical board and each bar a booking" width="1920" height="1080" loading="lazy"></div>
+    <div class="navegador"><img class="sin-barra" decoding="async" src="img/web/quila_d_arriendos.webp" alt="Carta Gantt de arriendos: cada fila es una tabla física y cada barra una reserva" data-alt-en="Rental Gantt chart: each row is a physical board and each bar a booking" width="1920" height="1080" loading="lazy"></div>
     <figcaption lang="es"><b>Arriendos.</b> Cada fila es una de esas tablas y cada barra una reserva, según su estado.</figcaption>
     <figcaption lang="en"><b>Rentals.</b> Each row is one of those boards and each bar a booking, by status.</figcaption>
   </figure>
 </div>
 <figure class="codigo">
-  <div class="codigo-barra"><b>mostrador.ts</b><span lang="es">TypeScript · el mismo código, escrito de cualquier forma</span><span lang="en">TypeScript · the same code, however it's typed</span></div>
+  <div class="codigo-barra"><b>mostrador.ts</b><span lang="es">TypeScript, el mismo código, escrito de cualquier forma</span><span lang="en">TypeScript, the same code, however it’s typed</span></div>
   <pre><code><span class="k">export function</span> normalizarCodigo(texto: <span class="k">string</span>): <span class="k">string</span> {
   <span class="k">const</span> limpio = texto.trim().toUpperCase().replace(<span class="s">/[\s_]+/g</span>, <span class="s">'-'</span>).replace(<span class="s">/-+/g</span>, <span class="s">'-'</span>);
   <span class="k">const</span> m = limpio.match(<span class="s">/^([A-Z]+)-?(\d{3})-?([A-Z])$/</span>);
   <span class="k">return</span> m ? <span class="s">`${m[1]}-${m[2]}-${m[3]}`</span> : limpio;   <span class="c">// «sb 244 a» → «SB-244-A»</span>
 }</code></pre>
-  <figcaption lang="es">El código de cada etiqueta es tipo, largo y letra de la unidad (SB-244-A: softboard de 244 cm, la primera). El escáner, la foto y el campo escrito pasan por esta función antes de buscar la tabla.</figcaption>
-  <figcaption lang="en">Each label's code is type, length and unit letter (SB-244-A: a 244 cm softboard, the first one). The scanner, the photo and the typed field all go through this function before looking up the board.</figcaption>
+  <figcaption lang="es">El código de cada etiqueta es tipo, largo y letra de la unidad (SB-244-A: softboard de 244 cm, la primera). El escáner, la foto y el campo escrito pasan por esta función antes de buscar la tabla.</figcaption>
+  <figcaption lang="en">Each label’s code is type, length and unit letter (SB-244-A: a 244 cm softboard, the first one). The scanner, the photo and the typed field all go through this function before looking up the board.</figcaption>
 </figure>
-
-<h2 id="rendimiento" data-corto-es="Rendimiento" data-corto-en="Performance"><span lang="es">Rendimiento: animado, pero sin trabar</span><span lang="en">Performance: animated, without stuttering</span></h2>
+</details>
+<details class="mas">
+<summary><span lang="es">Los tres problemas de rendimiento</span><span lang="en">The three performance problems</span></summary>
 <p lang="es">La portada tiene mar, palmeras y sombras que se mueven. Lo probé con un stream de Twitch abierto en otra ventana, como lo usaría cualquiera, y así aparecieron tres problemas.</p>
-<p lang="en">The home page has a moving sea, palm trees and shadows. I tested it with a Twitch stream open in another window, the way anyone would use it, and that's how three problems showed up.</p>
-
+<p lang="en">The home page has a moving sea, palm trees and shadows. I tested it with a Twitch stream open in another window, the way anyone would use it, and that’s how three problems showed up.</p>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">4. Las animaciones trababan otro video</span><span lang="en">4. The animations made another video stutter</span></div>
+  <h3 class="titulo-cambio"><span lang="es">Las animaciones trababan otro video</span><span lang="en">The animations made another video stutter</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Las capas de la portada animadas con CSS seguían dibujándose aunque estuvieras mirando otra ventana, y el stream se cortaba.</span><span lang="en">The home page layers animated with CSS kept drawing even while you were looking at another window, and the stream stuttered.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Un solo ciclo en JavaScript que se congela si la ventana pierde el foco, si la pestaña se oculta o si la portada sale de vista. Medido: de unos 300 cuadros dibujados en 5 segundos mirando otra ventana a 0.</span><span lang="en">A single JavaScript loop that freezes when the window loses focus, the tab is hidden or the home page scrolls out of view. Measured: from about 300 frames drawn in 5 seconds while looking at another window down to 0.</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">5. La pizarra perdía fluidez al bajar</span><span lang="en">5. The forecast board lost smoothness when scrolling</span></div>
+  <h3 class="titulo-cambio"><span lang="es">La pizarra perdía fluidez al bajar</span><span lang="en">The forecast board lost smoothness when scrolling</span></h3>
   <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Al pasar por la pizarra el scroll se ponía pesado, pero el código iba a 60 cuadros por segundo. La causa eran dos sombras de palmera que se mecen encima con <code>mix-blend-mode: multiply</code>: la tarjeta gráfica tenía que volver a mezclarlas con todo lo de abajo en cada cuadro.</span><span lang="en">Scrolling past the forecast board felt heavy, yet the code ran at 60 frames per second. The cause was two swaying palm shadows on top with <code>mix-blend-mode: multiply</code>: the graphics card had to re-blend them with everything underneath on every frame.</span></div>
   <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Multiplicar por un gris da lo mismo que pintar negro semitransparente encima, así que convertí las sombras a negro con la transparencia equivalente y quité la fusión. Comparadas con las de antes, cambian 1 o 2 niveles de color de 255: a la vista son iguales, y la tarjeta gráfica ya no tiene que remezclar nada.</span><span lang="en">Multiplying by a gray gives the same result as painting semi-transparent black on top, so I converted the shadows to black with the equivalent transparency and removed the blending. Compared with the old ones they differ by 1 or 2 color levels out of 255: they look the same, and the graphics card no longer has to re-blend anything.</span></div>
 </div>
 <div class="antes-despues">
-  <div class="titulo-cambio"><span lang="es">6. La ola se veía pixelada en el celular</span><span lang="en">6. The wave looked pixelated on phones</span></div>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">La ola del surfista se dibuja en un lienzo a menor resolución para que la animación sea liviana, pero el cálculo usaba los puntos de la pantalla y no sus píxeles reales. En un celular, con 2 a 3 píxeles por punto, el lienzo quedaba de 332 px y se estiraba casi tres veces.</span><span lang="en">The surfer's wave is drawn on a reduced-resolution canvas to keep the animation light, but the calculation used screen points instead of real pixels. On a phone, with 2 to 3 pixels per point, the canvas ended up 332 px wide and was stretched almost three times.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">El lienzo usa el 85 % de los píxeles reales (<code>devicePixelRatio</code>), con el mismo tope de 1400 px de ancho que ya tenía. En el celular pasó de 332 a 912 px y se ve nítido; en el computador no cambió nada.</span><span lang="en">The canvas now uses 85% of the real pixels (<code>devicePixelRatio</code>), with the same 1400 px width cap it already had. On phones it went from 332 to 912 px and looks sharp; on desktop nothing changed.</span></div>
+  <h3 class="titulo-cambio"><span lang="es">La ola se veía pixelada en el celular</span><span lang="en">The wave looked pixelated on phones</span></h3>
+  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">La ola del surfista se dibuja en un lienzo a menor resolución para que la animación sea liviana, pero el cálculo usaba los puntos de la pantalla y no sus píxeles reales. En un celular, con 2 a 3 píxeles por punto, el lienzo quedaba de 332 px y se estiraba casi tres veces.</span><span lang="en">The surfer’s wave is drawn on a reduced-resolution canvas to keep the animation light, but the calculation used screen points instead of real pixels. On a phone, with 2 to 3 pixels per point, the canvas ended up 332 px wide and was stretched almost three times.</span></div>
+  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">El lienzo usa el 85 % de los píxeles reales (<code>devicePixelRatio</code>), con el mismo tope de 1400 px de ancho que ya tenía. En el celular pasó de 332 a 912 px y se ve nítido; en el computador no cambió nada.</span><span lang="en">The canvas now uses 85% of the real pixels (<code>devicePixelRatio</code>), with the same 1400 px width cap it already had. On phones it went from 332 to 912 px and looks sharp; on desktop nothing changed.</span></div>
 </div>
-
-<h2 id="revision" data-corto-es="Revisión" data-corto-en="Review"><span lang="es">Cómo lo revisé</span><span lang="en">How I checked it</span></h2>
+</details>
+<details class="mas">
+<summary><span lang="es">Cómo lo revisé</span><span lang="en">How I tested it</span></summary>
 <ul lang="es">
-  <li><b>Capturas automáticas</b> con Playwright en Edge, en celulares de 360, 390 y 412 px y en escritorio: nada se sale de la pantalla y ningún botón queda bajo 24 px.</li>
+  <li><b>Capturas automáticas</b> con Playwright en Edge, en celulares de 360, 390 y 412 px y en escritorio: nada se sale de la pantalla y ningún botón queda bajo 24 px.</li>
   <li><b>Los cuatro temas de luz</b> (día, atardecer, noche y neón), con el contraste del texto medido. Así encontré un control que en neón quedaba claro sobre papel crema.</li>
   <li><b>Los tres idiomas</b>, midiendo que los textos más largos no rompan tarjetas ni botones.</li>
-  <li><b>El video de esta página</b> se grabó con un reloj controlado: cada cuadro avanza justo 1/60 de segundo en las animaciones, aunque la captura tarde más, para que se vea fluido.</li>
+  <li><b>El video de la portada</b> se grabó con un reloj controlado: cada cuadro avanza justo 1/60 de segundo en las animaciones, aunque la captura tarde más, para que se vea fluido.</li>
 </ul>
 <ul lang="en">
-  <li><b>Automated screenshots</b> with Playwright on Edge, on phones of 360, 390 and 412 px and on desktop: nothing overflows the screen and no button is under 24 px.</li>
-  <li><b>All four light themes</b> (day, sunset, night and neon), with text contrast measured. That's how I found a control that was light-on-cream in neon.</li>
-  <li><b>All three languages</b>, checking that the longest texts don't break cards or buttons.</li>
-  <li><b>The video on this page</b> was recorded with a controlled clock: each frame advances the animations exactly 1/60 of a second, even if the capture takes longer, so it plays smoothly.</li>
+  <li><b>Automated screenshots</b> with Playwright on Edge, on phones of 360, 390 and 412 px and on desktop: nothing overflows the screen and no button is under 24 px.</li>
+  <li><b>All four light themes</b> (day, sunset, night and neon), with text contrast measured. That’s how I found a control that was light-on-cream in neon.</li>
+  <li><b>All three languages</b>, checking that the longest texts don’t break cards or buttons.</li>
+  <li><b>The video at the top</b> was recorded with a controlled clock: each frame advances the animations exactly 1/60 of a second, even if the capture takes longer, so it plays smoothly.</li>
 </ul>
-
-<h2 id="aprendi" data-corto-es="Aprendizajes" data-corto-en="Lessons"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></h2>
+</details>
+<details class="mas">
+<summary><span lang="es">Otros aprendizajes</span><span lang="en">Other lessons</span></summary>
 <ul lang="es">
   <li>Diseñar para tres usuarios distintos (cliente, dueño y trabajador) obliga a pensar el mismo dato de tres formas: una tabla es una foto para el cliente, una fila en la carta Gantt para el dueño y un código QR para el trabajador.</li>
   <li>Los idiomas y las monedas cuestan poco al principio y mucho al final.</li>
@@ -176,59 +245,56 @@
 <ul lang="en">
   <li>Designing for three different users (customer, owner and staff) means thinking about the same data three ways: a board is a photo for the customer, a row in the Gantt chart for the owner and a QR code for staff.</li>
   <li>Languages and currencies are cheap at the start and expensive at the end.</li>
-  <li>Code running at 60 frames per second doesn't mean the page is smooth: part of the work is done by the graphics card, and that needs to be measured separately.</li>
-  <li>Testing the way people would use it, with other things open and on a real phone, revealed problems that didn't show up on the development computer.</li>
+  <li>Code running at 60 frames per second doesn’t mean the page is smooth: part of the work is done by the graphics card, and that needs to be measured separately.</li>
+  <li>Testing the way people would use it, with other things open and on a real phone, revealed problems that didn’t show up on the development computer.</li>
 </ul>
-<div class="etiquetas"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind</span><span>React Router</span><span>Canvas</span><span lang="es">Códigos QR</span><span lang="en">QR codes</span><span>i18n</span><span>Playwright</span><span lang="es">Rendimiento</span><span lang="en">Performance</span><span lang="es">Diseño de interfaz</span><span lang="en">UI design</span></div>
+</details>
 <p class="nota" lang="es">Capturas y video del sitio publicado. Las reservas, los clientes y las cifras del panel son simulados: el negocio todavía no existe. El código es privado.</p>
-<p class="nota" lang="en">Screenshots and video from the live site. Bookings, customers and dashboard figures are simulated: the business doesn't exist yet. The code is private.</p>
-
-<nav class="navegar-caso" aria-label="Más proyectos" data-aria-label-en="More projects">
-  <a class="volver" href="web"><span class="flecha" aria-hidden="true">←</span><span><small lang="es">Volver a</small><small lang="en">Back to</small><b lang="es">Desarrollo web</b><b lang="en">Web development</b></span></a>
-  <a class="siguiente" href="hublab"><span><small lang="es">Siguiente proyecto</small><small lang="en">Next project</small><b lang="es">Minutas de HubLab</b><b lang="en">HubLab meeting minutes</b></span><span class="flecha" aria-hidden="true">→</span></a>
-</nav>
-</main>
-<div class="ancho">
-<!--comun:sobre-->
-<section id="sobre">
-  <h2 class="titulo"><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
-  <div class="sobre">
-    <div>
-      <p lang="es">Soy Analista Programador titulado de INACAP y vivo en Santiago de Chile. Hago videojuegos como <b>bandioh games</b>, aplicaciones web que la gente usa a diario y pixel art desde 2023.</p>
-      <p lang="en">I'm a software developer with a Programmer Analyst degree from INACAP, based in Santiago, Chile. Since 2023 I've been making games as <b>bandioh games</b>, web apps people use every day, and pixel art.</p>
-      <p lang="es">Trabajo en ciclos cortos: construir, ponerlo en manos de alguien, mirar dónde se traba y corregir. Uso IA como herramienta de programación; el diseño, la escritura, el arte y las pruebas los dirijo yo.</p>
-      <p lang="en">I work in short cycles: build it, put it in someone's hands, watch where they get stuck and fix it. I use AI as a programming tool; I direct the design, writing, art and testing.</p>
-    </div>
-    <div class="habilidades">
-      <div><b lang="es">Motores</b><b lang="en">Engines</b><span>Godot 4 (GDScript, 2D y 3D) · Unity (C#)</span></div>
-      <div><b>Web</b><span>React · TypeScript · Node.js · JavaScript · HTML/CSS · Google Apps Script</span></div>
-      <div><b lang="es">Programación</b><b lang="en">Programming</b><span>Python · SQL (PostgreSQL) · Git · C#</span></div>
-      <div><b lang="es">Arte</b><b lang="en">Art</b><span>Aseprite · Blender · Photopea</span></div>
-      <div><b lang="es">Idiomas</b><b lang="en">Languages</b><span lang="es">Español nativo · inglés y portugués intermedio</span><span lang="en">Native Spanish · intermediate English and Portuguese</span></div>
-    </div>
-  </div>
+<p class="nota" lang="en">Screenshots and video from the live site. Bookings, customers and dashboard figures are simulated: the business doesn’t exist yet. The code is private.</p>
 </section>
-<!--/comun:sobre-->
-
-<!--comun:contacto-->
-<section id="contacto">
-  <h2 class="titulo"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
-  <p class="contacto-intro" lang="es">¿Tienes un proyecto o un puesto en mente? Escríbeme.</p>
-  <p class="contacto-intro" lang="en">Have a project or a role in mind? Get in touch.</p>
-  <div class="contacto">
-    <div class="correos">
-      <a class="sobre-correo blanco" href="mailto:esteban.flores.dio@gmail.com"><small><span lang="es">Escríbeme a</span><span lang="en">Email me at</span></small><b>esteban.flores.dio@gmail.com</b></a>
-    </div>
-    <div class="redes">
-      <a class="red" href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b><small>esteban-flores-pizarro</small></span></a>
-    </div>
-  </div>
-</section>
-<!--/comun:contacto-->
 </div>
+</div></section>
+
+<div class="banda cierre"><nav class="sigue ancho" aria-label="Más proyectos" data-aria-label-en="More projects">
+<a class="boton vuelve" href="web"><span lang="es">Volver a Aplicaciones web</span><span lang="en">Back to Web apps</span></a>
+<a class="boton" href="hublab"><span lang="es">Siguiente: Minutas de HubLab</span><span lang="en">Next: HubLab meeting minutes</span></a>
+</nav></div>
+
+</main>
+
 <!--comun:pie-->
-<footer><div class="ancho">© 2026 Esteban Flores Pizarro · bandioh games</div></footer>
+<footer class="pie" id="contacto"><div class="ancho">
+    <div class="escribe"><h2><span lang="es">Escríbeme</span><span lang="en">Email me</span></h2>
+      <a href="mailto:esteban.flores.dio@gmail.com">esteban.flores.dio@gmail.com</a></div>
+    <div class="col">
+      <h2><span lang="es">Currículum en PDF</span><span lang="en">Résumé (PDF)</span></h2>
+      <ul>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Videojuegos.pdf" target="_blank" rel="noopener">Videojuegos</a><a lang="en" href="cv/CV_Esteban_Flores_Game_Developer.pdf" target="_blank" rel="noopener">Games</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Web.pdf" target="_blank" rel="noopener">Web</a><a lang="en" href="cv/CV_Esteban_Flores_Web_Developer.pdf" target="_blank" rel="noopener">Web</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Datos.pdf" target="_blank" rel="noopener">Datos y soporte TI</a><a lang="en" href="cv/CV_Esteban_Flores_Data_IT.pdf" target="_blank" rel="noopener">Data and IT support</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2><span lang="es">En línea</span><span lang="en">Online</span></h2>
+      <ul class="en-dos">
+        <li><a href="https://github.com/BandiohGames" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></li>
+        <li><a href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Esteban Flores</h2>
+      <ul>
+        <li lang="es">Analista Programador titulado de INACAP, en Santiago de Chile.</li>
+        <li lang="en">Higher-level technical degree in programming from INACAP, based in Santiago, Chile.</li>
+        <li><a href="./#sobre"><span lang="es">Sobre mí</span><span lang="en">About me</span></a></li>
+        <li><a href="./#ia"><span lang="es">Cómo trabajo con IA</span><span lang="en">How I work with AI</span></a></li>
+      </ul>
+    </div>
+    <div class="base"><span>© 2026 Esteban Flores Pizarro, bandioh games</span>
+      <span class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></span></div>
+</div></footer>
 <!--/comun:pie-->
-<div id="visor"><img decoding="async" alt=""></div>
+<div id="visor"><img alt=""></div>
 </body>
 </html>

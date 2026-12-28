@@ -1,226 +1,198 @@
 <!doctype html>
-<html lang="es" data-l="es" data-titulo-en="Pixel art · bandioh">
+<html lang="es" data-l="es" data-titulo-en="Pixel art by Esteban Flores (bandioh)">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://bandiohgames.github.io/pixel">
-<title>Pixel art · bandioh</title>
-<meta name="description" content="Pixel art y animación de sprites de Esteban «bandioh» Flores: Chillotüm, encargos freelance y assets para videojuegos." data-en="Pixel art and sprite animation by Esteban “bandioh” Flores: Chillotüm, freelance commissions and game assets.">
-<meta property="og:image" content="https://bandiohgames.github.io/img/pixel/trauco.png">
+<title>Pixel art de Esteban Flores (bandioh)</title>
+<meta name="description" content="Personajes, sprites y animación en pixel art: Chillotüm, un encargo de animación corregido en cuatro direcciones y piezas sueltas hechas en Aseprite." data-en="Characters, sprites and pixel-art animation: Chillotüm, an animation commission fixed in four directions, and one-off pieces made in Aseprite.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pixel art de Esteban Flores (bandioh)">
+<meta property="og:description" content="Personajes, sprites y animación en pixel art: Chillotüm, un encargo de animación corregido en cuatro direcciones y piezas sueltas hechas en Aseprite.">
+<meta property="og:image" content="https://bandiohgames.github.io/img/og/pixel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120a0c">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono_32.png">
 <link rel="apple-touch-icon" href="img/icono_180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Pixelify+Sans:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=6171b0f0">
-<link rel="stylesheet" href="secciones.css?v=7babe574">
-<script src="sitio.js?v=e04ee9ea"></script>
+<link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sitio.css?v=38e41711">
+<script src="sitio.js?v=6c2786b9"></script>
 </head>
-<body class="pagina-pixel area-pixel">
+<body class="pagina-pixel">
 
 <!--comun:cabecera-->
-<header><div class="ancho">
-  <a class="marca" href="./"><img class="logo" decoding="async" src="img/marca.png" alt="bandioh games · inicio" data-alt-en="bandioh games · home"></a>
-  <nav>
+<a class="saltar-a" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<header class="cab"><div class="ancho">
+  <a class="marca" href="./"><img src="img/mapache_barra.svg" width="64" height="64" alt="Inicio" data-alt-en="Home"><img class="letras" src="img/marca_letras.svg" width="752" height="256" alt="bandioh games" data-alt-en="bandioh games"></a>
+  <a class="yo" href="./" tabindex="-1" aria-label="Esteban Flores, inicio" data-aria-label-en="Esteban Flores, home"><i><b>E</b></i><i><b>S</b></i><i><b>T</b></i><i><b>E</b></i><i><b>B</b></i><i><b>A</b></i><i><b>N</b></i><i><b>F</b></i><i><b>L</b></i><i><b>O</b></i><i><b>R</b></i><i><b>E</b></i><i><b>S</b></i></a>
+  <nav aria-label="Principal" data-aria-label-en="Main">
     <a href="juegos"><span lang="es">Juegos</span><span lang="en">Games</span></a>
     <a href="web">Web</a>
-    <a href="pixel" class="activo" aria-current="page">Pixel art</a>
-    <a href="#sobre"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+    <a href="pixel" aria-current="page">Pixel art</a>
     <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
   </nav>
-  <button class="animaciones" aria-pressed="true" title="Animaciones: sí" data-title-en="Animations: on"><span class="icono-anim" aria-hidden="true"></span><span lang="es">Animaciones</span><span lang="en">Animations</span></button>
-  <button class="idioma" aria-label="Cambiar idioma / Change language"><span lang="es"><b>ES</b> · EN</span><span lang="en">ES · <b>EN</b></span></button>
+  <button class="idioma" type="button"><span lang="es"><span lang="en-US">En<span class="resto">glish</span></span></span><span lang="en"><span lang="es-CL">Es<span class="resto">pañol</span></span></span></button>
+  <details class="efectos"><summary><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 2l5 5 5-5M3 7h18v13H3zM6 10h9v7H6zM18 11h.01M18 14h.01"/></svg><span lang="es">Efectos</span><span lang="en">Effects</span></summary>
+    <div class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></div></details>
 </div></header>
 <!--/comun:cabecera-->
 
-<main class="ancho">
+<main id="contenido">
 
-<div class="cabeza-seccion">
-  <h1><span lang="es">Sprites que se leen en 32 píxeles</span><span lang="en">Sprites that read at 32 pixels</span></h1>
-  <p lang="es">Soy pixel artist y animador de sprites, con más de 700 horas en Aseprite. Diseño personajes y assets para videojuegos cuidando la silueta, la paleta y que todo el conjunto se vea del mismo mundo. Desde 2023 hago encargos; hoy no los busco de forma activa, pero sigo dibujando para mis juegos.</p>
-  <p lang="en">I'm a pixel artist and sprite animator with 700+ hours in Aseprite. I design characters and game assets with care for silhouette, palette and making the whole set feel like one world. I've taken commissions since 2023; I'm not actively looking for new ones, but I keep drawing for my games.</p>
-  <dl class="resumen-caso resumen-area" aria-label="Resumen" data-aria-label-en="Summary">
-  <div><dt><span lang="es">Qué hago</span><span lang="en">What I do</span></dt><dd><span lang="es">Personajes, sprites y animación para videojuegos.</span><span lang="en">Characters, sprites and animation for games.</span></dd></div>
-  <div><dt><span lang="es">Con qué</span><span lang="en">With</span></dt><dd><span lang="es">Aseprite, con más de 700 horas.</span><span lang="en">Aseprite, with 700+ hours.</span></dd></div>
-  <div><dt><span lang="es">Lo destacado</span><span lang="en">Highlights</span></dt><dd><span lang="es">Los personajes de Chillotüm, un encargo freelance de animación y el arte de mis juegos actuales.</span><span lang="en">The Chillotüm characters, a freelance animation commission and the art for my current games.</span></dd></div>
-</dl>
-  <div class="botones"><a class="boton lleno" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a></div>
+<section class="sala area"><div class="ancho duo">
+<h1>Pixel art</h1>
+<p class="guia" lang="es">Personajes, sprites y animación para videojuegos. Llevo más de 700 horas en Aseprite, y cuido que cada figura se lea en 32 píxeles.</p>
+<p class="guia" lang="en">Characters, sprites and animation for games. I’ve spent more than 700 hours in Aseprite, and I make sure every figure reads at 32 pixels.</p>
+<div class="lado"><p class="nota" lang="es">Hago encargos desde 2023 y dibujo para mis propios juegos.</p>
+<p class="nota" lang="en">I’ve taken commissions since 2023, and I draw for my own games.</p></div>
+</div></section>
+
+<section class="museo movimiento" id="movimiento">
+<h2><span lang="es">En movimiento</span><span lang="en">In motion</span></h2>
+<div class="tablas">
+<button type="button" class="actor" data-actor="tuetue" data-w="41" data-h="23" data-filas="Vuelo|Flight|100,100,100,100,100,100|0,41" style="--w:41;--h:23;--flota:14" aria-pressed="false"><canvas width="41" height="23" aria-hidden="true"></canvas><b><span lang="es">Tue-Tue</span><span lang="en">Tue-Tue</span></b></button>
+<button type="button" class="actor" data-actor="chilote" data-w="24" data-h="20" data-filas="Carrera|Run|100,100,100,100,100,100|0,24;Reposo|Idle|150,150,150,120|3,20" style="--w:24;--h:20;--flota:0" aria-pressed="false"><canvas width="24" height="20" aria-hidden="true"></canvas><b><span lang="es">Chilote</span><span lang="en">Chilote</span></b></button>
+<button type="button" class="actor" data-actor="guerrero" data-w="59" data-h="48" data-filas="Carrera|Run|100,100,100,100,100,100,100,100|19,25;Reposo|Idle|120,120,120,120,120,120,120|22,20;Caminata|Walk|100,100,100,100,100,100,100,100|19,29;Salto|Jump|100,100,100,100,100,100,100|19,20;Ataque|Attack|80,80,80,80,80,80|0,59" style="--w:59;--h:48;--flota:0" aria-pressed="false"><canvas width="59" height="48" aria-hidden="true"></canvas><b><span lang="es">Guerrero griego</span><span lang="en">Greek warrior</span></b></button>
+<button type="button" class="actor" data-actor="imbunche" data-w="18" data-h="17" data-filas="Ataque|Attack|100,100,100,100,100,100,100,100,100|0,18;Reposo|Idle|130,130,130,130,130|0,16;Carrera|Run|80,80,80,80,80,80,80,80,80|1,17" style="--w:18;--h:17;--flota:0" aria-pressed="false"><canvas width="18" height="17" aria-hidden="true"></canvas><b><span lang="es">Imbunche</span><span lang="en">Imbunche</span></b></button>
+<button type="button" class="actor" data-actor="pincoya" data-w="18" data-h="24" data-filas="Baile|Dance|100,100,100,100,100,100,100,100,100,120,100,100,100,100,100,100|0,18" style="--w:18;--h:24;--flota:0" aria-pressed="false"><canvas width="18" height="24" aria-hidden="true"></canvas><b><span lang="es">Pincoya</span><span lang="en">Pincoya</span></b></button>
+<button type="button" class="actor" data-actor="picaro" data-w="14" data-h="24" data-filas="Animación|Animation|80,300,50,50,50,80|0,14" style="--w:14;--h:24;--flota:0" aria-pressed="false"><canvas width="14" height="24" aria-hidden="true"></canvas><b><span lang="es">Indio Pícaro</span><span lang="en">Indio Pícaro</span></b></button>
 </div>
-
-<!-- 1. Chillotüm: el proyecto de juego más grande, para más adelante -->
-<section class="proyecto">
-  <h2>Chillotüm</h2>
-  <div class="sub"><span lang="es">Mi proyecto de juego más ambicioso, en pausa hasta tener la experiencia para hacerlo bien · mitología de Chiloé</span><span lang="en">My most ambitious game project, on hold until I have the experience to do it justice · Chiloé mythology</span></div>
-  <p class="texto" lang="es">Un universo completo a partir de la mitología chilota: cada criatura tiene su silueta propia en unos 32 píxeles, y todas comparten paleta y luz para que convivan en la misma pantalla.</p>
-  <p class="texto" lang="en">A full cast drawn from Chiloé's mythology: every creature has its own silhouette in about 32 pixels, and they all share palette and lighting so they live on the same screen.</p>
-  <p class="pista-hover" lang="es">Pasa el mouse sobre cada personaje para verlo animado.</p>
-  <p class="pista-hover" lang="en">Hover over each character to see it animated.</p>
-  <div class="reparto">
-    <div class="personaje con-anim" tabindex="0"><div class="lamina"><img decoding="async" class="px quieto" src="img/pixel/rep_chilote.png" width="288" height="288" alt="El Chilote" data-alt-en="The Chilote" loading="lazy"><img decoding="async" class="px anim" data-src="img/pixel/rep_chilote_anim.webp" src="img/pixel/rep_chilote_anim.webp" width="288" height="288" alt="" loading="lazy"></div><h3>Chilote</h3><p><span class="tam">32×32</span> · <span lang="es">carrera</span><span lang="en">run</span></p></div>
-    <div class="personaje"><div class="lamina"><img decoding="async" class="px quieto" src="img/pixel/hija.png" width="300" height="300" alt="La hija" data-alt-en="The daughter" loading="lazy"></div><h3><span lang="es">La hija</span><span lang="en">The daughter</span></h3><p><span class="tam">32×32</span></p></div>
-    <div class="personaje con-anim" tabindex="0"><div class="lamina"><img decoding="async" class="px quieto" src="img/pixel/rep_imbunche.png" width="288" height="288" alt="El Imbunche" data-alt-en="The Imbunche" loading="lazy"><img decoding="async" class="px anim" data-src="img/pixel/rep_imbunche_anim.webp" src="img/pixel/rep_imbunche_anim.webp" width="288" height="288" alt="" loading="lazy"></div><h3>Imbunche</h3><p><span class="tam">32×32</span> · <span lang="es">ataque</span><span lang="en">attack</span></p></div>
-    <div class="personaje"><div class="lamina"><img decoding="async" class="px quieto" src="img/pixel/trauco.png" width="300" height="300" alt="El Trauco" data-alt-en="The Trauco" loading="lazy"></div><h3>Trauco</h3><p><span class="tam">32×32</span></p></div>
-    <div class="personaje con-anim" tabindex="0"><div class="lamina"><img decoding="async" class="px quieto" src="img/pixel/rep_tuetue.png" width="300" height="300" alt="El Tue-Tue: cabeza con alas" data-alt-en="The Tue-Tue: a winged head" loading="lazy"><img decoding="async" class="px anim" data-src="img/pixel/rep_tuetue_anim.webp" src="img/pixel/rep_tuetue_anim.webp" width="300" height="300" alt="" loading="lazy"></div><h3>Tue-Tue</h3><p><span class="tam">50×50</span> · <span lang="es">vuelo</span><span lang="en">flight</span></p></div>
-    <div class="personaje con-anim" tabindex="0"><div class="lamina"><img decoding="async" class="px quieto" src="img/pixel/rep_pincoya.png" width="279" height="270" alt="La Pincoya" data-alt-en="La Pincoya" loading="lazy"><img decoding="async" class="px anim" data-src="img/pixel/rep_pincoya_anim.webp" src="img/pixel/rep_pincoya_anim.webp" width="279" height="270" alt="" loading="lazy"></div><h3>Pincoya</h3><p><span class="tam">32×32</span> · <span lang="es">baile</span><span lang="en">dance</span></p></div>
-    <div class="personaje"><div class="lamina"><img decoding="async" class="px quieto" src="img/pixel/brujo.png" width="288" height="288" alt="El brujo" data-alt-en="The warlock" loading="lazy"></div><h3><span lang="es">Brujo</span><span lang="en">Warlock</span></h3><p><span class="tam">32×32</span></p></div>
-    <div class="personaje con-anim" tabindex="0"><div class="lamina"><img decoding="async" class="px quieto" src="img/pixel/rep_picaro.png" width="288" height="288" alt="El Indio Pícaro" data-alt-en="El Indio Pícaro" loading="lazy"><img decoding="async" class="px anim" data-src="img/pixel/rep_picaro_anim.webp" src="img/pixel/rep_picaro_anim.webp" width="288" height="288" alt="" loading="lazy"></div><h3>Indio Pícaro</h3><p><span class="tam">32×32</span> · <span lang="es">animación</span><span lang="en">animation</span></p></div>
-  </div>
-
-  <h3 class="mono" style="margin-top:34px;font-size:20px"><span lang="es">Del boceto a la versión final</span><span lang="en">From sketch to final</span></h3>
-  <p class="texto" lang="es">Cada personaje pasó por siete versiones o más: primero la forma, después la paleta y al final la luz.</p>
-  <p class="texto" lang="en">Each character went through seven versions or more: shape first, then palette, then lighting.</p>
-  <div class="evolucion">
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/imbunche_boceto.png" width="300" height="300" alt="Primer boceto del Imbunche" data-alt-en="First sketch of the Imbunche" loading="lazy"></div><figcaption lang="es">Imbunche · primer boceto</figcaption><figcaption lang="en">Imbunche · first sketch</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/imbunche_v1.png" width="300" height="300" alt="Imbunche versión 1" data-alt-en="Imbunche, version 1" loading="lazy"></div><figcaption lang="es">Imbunche · v1</figcaption><figcaption lang="en">Imbunche · v1</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/imbunche.png" width="300" height="300" alt="Imbunche versión final" data-alt-en="Imbunche, final version" loading="lazy"></div><figcaption lang="es">Imbunche · v7 (final)</figcaption><figcaption lang="en">Imbunche · v7 (final)</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/trauco_boceto.png" width="300" height="300" alt="Primer boceto del Trauco" data-alt-en="First sketch of the Trauco" loading="lazy"></div><figcaption lang="es">Trauco · primer boceto</figcaption><figcaption lang="en">Trauco · first sketch</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/trauco_v1.png" width="300" height="300" alt="Trauco versión 1" data-alt-en="Trauco, version 1" loading="lazy"></div><figcaption lang="es">Trauco · v1</figcaption><figcaption lang="en">Trauco · v1</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/trauco.png" width="300" height="300" alt="Trauco versión final" data-alt-en="Trauco, final version" loading="lazy"></div><figcaption lang="es">Trauco · v7 (final)</figcaption><figcaption lang="en">Trauco · v7 (final)</figcaption></figure>
-    <figure class="fila-entera"><div class="lamina"><img decoding="async" class="px" src="img/pixel/evolucion.png" width="600" height="240" alt="Evolución del padre y la hija" data-alt-en="Father and daughter, version by version" loading="lazy"></div><figcaption lang="es">El padre y la hija, versión por versión</figcaption><figcaption lang="en">Father and daughter, version by version</figcaption></figure>
-  </div>
-
-  <h3 class="mono" style="margin-top:34px;font-size:20px"><span lang="es">Assets del mundo</span><span lang="en">World assets</span></h3>
-  <p class="texto" lang="es">Mucho volumen sin perder la coherencia: la misma paleta en árboles, animales, objetos, armas y comida.</p>
-  <p class="texto" lang="en">A large set of assets that stays consistent: one palette across trees, animals, props, weapons and food.</p>
-  <div class="assets">
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/arbol.png" width="288" height="288" alt="Árbol" data-alt-en="Tree" loading="lazy"></div><figcaption lang="es">Árbol · 144×144</figcaption><figcaption lang="en">Tree · 144×144</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/items.png" width="230" height="230" alt="Armas e ítems" data-alt-en="Weapons and items" loading="lazy"></div><figcaption lang="es">Armas e ítems</figcaption><figcaption lang="en">Weapons and items</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/frutas.png" width="300" height="230" alt="Frutas y verduras" data-alt-en="Fruit and vegetables" loading="lazy"></div><figcaption lang="es">Frutas y verduras</figcaption><figcaption lang="en">Fruit and vegetables</figcaption></figure>
-    <figure class="fila-entera"><div class="lamina"><img decoding="async" class="px" src="img/pixel/caballos.png" width="625" height="170" alt="Caballo en tres iteraciones" data-alt-en="Horse in three iterations" loading="lazy"></div><figcaption lang="es">Caballo · tres iteraciones</figcaption><figcaption lang="en">Horse · three iterations</figcaption></figure>
-  </div>
-  <figure class="mundo"><div class="lamina"><img decoding="async" class="px" src="img/pixel/mundo.png" width="1200" height="500" alt="Lámina del juego con personajes, animales, árboles y objetos de Chillotüm" data-alt-en="Game sheet with Chillotüm characters, animals, trees and props" loading="lazy"></div>
-    <figcaption lang="es">La lámina del juego: personajes, animales, árboles y objetos juntos en la misma paleta. Ábrela para verla en grande y recorrerla con zoom.</figcaption>
-    <figcaption lang="en">The game sheet: characters, animals, trees and props together in one palette. Open it to see it large and explore it with zoom.</figcaption></figure>
+<div class="tira">
+<div class="mando"><div class="cuales" role="group" aria-label="Animaciones" data-aria-label-en="Animations"></div><button class="pausa" type="button" hidden><span><span lang="es">Pausar</span><span lang="en">Pause</span></span><span><span lang="es">Seguir</span><span lang="en">Play</span></span></button></div>
+<div class="cuadros" tabindex="0" role="group" aria-label="Cuadros de la animación: usa las flechas para pasar uno a uno" data-aria-label-en="Animation frames: use the arrow keys to step through them"></div>
+</div>
 </section>
 
-<!-- 2. Encargo freelance -->
-<section class="proyecto">
-  <h2><span lang="es">Encargo: corrección y pulido de animación</span><span lang="en">Commission: animation polish</span></h2>
-  <div class="sub"><span lang="es">Cliente freelance · ago–sep 2025 · ciclo de carrera en 4 direcciones</span><span lang="en">Freelance client · Aug–Sep 2025 · 4-direction run cycle</span></div>
-  <div class="dos-col texto">
-    <p lang="es">El cliente tenía un ciclo de carrera que se sentía flotante. Lo corregí dirección por dirección en cuatro entregas: mejor timing y peso, silueta más clara y una luz que le da volumen al sprite. Cada entrega incorporó su feedback de la anterior.</p>
-    <p lang="en">The client had a run cycle that felt floaty. I fixed it direction by direction over four deliveries: better timing and weight, a clearer silhouette and lighting that gives the sprite volume. Each delivery built on their feedback.</p>
-    <div class="franja-datos" style="margin-top:0"><div><b>64×64</b><span>px</span></div><div><b>6</b><span lang="es">cuadros por dirección</span><span lang="en">frames per direction</span></div><div><b>4</b><span lang="es">entregas</span><span lang="en">deliveries</span></div></div>
-  </div>
-  <p lang="es" class="nota-rev">Son <b>revisiones</b>: arriba va mi versión corregida y abajo la original del cliente. Cada una tomó entre 1 y 2 horas.</p>
-  <p lang="en" class="nota-rev">These are <b>revisions</b>: my corrected version on top, the client&#39;s original below. Each took about 1 to 2 hours.</p>
-  <div class="revisiones">
-    <figure><div class="lamina"><div class="rotulos"><span lang="es">corregido</span><span lang="en">fixed</span><span lang="es">original</span><span lang="en">original</span></div><img decoding="async" class="px" src="img/pixel/rev1.webp" width="128" height="256" alt="Carrera lateral: corregida arriba, original abajo" data-alt-en="Side run: corrected on top, original below" loading="lazy"></div><figcaption><b>Lateral</b><span lang="es">16 de agosto de 2025</span><span lang="en">August 16, 2025</span></figcaption></figure>
-    <figure><div class="lamina"><div class="rotulos"><span lang="es">corregido</span><span lang="en">fixed</span><span lang="es">original</span><span lang="en">original</span></div><img decoding="async" class="px" src="img/pixel/rev2.webp" width="128" height="256" alt="Carrera frontal" data-alt-en="Front run" loading="lazy"></div><figcaption><b><span lang="es">Frontal</span><span lang="en">Front</span></b><span lang="es">23 de agosto de 2025</span><span lang="en">August 23, 2025</span></figcaption></figure>
-    <figure><div class="lamina"><div class="rotulos"><span lang="es">corregido</span><span lang="en">fixed</span><span lang="es">original</span><span lang="en">original</span></div><img decoding="async" class="px" src="img/pixel/rev3.webp" width="128" height="256" alt="Carrera diagonal frontal" data-alt-en="Front diagonal run" loading="lazy"></div><figcaption><b><span lang="es">Diagonal frontal</span><span lang="en">Front diagonal</span></b><span lang="es">1 de septiembre de 2025</span><span lang="en">September 1, 2025</span></figcaption></figure>
-    <figure><div class="lamina"><div class="rotulos"><span lang="es">corregido</span><span lang="en">fixed</span><span lang="es">original</span><span lang="en">original</span></div><img decoding="async" class="px" src="img/pixel/rev4.webp" width="128" height="256" alt="Carrera diagonal trasera" data-alt-en="Back diagonal run" loading="lazy"></div><figcaption><b><span lang="es">Diagonal trasera</span><span lang="en">Back diagonal</span></b><span lang="es">23 de septiembre de 2025</span><span lang="en">September 23, 2025</span></figcaption></figure>
-  </div>
+<section class="museo griego" id="guerrero">
+<h2><span lang="es">Guerrero griego</span><span lang="en">Greek warrior</span></h2>
+<div class="bajada"><p lang="es">Lo hice para un juego de clics ambientado en la Grecia antigua, que quedó en prototipo. Una parte se jugaba como metroidvania, y este era su personaje.</p>
+<p lang="en">I made him for a clicker game set in ancient Greece that stayed a prototype. One part played like a metroidvania, and this was its character.</p></div>
+<div class="hoja-spr" role="img" aria-label="Hoja de sprites del guerrero: reposo, caminata, carrera, salto y ataque" data-aria-label-en="The warrior’s sprite sheet: idle, walk, run, jump and attack">
+<div class="fila"><h3><span lang="es">Reposo</span><span lang="en">Idle</span> <small><span lang="es">7 cuadros</span><span lang="en">7 frames</span></small></h3><div><i class="spr" style="--w:20;--h:32;--x:0;--y:0;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:32;--x:20;--y:0;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:32;--x:40;--y:0;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:32;--x:60;--y:0;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:32;--x:80;--y:0;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:32;--x:100;--y:0;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:32;--x:120;--y:0;--a:354;--b:171"></i></div></div>
+<div class="fila"><h3><span lang="es">Caminata</span><span lang="en">Walk</span> <small><span lang="es">8 cuadros</span><span lang="en">8 frames</span></small></h3><div><i class="spr" style="--w:29;--h:32;--x:0;--y:32;--a:354;--b:171"></i><i class="spr" style="--w:29;--h:32;--x:29;--y:32;--a:354;--b:171"></i><i class="spr" style="--w:29;--h:32;--x:58;--y:32;--a:354;--b:171"></i><i class="spr" style="--w:29;--h:32;--x:87;--y:32;--a:354;--b:171"></i><i class="spr" style="--w:29;--h:32;--x:116;--y:32;--a:354;--b:171"></i><i class="spr" style="--w:29;--h:32;--x:145;--y:32;--a:354;--b:171"></i><i class="spr" style="--w:29;--h:32;--x:174;--y:32;--a:354;--b:171"></i><i class="spr" style="--w:29;--h:32;--x:203;--y:32;--a:354;--b:171"></i></div></div>
+<div class="fila"><h3><span lang="es">Carrera</span><span lang="en">Run</span> <small><span lang="es">8 cuadros</span><span lang="en">8 frames</span></small></h3><div><i class="spr" style="--w:25;--h:33;--x:0;--y:64;--a:354;--b:171"></i><i class="spr" style="--w:25;--h:33;--x:25;--y:64;--a:354;--b:171"></i><i class="spr" style="--w:25;--h:33;--x:50;--y:64;--a:354;--b:171"></i><i class="spr" style="--w:25;--h:33;--x:75;--y:64;--a:354;--b:171"></i><i class="spr" style="--w:25;--h:33;--x:100;--y:64;--a:354;--b:171"></i><i class="spr" style="--w:25;--h:33;--x:125;--y:64;--a:354;--b:171"></i><i class="spr" style="--w:25;--h:33;--x:150;--y:64;--a:354;--b:171"></i><i class="spr" style="--w:25;--h:33;--x:175;--y:64;--a:354;--b:171"></i></div></div>
+<div class="fila"><h3><span lang="es">Salto</span><span lang="en">Jump</span> <small><span lang="es">7 cuadros</span><span lang="en">7 frames</span></small></h3><div><i class="spr" style="--w:20;--h:39;--x:0;--y:97;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:39;--x:20;--y:97;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:39;--x:40;--y:97;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:39;--x:60;--y:97;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:39;--x:80;--y:97;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:39;--x:100;--y:97;--a:354;--b:171"></i><i class="spr" style="--w:20;--h:39;--x:120;--y:97;--a:354;--b:171"></i></div></div>
+<div class="fila"><h3><span lang="es">Ataque</span><span lang="en">Attack</span> <small><span lang="es">6 cuadros</span><span lang="en">6 frames</span></small></h3><div><i class="spr" style="--w:59;--h:35;--x:0;--y:136;--a:354;--b:171"></i><i class="spr" style="--w:59;--h:35;--x:59;--y:136;--a:354;--b:171"></i><i class="spr" style="--w:59;--h:35;--x:118;--y:136;--a:354;--b:171"></i><i class="spr" style="--w:59;--h:35;--x:177;--y:136;--a:354;--b:171"></i><i class="spr" style="--w:59;--h:35;--x:236;--y:136;--a:354;--b:171"></i><i class="spr" style="--w:59;--h:35;--x:295;--y:136;--a:354;--b:171"></i></div></div>
+</div>
+<div class="bajada nota"><p lang="es">Usé un sprite de caballero como guía. El diseño es mío: adapté las animaciones a mi gusto y agregué otras de movimiento.</p>
+<p lang="en">I used a knight sprite as a guide. The design is mine: I reworked the animations to my taste and added more movement ones.</p></div>
+<div class="tres-px ancho"><figure><div class="lamina"><img class="px" style="--b:32;--r:1.000000" src="img/pixel/tridente.png" width="256" height="256" alt="Tridente" data-alt-en="Trident" loading="lazy" decoding="async"></div><figcaption><span lang="es">Tridente</span><span lang="en">Trident</span></figcaption></figure><figure><div class="lamina"><img class="px" style="--b:32;--r:1.000000" src="img/pixel/dracma.png" width="192" height="192" alt="Dracma" data-alt-en="Drachma" loading="lazy" decoding="async"></div><figcaption><span lang="es">Dracma</span><span lang="en">Drachma</span></figcaption></figure><figure><div class="lamina"><img class="px" style="--b:32;--r:1.000000" src="img/pixel/balanza.png" width="192" height="192" alt="Balanza" data-alt-en="Scales" loading="lazy" decoding="async"></div><figcaption><span lang="es">Balanza</span><span lang="en">Scales</span></figcaption></figure></div>
+<div class="bajada nota"><p lang="es">Tres íconos del mismo juego, de 32×32 píxeles.</p>
+<p lang="en">Three icons from the same game, 32×32 pixels.</p></div>
 </section>
 
-<!-- 3. Otros proyectos de juego -->
-<section class="proyecto">
-  <h2><span lang="es">Otros proyectos de juego</span><span lang="en">Other game projects</span></h2>
-  <div class="sub"><span lang="es">Arte para los juegos que estoy haciendo ahora</span><span lang="en">Art for the games I'm working on now</span></div>
-  <div class="otros-juegos">
-    <div>
-      <h3 class="mono">Floor, Sir?</h3>
-      <p class="texto" lang="es">La mano del ascensorista en pantalla: un estado por cada acción (en reposo, alcanzando la palanca y agarrándola).</p>
-      <p class="texto" lang="en">The elevator operator's on-screen hand: one state per action (resting, reaching for the lever and gripping it).</p>
-      <div class="manos">
-        <div class="lamina"><img decoding="async" class="px" width="94" height="128" src="img/pixel/mano_reposo.png" alt="Mano en reposo" data-alt-en="Resting hand" loading="lazy"></div>
-        <div class="lamina"><img decoding="async" class="px" width="94" height="128" src="img/pixel/mano_extendida.png" alt="Mano extendida" data-alt-en="Reaching hand" loading="lazy"></div>
-        <div class="lamina"><img decoding="async" class="px" width="94" height="128" src="img/pixel/mano_cerrada.png" alt="Mano cerrada" data-alt-en="Gripping hand" loading="lazy"></div>
-      </div>
-      <p class="nota">47×64 · <span lang="es">HUD en primera persona</span><span lang="en">first-person HUD</span></p>
-    </div>
-    <div>
-      <h3 class="mono"><span lang="es">Juego de clics griego</span><span lang="en">Greek clicker game</span></h3>
-      <p class="texto" lang="es">Íconos para un juego de clics de mitología griega: el tridente, la dracma y la balanza.</p>
-      <p class="texto" lang="en">Icons for a Greek-mythology clicker game: the trident, the drachma and the scales.</p>
-      <div class="manos">
-        <div class="lamina"><img decoding="async" class="px" src="img/pixel/tridente.png" alt="Tridente" data-alt-en="Trident" loading="lazy" width="128" height="128"></div>
-        <div class="lamina"><img decoding="async" class="px" src="img/pixel/dracma.png" alt="Dracma" data-alt-en="Drachma" loading="lazy" width="128" height="128"></div>
-        <div class="lamina"><img decoding="async" class="px" src="img/pixel/balanza.png" alt="Balanza" data-alt-en="Scales" loading="lazy" width="128" height="128"></div>
-      </div>
-      <p class="nota">32×32 · <span lang="es">íconos de interfaz</span><span lang="en">UI icons</span></p>
-    </div>
-  </div>
+<section class="museo chillotum" id="chillotum">
+<h2>Chillotüm</h2>
+<div class="bajada"><p lang="es">Un metroidvania sobre la mitología de Chiloé, hoy en pausa. Diseñé a cada personaje, animal y objeto con la misma paleta y la misma luz, para que convivan en la misma pantalla.</p>
+<p lang="en">A metroidvania about the mythology of Chiloé, currently on hold. I designed every character, animal and prop with the same palette and lighting, so they belong on the same screen.</p></div>
+<div class="repisa r-gente"><div class="cosas"><i class="spr" style="--w:15;--h:16;--x:185;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:15;--h:19;--x:47;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:20;--h:19;--x:62;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:15;--h:21;--x:240;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:15;--h:21;--x:255;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:24;--h:25;--x:52;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:41;--h:22;--x:181;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:16;--h:16;--x:200;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:15;--h:24;--x:132;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:13;--h:18;--x:130;--y:265;--a:420;--b:307"></i></div></div>
+<div class="repisa r-caleuche"><h3><span lang="es">La tripulación del Caleuche</span><span lang="en">The crew of the Caleuche</span></h3><div class="cosas"><i class="spr" style="--w:15;--h:16;--x:216;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:15;--h:18;--x:143;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:15;--h:16;--x:231;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:18;--h:22;--x:222;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:15;--h:16;--x:246;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:21;--h:18;--x:158;--y:265;--a:420;--b:307"></i></div></div>
+<div class="evo">
+<h3><span lang="es">Del boceto a la versión final</span><span lang="en">From sketch to final</span></h3>
+<div class="ejes"><span><span lang="es">Primer boceto</span><span lang="en">First sketch</span></span><span><span lang="es">Versión final</span><span lang="en">Final version</span></span></div>
+<div class="pasos-px"><h4><span lang="es">El Chilote</span><span lang="en">The Chilote</span></h4><span><i class="spr" style="--w:13;--h:24;--x:0;--y:0;--a:164;--b:85"></i></span><span><i class="spr" style="--w:20;--h:19;--x:13;--y:0;--a:164;--b:85"></i></span><span><i class="spr" style="--w:20;--h:19;--x:33;--y:0;--a:164;--b:85"></i></span><span><i class="spr" style="--w:20;--h:19;--x:53;--y:0;--a:164;--b:85"></i></span><span><i class="spr" style="--w:20;--h:19;--x:73;--y:0;--a:164;--b:85"></i></span><span><i class="spr" style="--w:20;--h:19;--x:93;--y:0;--a:164;--b:85"></i></span><span><i class="spr" style="--w:20;--h:19;--x:113;--y:0;--a:164;--b:85"></i></span></div>
+<div class="pasos-px"><h4><span lang="es">La hija</span><span lang="en">The daughter</span></h4><span><i class="spr" style="--w:16;--h:19;--x:0;--y:24;--a:164;--b:85"></i></span><span><i class="spr" style="--w:14;--h:19;--x:16;--y:24;--a:164;--b:85"></i></span><span><i class="spr" style="--w:14;--h:19;--x:30;--y:24;--a:164;--b:85"></i></span><span><i class="spr" style="--w:14;--h:19;--x:44;--y:24;--a:164;--b:85"></i></span><span><i class="spr" style="--w:16;--h:19;--x:58;--y:24;--a:164;--b:85"></i></span><span><i class="spr" style="--w:16;--h:19;--x:74;--y:24;--a:164;--b:85"></i></span><span><i class="spr" style="--w:15;--h:19;--x:90;--y:24;--a:164;--b:85"></i></span></div>
+<div class="pasos-px"><h4><span lang="es">Trauco</span><span lang="en">Trauco</span></h4><span><i class="spr" style="--w:20;--h:23;--x:0;--y:43;--a:164;--b:85"></i></span><span><i class="spr" style="--w:24;--h:24;--x:20;--y:43;--a:164;--b:85"></i></span><span><i class="spr" style="--w:24;--h:25;--x:44;--y:43;--a:164;--b:85"></i></span><span><i class="spr" style="--w:24;--h:25;--x:68;--y:43;--a:164;--b:85"></i></span><span><i class="spr" style="--w:24;--h:25;--x:92;--y:43;--a:164;--b:85"></i></span><span><i class="spr" style="--w:24;--h:25;--x:116;--y:43;--a:164;--b:85"></i></span><span><i class="spr" style="--w:24;--h:25;--x:140;--y:43;--a:164;--b:85"></i></span></div>
+<div class="pasos-px"><h4><span lang="es">Imbunche</span><span lang="en">Imbunche</span></h4><span><i class="spr" style="--w:16;--h:17;--x:0;--y:68;--a:164;--b:85"></i></span><span><i class="spr" style="--w:16;--h:17;--x:16;--y:68;--a:164;--b:85"></i></span><span><i class="spr" style="--w:16;--h:17;--x:32;--y:68;--a:164;--b:85"></i></span><span><i class="spr" style="--w:16;--h:17;--x:48;--y:68;--a:164;--b:85"></i></span><span><i class="spr" style="--w:16;--h:17;--x:64;--y:68;--a:164;--b:85"></i></span><span><i class="spr" style="--w:16;--h:17;--x:80;--y:68;--a:164;--b:85"></i></span><span><i class="spr" style="--w:16;--h:17;--x:96;--y:68;--a:164;--b:85"></i></span></div>
+</div>
+<div class="repisa r-totems"><h3><span lang="es">Tótems de los mitos y leyendas de Chile</span><span lang="en">Totems from Chilean myths and legends</span></h3><div class="cosas"><i class="spr" style="--w:14;--h:40;--x:185;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:14;--h:45;--x:171;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:12;--h:36;--x:199;--y:151;--a:420;--b:307"></i></div></div>
+<div class="repisa r-arboles"><h3><span lang="es">Bosque</span><span lang="en">Forest</span></h3><div class="cosas"><i class="spr" style="--w:121;--h:125;--x:142;--y:0;--a:420;--b:307"></i><i class="spr" style="--w:87;--h:88;--x:0;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:129;--h:96;--x:263;--y:0;--a:420;--b:307"></i><i class="spr" style="--w:84;--h:76;--x:87;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:142;--h:151;--x:0;--y:0;--a:420;--b:307"></i></div></div>
+<div class="repisa r-animales"><h3><span lang="es">Animales</span><span lang="en">Animals</span></h3><div class="cosas"><i class="spr" style="--w:35;--h:26;--x:282;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:35;--h:26;--x:317;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:35;--h:26;--x:352;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:28;--h:20;--x:281;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:28;--h:20;--x:309;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:28;--h:20;--x:337;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:28;--h:20;--x:365;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:28;--h:25;--x:76;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:28;--h:25;--x:104;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:26;--h:15;--x:324;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:26;--h:15;--x:350;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:20;--h:13;--x:95;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:20;--h:13;--x:115;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:14;--h:14;--x:405;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:14;--h:14;--x:0;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:13;--h:14;--x:14;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:13;--h:14;--x:27;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:10;--h:11;--x:236;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:10;--h:11;--x:246;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:12;--h:11;--x:256;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:12;--h:11;--x:268;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:12;--h:11;--x:280;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:12;--h:11;--x:292;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:6;--h:5;--x:95;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:6;--h:5;--x:101;--y:299;--a:420;--b:307"></i></div></div>
+<div class="repisa r-plantas"><h3><span lang="es">Plantas</span><span lang="en">Plants</span></h3><div class="cosas"><i class="spr" style="--w:41;--h:15;--x:283;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:22;--h:29;--x:211;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:8;--h:29;--x:233;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:14;--x:395;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:6;--h:16;--x:261;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:12;--x:158;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:11;--h:21;--x:270;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:10;--h:24;--x:147;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:10;--h:19;--x:82;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:7;--h:6;--x:66;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:7;--h:6;--x:73;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:14;--x:400;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:6;--h:17;--x:179;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:12;--x:163;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:22;--h:29;--x:241;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:19;--h:29;--x:263;--y:151;--a:420;--b:307"></i><i class="spr" style="--w:38;--h:19;--x:92;--y:265;--a:420;--b:307"></i></div></div>
+<div class="repisa r-cosas"><h3><span lang="es">Objetos</span><span lang="en">Props</span></h3><div class="cosas"><i class="spr" style="--w:52;--h:26;--x:0;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:12;--h:11;--x:304;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:12;--h:7;--x:25;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:24;--h:23;--x:157;--y:239;--a:420;--b:307"></i><i class="spr" style="--w:11;--h:12;--x:168;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:11;--h:10;--x:364;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:13;--h:10;--x:375;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:47;--h:20;--x:0;--y:265;--a:420;--b:307"></i><i class="corte"></i><i class="spr" style="--w:13;--h:12;--x:179;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:13;--h:12;--x:192;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:13;--h:12;--x:205;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:11;--h:13;--x:135;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:12;--h:13;--x:146;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:7;--h:15;--x:376;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:11;--h:11;--x:316;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:10;--h:12;--x:218;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:12;--h:15;--x:383;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:18;--h:14;--x:40;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:29;--h:14;--x:58;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:11;--h:10;--x:388;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:8;--h:11;--x:327;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:8;--h:11;--x:335;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:8;--h:12;--x:228;--y:285;--a:420;--b:307"></i></div></div>
+<div class="repisa r-armas"><h3><span lang="es">Armas</span><span lang="en">Weapons</span></h3><div class="cosas"><i class="spr" style="--w:10;--h:8;--x:409;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:8;--x:0;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:6;--h:7;--x:37;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:7;--h:11;--x:343;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:7;--h:11;--x:350;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:7;--h:11;--x:357;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:8;--h:16;--x:267;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:8;--h:16;--x:275;--y:265;--a:420;--b:307"></i><i class="spr" style="--w:4;--h:14;--x:87;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:4;--h:14;--x:91;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:10;--h:5;--x:107;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:10;--h:5;--x:117;--y:299;--a:420;--b:307"></i></div></div>
+<div class="repisa r-comida"><h3><span lang="es">Comida</span><span lang="en">Food</span></h3><div class="cosas"><i class="spr" style="--w:5;--h:9;--x:399;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:6;--h:7;--x:43;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:6;--h:5;--x:127;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:5;--x:133;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:5;--x:138;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:5;--x:143;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:5;--x:148;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:5;--x:153;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:7;--x:49;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:7;--x:54;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:8;--h:6;--x:80;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:9;--x:404;--y:285;--a:420;--b:307"></i><i class="spr" style="--w:10;--h:8;--x:5;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:10;--h:4;--x:158;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:7;--h:7;--x:59;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:7;--h:6;--x:88;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:7;--h:4;--x:168;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:7;--h:4;--x:175;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:8;--x:15;--y:299;--a:420;--b:307"></i><i class="spr" style="--w:5;--h:8;--x:20;--y:299;--a:420;--b:307"></i></div></div>
+<div class="bajada nota"><p lang="es">Las proporciones y las animaciones de movimiento parten del trabajo de LazyHamsters en Void Arena.</p>
+<p lang="en">The proportions and the movement animations build on LazyHamsters’ work in Void Arena.</p></div>
 </section>
 
-<!-- 3b. Emotes de Twitch -->
-<section class="proyecto">
-  <h2><span lang="es">Emotes para Twitch</span><span lang="en">Twitch emotes</span></h2>
-  <div class="sub"><span lang="es">Expresiones en 28×28 píxeles: tienen que leerse en el chat, donde se ven del tamaño de una letra</span><span lang="en">Expressions in 28×28 pixels: they have to read in chat, where they show at the size of a letter</span></div>
-  <div class="emotes">
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/emote_1.png" width="112" height="112" alt="Emote de Twitch 1" data-alt-en="Twitch emote 1" loading="lazy"></div></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/emote_2.png" width="112" height="112" alt="Emote de Twitch 2" data-alt-en="Twitch emote 2" loading="lazy"></div></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/emote_3.png" width="112" height="112" alt="Emote de Twitch 3" data-alt-en="Twitch emote 3" loading="lazy"></div></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/emote_4.png" width="112" height="112" alt="Emote de Twitch 4" data-alt-en="Twitch emote 4" loading="lazy"></div></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/emote_5.png" width="112" height="112" alt="Emote de Twitch 5" data-alt-en="Twitch emote 5" loading="lazy"></div></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/emote_6.png" width="112" height="112" alt="Emote de Twitch 6" data-alt-en="Twitch emote 6" loading="lazy"></div></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/emote_7.png" width="112" height="112" alt="Emote de Twitch 7" data-alt-en="Twitch emote 7" loading="lazy"></div></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/emote_8.png" width="112" height="112" alt="Emote de Twitch 8" data-alt-en="Twitch emote 8" loading="lazy"></div></figure>
-    <figure><div class="lamina"><img decoding="async" class="px" src="img/pixel/emote_9.png" width="112" height="112" alt="Emote de Twitch 9" data-alt-en="Twitch emote 9" loading="lazy"></div></figure>
-  </div>
-  <p class="nota">28×28 · <span lang="es">mostrados a x3, cerca del tamaño en que se usan</span><span lang="en">shown at x3, close to the size they are used at</span></p>
+<section class="museo encargos" id="encargo">
+<h2><span lang="es">Encargo de animación</span><span lang="en">Animation commission</span></h2>
+<div class="bajada"><p lang="es">El ciclo de carrera de un cliente se sentía flotante. Lo corregí dirección por dirección: mejoré el ritmo y el peso, aclaré la silueta y agregué una luz que le da volumen.</p>
+<p lang="en">A client’s run cycle felt floaty. I fixed it direction by direction: I improved the timing and weight, cleared up the silhouette and added lighting that gives it volume.</p></div>
+<div class="corredoras"><div class="par-carrera"><h3><span lang="es">Lateral</span><span lang="en">Side</span></h3><div><figure class="antes"><i class="spr" style="--w:35;--h:54;--x:0;--y:54;--a:210;--b:432"></i><figcaption><span lang="es">Original</span><span lang="en">Original</span></figcaption></figure><figure class="mia"><i class="spr" style="--w:35;--h:54;--x:0;--y:0;--a:210;--b:432"></i><figcaption><span lang="es">Mi versión</span><span lang="en">My version</span></figcaption></figure></div></div><div class="par-carrera"><h3><span lang="es">Frontal</span><span lang="en">Front</span></h3><div><figure class="antes"><i class="spr" style="--w:35;--h:54;--x:0;--y:162;--a:210;--b:432"></i><figcaption><span lang="es">Original</span><span lang="en">Original</span></figcaption></figure><figure class="mia"><i class="spr" style="--w:35;--h:54;--x:0;--y:108;--a:210;--b:432"></i><figcaption><span lang="es">Mi versión</span><span lang="en">My version</span></figcaption></figure></div></div><div class="par-carrera"><h3><span lang="es">Diagonal frontal</span><span lang="en">Front diagonal</span></h3><div><figure class="antes"><i class="spr" style="--w:35;--h:54;--x:0;--y:270;--a:210;--b:432"></i><figcaption><span lang="es">Original</span><span lang="en">Original</span></figcaption></figure><figure class="mia"><i class="spr" style="--w:35;--h:54;--x:0;--y:216;--a:210;--b:432"></i><figcaption><span lang="es">Mi versión</span><span lang="en">My version</span></figcaption></figure></div></div><div class="par-carrera"><h3><span lang="es">Diagonal trasera</span><span lang="en">Back diagonal</span></h3><div><figure class="antes"><i class="spr" style="--w:35;--h:54;--x:0;--y:378;--a:210;--b:432"></i><figcaption><span lang="es">Original</span><span lang="en">Original</span></figcaption></figure><figure class="mia"><i class="spr" style="--w:35;--h:54;--x:0;--y:324;--a:210;--b:432"></i><figcaption><span lang="es">Mi versión</span><span lang="en">My version</span></figcaption></figure></div></div></div>
+<div class="bajada nota"><p lang="es">Cliente freelance, de agosto a septiembre de 2025. 64×64 píxeles, 6 cuadros por dirección, 4 entregas de entre 1 y 2 horas cada una.</p>
+<p lang="en">Freelance client, August to September 2025. 64×64 pixels, 6 frames per direction, 4 deliveries of 1 to 2 hours each.</p></div>
 </section>
 
-<!-- 4. Ilustración y fan art -->
-<section class="proyecto">
-  <h2><span lang="es">Ilustración y fan art</span><span lang="en">Illustration and fan art</span></h2>
-  <div class="sub"><span lang="es">Una selección corta: piezas sueltas para practicar estilos distintos</span><span lang="en">A short selection: one-off pieces to practice different styles</span></div>
-  <div class="galeria-px">
-    <figure><div class="lamina"><img decoding="async" width="528" height="352" class="px" src="img/pixel/castillo_lunar.png" alt="Castillo bajo la luna" data-alt-en="Castle under the moon" loading="lazy"></div><figcaption lang="es">Castillo lunar · original</figcaption><figcaption lang="en">Moon castle · original</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" width="223" height="271" class="px" src="img/pixel/homelander.png" alt="Homelander" data-alt-en="Homelander" loading="lazy" style="width:446px"></div><figcaption>Homelander · fan art</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" width="300" height="300" class="px" src="img/pixel/tomate.png" alt="Tomate" data-alt-en="Tomato" loading="lazy"></div><figcaption lang="es">Tomate · estudio de volumen</figcaption><figcaption lang="en">Tomato · volume study</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" width="320" height="320" class="px" src="img/pixel/springtrap.png" alt="Springtrap" data-alt-en="Springtrap" loading="lazy"></div><figcaption>Springtrap · fan art</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" width="540" height="300" class="px" src="img/pixel/turbo_abuela.png" alt="Turbo Abuela" data-alt-en="Turbo Granny" loading="lazy"></div><figcaption>Turbo Abuela (Dandadan) · fan art</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" width="288" height="288" class="px" src="img/pixel/kira.png" alt="Ícono de Kira" data-alt-en="Kira icon" loading="lazy"></div><figcaption lang="es">Íconos para redes · Kira</figcaption><figcaption lang="en">Social icons · Kira</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" width="336" height="336" class="px" src="img/pixel/alien.png" alt="Alien" data-alt-en="Alien" loading="lazy"></div><figcaption>Dandadan · fan art</figcaption></figure>
-    <figure><div class="lamina"><img decoding="async" width="480" height="480" class="px" src="img/pixel/crash_ps1.webp" alt="Crash Bandicoot estilo PS1" data-alt-en="PS1-style Crash Bandicoot" loading="lazy"></div><figcaption>Crash Bandicoot · fan art</figcaption></figure>
-  </div>
+<section class="museo fanart" id="ilustracion">
+<h2><span lang="es">Fan art e ilustración</span><span lang="en">Fan art and illustration</span></h2>
+<div class="mural">
+<figure class="o-turbo_abuela" style="background-color:#31040e"><div class="lamina"><img class="px" style="--b:180;--r:1.800000" src="img/pixel/turbo_abuela.png" width="540" height="300" alt="Turbo Abuela" data-alt-en="Turbo Granny" loading="lazy" decoding="async"></div><figcaption><span lang="es">Turbo Abuela (Dandadan), fan art</span><span lang="en">Turbo Granny (Dandadan), fan art</span></figcaption></figure>
+<figure class="o-kira" style="background-color:#101a23"><div class="lamina"><img class="px" style="--b:48;--r:1.000000" src="img/pixel/kira.png" width="288" height="288" alt="Ícono de Kira" data-alt-en="Kira icon" loading="lazy" decoding="async"></div><figcaption><span lang="es">Kira, ícono para redes</span><span lang="en">Kira, social media icon</span></figcaption></figure>
+<figure class="o-homelander" style="background-color:#044980"><div class="lamina"><img class="px" style="--b:223;--r:0.822878" src="img/pixel/homelander.png" width="223" height="271" alt="Homelander" data-alt-en="Homelander" loading="lazy" decoding="async"></div><figcaption><span lang="es">Homelander, fan art</span><span lang="en">Homelander, fan art</span></figcaption></figure>
+<figure class="o-alien" style="background-color:#001d2a"><div class="lamina"><img class="px" style="--b:48;--r:1.000000" src="img/pixel/alien.png" width="336" height="336" alt="Alien" data-alt-en="Alien" loading="lazy" decoding="async"></div><figcaption><span lang="es">Dandadan, fan art</span><span lang="en">Dandadan, fan art</span></figcaption></figure>
+<figure class="o-crash_ps1" style="background-color:#1e1a20"><div class="lamina"><img class="px" style="--b:48;--r:1.000000" src="img/pixel/crash_ps1.webp" data-fijo="img/pixel/crash_ps1_fijo.webp" width="480" height="480" alt="La pantalla de inicio de PlayStation con Crash Bandicoot" data-alt-en="The PlayStation boot screen with Crash Bandicoot" loading="lazy" decoding="async"></div><figcaption><span lang="es">Intro de PlayStation 1, fan art animado</span><span lang="en">PlayStation 1 intro, animated fan art</span></figcaption></figure>
+<figure class="o-tomate_solo" style="background-color:#212731"><div class="lamina"><img class="px" style="--b:50;--r:1.000000" src="img/pixel/tomate_solo.png" width="300" height="300" alt="Tomate" data-alt-en="Tomato" loading="lazy" decoding="async"></div><figcaption><span lang="es">Tomate, estudio de volumen</span><span lang="en">Tomato, volume study</span></figcaption></figure>
+<figure class="o-springtrap" style="background-color:#09010f"><div class="lamina"><img class="px" style="--b:64;--r:1.000000" src="img/pixel/springtrap.png" width="320" height="320" alt="Springtrap" data-alt-en="Springtrap" loading="lazy" decoding="async"></div><figcaption><span lang="es">Springtrap, fan art</span><span lang="en">Springtrap, fan art</span></figcaption></figure>
+<figure class="o-castillo_lunar" style="background-color:#001385"><div class="lamina"><img class="px" style="--b:48;--r:1.500000" src="img/pixel/castillo_lunar.png" width="528" height="352" alt="Castillo bajo la luna" data-alt-en="Castle under the moon" loading="lazy" decoding="async"></div><figcaption><span lang="es">Castillo lunar, original</span><span lang="en">Moon castle, original</span></figcaption></figure>
+</div>
 </section>
 
-<nav class="navegar-caso" aria-label="Otras áreas" data-aria-label-en="Other fields">
-  <a class="volver" href="web"><span class="flecha" aria-hidden="true">←</span><span><small lang="es">Área anterior</small><small lang="en">Previous field</small><b lang="es">Desarrollo web</b><b lang="en">Web development</b></span></a>
-  <a class="siguiente" href="./"><span><small lang="es">Para terminar</small><small lang="en">To finish</small><b lang="es">Volver al inicio</b><b lang="en">Back to home</b></span><span class="flecha" aria-hidden="true">→</span></a>
+<section class="museo uso" id="sueltas">
+<h2><span lang="es">Hechos para usarse</span><span lang="en">Made to be used</span></h2>
+<div class="ancho usos">
+<div>
+<h3><span lang="es">Las manos de Your Floor, Sir?</span><span lang="en">The hands in Your Floor, Sir?</span></h3>
+<p lang="es">Un dibujo por cada acción del ascensorista: en reposo, alcanzando la palanca y agarrándola. 47×64 píxeles.</p>
+<p lang="en">One drawing per action of the elevator operator: resting, reaching for the lever and gripping it. 47×64 pixels.</p>
+<div class="tres-px"><figure><div class="lamina"><img class="px" style="--b:47;--r:0.734375" src="img/pixel/mano_reposo.png" width="94" height="128" alt="Mano en reposo" data-alt-en="Resting hand" loading="lazy" decoding="async"></div></figure><figure><div class="lamina"><img class="px" style="--b:47;--r:0.734375" src="img/pixel/mano_extendida.png" width="94" height="128" alt="Mano extendida" data-alt-en="Reaching hand" loading="lazy" decoding="async"></div></figure><figure><div class="lamina"><img class="px" style="--b:47;--r:0.734375" src="img/pixel/mano_cerrada.png" width="94" height="128" alt="Mano cerrada" data-alt-en="Gripping hand" loading="lazy" decoding="async"></div></figure></div>
+</div>
+<div>
+<h3><span lang="es">Emotes para Twitch</span><span lang="en">Twitch emotes</span></h3>
+<p lang="es">Expresiones en 28×28 píxeles. En el chat se ven del tamaño de una letra y tienen que entenderse igual.</p>
+<p lang="en">Expressions in 28×28 pixels. In chat they show at the size of a letter and still have to be clear.</p>
+<div class="nueve-px"><figure><div class="lamina"><img class="px" style="--b:28;--r:1.000000" src="img/pixel/emote_1.png" width="112" height="112" alt="Emote de Twitch 1" data-alt-en="Twitch emote 1" loading="lazy" decoding="async"></div></figure><figure><div class="lamina"><img class="px" style="--b:28;--r:1.000000" src="img/pixel/emote_2.png" width="112" height="112" alt="Emote de Twitch 2" data-alt-en="Twitch emote 2" loading="lazy" decoding="async"></div></figure><figure><div class="lamina"><img class="px" style="--b:28;--r:1.000000" src="img/pixel/emote_3.png" width="112" height="112" alt="Emote de Twitch 3" data-alt-en="Twitch emote 3" loading="lazy" decoding="async"></div></figure><figure><div class="lamina"><img class="px" style="--b:28;--r:1.000000" src="img/pixel/emote_4.png" width="112" height="112" alt="Emote de Twitch 4" data-alt-en="Twitch emote 4" loading="lazy" decoding="async"></div></figure><figure><div class="lamina"><img class="px" style="--b:28;--r:1.000000" src="img/pixel/emote_5.png" width="112" height="112" alt="Emote de Twitch 5" data-alt-en="Twitch emote 5" loading="lazy" decoding="async"></div></figure><figure><div class="lamina"><img class="px" style="--b:28;--r:1.000000" src="img/pixel/emote_6.png" width="112" height="112" alt="Emote de Twitch 6" data-alt-en="Twitch emote 6" loading="lazy" decoding="async"></div></figure><figure><div class="lamina"><img class="px" style="--b:28;--r:1.000000" src="img/pixel/emote_7.png" width="112" height="112" alt="Emote de Twitch 7" data-alt-en="Twitch emote 7" loading="lazy" decoding="async"></div></figure><figure><div class="lamina"><img class="px" style="--b:28;--r:1.000000" src="img/pixel/emote_8.png" width="112" height="112" alt="Emote de Twitch 8" data-alt-en="Twitch emote 8" loading="lazy" decoding="async"></div></figure><figure><div class="lamina"><img class="px" style="--b:28;--r:1.000000" src="img/pixel/emote_9.png" width="112" height="112" alt="Emote de Twitch 9" data-alt-en="Twitch emote 9" loading="lazy" decoding="async"></div></figure></div>
+<div class="chat"><span><span lang="es">Al tamaño del chat</span><span lang="en">At chat size</span></span><div><img class="px" src="img/pixel/emote_1.png" width="28" height="28" alt="" loading="lazy" decoding="async"><img class="px" src="img/pixel/emote_2.png" width="28" height="28" alt="" loading="lazy" decoding="async"><img class="px" src="img/pixel/emote_3.png" width="28" height="28" alt="" loading="lazy" decoding="async"><img class="px" src="img/pixel/emote_4.png" width="28" height="28" alt="" loading="lazy" decoding="async"><img class="px" src="img/pixel/emote_5.png" width="28" height="28" alt="" loading="lazy" decoding="async"><img class="px" src="img/pixel/emote_6.png" width="28" height="28" alt="" loading="lazy" decoding="async"><img class="px" src="img/pixel/emote_7.png" width="28" height="28" alt="" loading="lazy" decoding="async"><img class="px" src="img/pixel/emote_8.png" width="28" height="28" alt="" loading="lazy" decoding="async"><img class="px" src="img/pixel/emote_9.png" width="28" height="28" alt="" loading="lazy" decoding="async"></div></div>
+</div>
+</div>
+</section>
+
+<nav class="sigue ancho" aria-label="Otras áreas" data-aria-label-en="Other fields">
+<a class="boton vuelve" href="./"><span lang="es">Volver al inicio</span><span lang="en">Back home</span></a>
+<a class="boton" href="juegos"><span lang="es">Siguiente: Juegos</span><span lang="en">Next: Games</span></a>
 </nav>
 
-<!--comun:sobre-->
-<section id="sobre">
-  <h2 class="titulo"><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
-  <div class="sobre">
-    <div>
-      <p lang="es">Soy Analista Programador titulado de INACAP y vivo en Santiago de Chile. Hago videojuegos como <b>bandioh games</b>, aplicaciones web que la gente usa a diario y pixel art desde 2023.</p>
-      <p lang="en">I'm a software developer with a Programmer Analyst degree from INACAP, based in Santiago, Chile. Since 2023 I've been making games as <b>bandioh games</b>, web apps people use every day, and pixel art.</p>
-      <p lang="es">Trabajo en ciclos cortos: construir, ponerlo en manos de alguien, mirar dónde se traba y corregir. Uso IA como herramienta de programación; el diseño, la escritura, el arte y las pruebas los dirijo yo.</p>
-      <p lang="en">I work in short cycles: build it, put it in someone's hands, watch where they get stuck and fix it. I use AI as a programming tool; I direct the design, writing, art and testing.</p>
-    </div>
-    <div class="habilidades">
-      <div><b lang="es">Motores</b><b lang="en">Engines</b><span>Godot 4 (GDScript, 2D y 3D) · Unity (C#)</span></div>
-      <div><b>Web</b><span>React · TypeScript · Node.js · JavaScript · HTML/CSS · Google Apps Script</span></div>
-      <div><b lang="es">Programación</b><b lang="en">Programming</b><span>Python · SQL (PostgreSQL) · Git · C#</span></div>
-      <div><b lang="es">Arte</b><b lang="en">Art</b><span>Aseprite · Blender · Photopea</span></div>
-      <div><b lang="es">Idiomas</b><b lang="en">Languages</b><span lang="es">Español nativo · inglés y portugués intermedio</span><span lang="en">Native Spanish · intermediate English and Portuguese</span></div>
-    </div>
-  </div>
-</section>
-<!--/comun:sobre-->
-
-<!--comun:contacto-->
-<section id="contacto">
-  <h2 class="titulo"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
-  <p class="contacto-intro" lang="es">¿Tienes un proyecto o un puesto en mente? Escríbeme.</p>
-  <p class="contacto-intro" lang="en">Have a project or a role in mind? Get in touch.</p>
-  <div class="contacto">
-    <div class="correos">
-      <a class="sobre-correo manila" href="mailto:bandioh.pixelart@gmail.com"><small><span lang="es">Escríbeme a</span><span lang="en">Email me at</span></small><b>bandioh.pixelart@gmail.com</b></a>
-    </div>
-    <div class="redes">
-      <a class="red" href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b><small>esteban-flores-pizarro</small></span></a>
-    </div>
-  </div>
-</section>
-<!--/comun:contacto-->
-
 </main>
+
 <!--comun:pie-->
-<footer><div class="ancho">© 2026 Esteban Flores Pizarro · bandioh games</div></footer>
+<footer class="pie" id="contacto"><div class="ancho">
+    <div class="escribe"><h2><span lang="es">Escríbeme</span><span lang="en">Email me</span></h2>
+      <a href="mailto:bandioh.pixelart@gmail.com">bandioh.pixelart@gmail.com</a></div>
+    <div class="col">
+      <h2><span lang="es">Currículum en PDF</span><span lang="en">Résumé (PDF)</span></h2>
+      <ul>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Videojuegos.pdf" target="_blank" rel="noopener">Videojuegos</a><a lang="en" href="cv/CV_Esteban_Flores_Game_Developer.pdf" target="_blank" rel="noopener">Games</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Web.pdf" target="_blank" rel="noopener">Web</a><a lang="en" href="cv/CV_Esteban_Flores_Web_Developer.pdf" target="_blank" rel="noopener">Web</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Datos.pdf" target="_blank" rel="noopener">Datos y soporte TI</a><a lang="en" href="cv/CV_Esteban_Flores_Data_IT.pdf" target="_blank" rel="noopener">Data and IT support</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2><span lang="es">En línea</span><span lang="en">Online</span></h2>
+      <ul class="en-dos">
+        <li><a href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Esteban Flores</h2>
+      <ul>
+        <li lang="es">Analista Programador titulado de INACAP, en Santiago de Chile.</li>
+        <li lang="en">Higher-level technical degree in programming from INACAP, based in Santiago, Chile.</li>
+        <li><a href="./#sobre"><span lang="es">Sobre mí</span><span lang="en">About me</span></a></li>
+        <li><a href="./#ia"><span lang="es">Cómo trabajo con IA</span><span lang="en">How I work with AI</span></a></li>
+      </ul>
+    </div>
+    <div class="base"><span>© 2026 Esteban Flores Pizarro, bandioh games</span>
+      <span class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></span></div>
+</div></footer>
 <!--/comun:pie-->
-<div id="visor"><img decoding="async" alt=""></div>
+<div id="visor"><img alt=""></div>
 </body>
 </html>

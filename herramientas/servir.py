@@ -16,7 +16,11 @@ class Manejador(http.server.SimpleHTTPRequestHandler):
         return ruta
 
 
+class Servidor(http.server.ThreadingHTTPServer):
+    request_queue_size = 256   # (la reja y el sobre piden muchos cuadros de una vez)
+
+
 if __name__ == '__main__':
     puerto = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
     print('http://localhost:%d/' % puerto)
-    http.server.ThreadingHTTPServer(('', puerto), Manejador).serve_forever()
+    Servidor(('', puerto), Manejador).serve_forever()

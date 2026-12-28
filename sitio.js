@@ -10,13 +10,16 @@
 // Idioma: ES por defecto; EN si el navegador está en otro idioma o si se eligió antes.
 (function () {
   var html = document.documentElement;
-  // Sin animaciones: lo pide el sistema (reducir movimiento) o se apagó con el botón de la cabecera
+  html.classList.add("js");
+  // Sin animaciones: lo pide el sistema (reducir movimiento) o se apagó con el botón del pie
   var sinAnim = null;
   try { sinAnim = localStorage.getItem("animaciones") === "no"; } catch (e) {}
   if (sinAnim || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) html.classList.add("quieto");
+  // El filtro de tele (solo en los papeles: nunca sobre letras, fotos ni objetos) se apaga al pie.
+  try { html.classList.toggle("sin-tubo", localStorage.getItem("tubo") === "no"); } catch (e) {}
 
-  // Precarga: al pasar el mouse por un enlace del sitio, la página siguiente se prepara antes del clic
-  // (así la transición parte de inmediato). Solo navegadores que lo soportan; los demás lo ignoran.
+  // Precarga: al pasar el mouse por un enlace del sitio, la página siguiente se prepara antes del clic.
+  // Solo navegadores que lo soportan; los demás lo ignoran.
   try {
     if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
       var reglas = document.createElement("script"); reglas.type = "speculationrules";
@@ -25,37 +28,12 @@
     }
   } catch (e) {}
 
-  // Transición al cambiar de página: según el área de llegada (estilo.css, «Transiciones entre páginas»)
-  var AREA = { juegos: "juegos", rezago: "juegos", floor: "juegos", envivo: "juegos",
-               web: "web", fittracker: "web", quila: "web", hublab: "web", portafolio: "web", pixel: "pixel" };
-  var areaDe = function (url) {
-    var m = /\/([a-z]+)(?:\.html)?\/?(?:[?#]|$)/.exec(url || ""); return (m && AREA[m[1]]) || "inicio";   // con o sin «.html»
-  };
-  // La cascada de entrada empieza cuando la página se presenta de verdad (también si llegó precargada)
-  var CASCADA = ".portada.inicio .presenta > *, .portada.inicio .escritorio, .cabeza-seccion > *, .caso > h1, .caso > .bajada, " +
-                ".caso > .bajada + .botones, .caso > .ficha-tecnica, .caso > .ficha-tecnica + .figura, #juegos > .correo";
-  var revelar = function () {
-    var n = 0;
-    document.querySelectorAll(CASCADA).forEach(function (el) {
-      if (el.offsetParent === null && getComputedStyle(el).position !== "fixed") return;   // (el texto del otro idioma no cuenta)
-      el.style.setProperty("--i", n++);
-    });
-    html.classList.add("revelada");
-  };
-  var alRevelar = function () {
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", revelar, { once: true }); else revelar();
-  };
-  if ("onpagereveal" in window) window.addEventListener("pagereveal", alRevelar, { once: true });
-  else document.addEventListener("DOMContentLoaded", revelar, { once: true });
+  // Entre páginas hay un fundido corto (sitio.css, @view-transition). Sin animaciones, se salta.
   window.addEventListener("pagereveal", function (e) {
-    if (!e.viewTransition) return;
-    if (html.classList.contains("quieto")) {   // (al saltarla, sus promesas se rechazan: se atrapan para no ensuciar la consola)
-      var vt = e.viewTransition; [vt.ready, vt.finished, vt.updateCallbackDone].forEach(function (pr) { if (pr && pr.catch) pr.catch(function () {}); });
-      vt.skipTransition(); return;
-    }
-    var desde = window.navigation && navigation.activation && navigation.activation.from;
-    var antes = desde ? areaDe(desde.url) : null, ahora = areaDe(location.href);
-    try { e.viewTransition.types.add(antes === ahora || ahora === "inicio" ? "misma" : "a-" + ahora); } catch (err) {}
+    if (!e.viewTransition || !html.classList.contains("quieto")) return;
+    var vt = e.viewTransition;   // (al saltarla, sus promesas se rechazan: se atrapan para no ensuciar la consola)
+    [vt.ready, vt.finished, vt.updateCallbackDone].forEach(function (pr) { if (pr && pr.catch) pr.catch(function () {}); });
+    vt.skipTransition();
   });
   html.classList.add("js");
   var guardado = null;
@@ -66,53 +44,299 @@
   html.lang = html.getAttribute("data-l");
 
   var tramo = function (p, a, b) { return Math.min(1, Math.max(0, (p - a) / (b - a))); };
-  var suave = function (t) { return t * t * (3 - 2 * t); };
-  var salida = function (t) { return 1 - Math.pow(1 - t, 3); };
   var mezcla = function (a, b, t) { return a + (b - a) * t; };
-  var YT = "wJkrWOI4L6o";
+  // una página precargada no descarga lo pesado hasta que se muestra de verdad
+  var alMostrar = function (f) { if (document.prerendering) document.addEventListener("prerenderingchange", f, { once: true }); else f(); };
 
   document.addEventListener("DOMContentLoaded", function () {
     var quieto = html.classList.contains("quieto");
 
-    // Aparición al bajar: lo que está bajo el primer pantallazo entra suave al llegar (una sola vez)
-    if (!quieto && "IntersectionObserver" in window) {
-      var CANDIDATOS = "main h2, .proyecto > *, .caso > *, .ficha, .tarjeta-proyecto, .pilar, .cifras, .areas-cortas > a, .cv-fila, " +
-        ".clips > figure, .personaje, .evolucion, .assets > *, .navegar-caso, #sobre .sobre > *, #contacto .contacto, .franja-datos, .galeria, .figura, .captura, .antes-despues, .codigo";
-      var FUERA = ".correo, .escena-sobre, .hoja, header, footer, #visor";
-      var alto = window.innerHeight;
-      var marcados = [];
-      document.querySelectorAll(CANDIDATOS).forEach(function (el) {
-        if (el.closest(FUERA) || el.matches(CASCADA)) return;
-        if (marcados.some(function (m) { return m.contains(el); })) return;   // solo el de más afuera
-        if (el.getBoundingClientRect().top < alto * 0.92) return;          // lo que ya se ve, se queda
-        el.classList.add("revela"); marcados.push(el);
-      });
-      var io = new IntersectionObserver(function (entradas) {
-        var d = 0;
-        entradas.forEach(function (en) {
-          if (!en.isIntersecting) return;
-          en.target.style.setProperty("--d", d++);
-          en.target.classList.add("visto"); io.unobserve(en.target);
-        });
-      }, { rootMargin: "0px 0px -14% 0px", threshold: 0.08 });
-      marcados.forEach(function (el) { io.observe(el); });
-    }
-    var bAnim = document.querySelector(".animaciones");
-    if (bAnim) {
-      var pintarBoton = function () {
-        bAnim.setAttribute("aria-pressed", quieto ? "false" : "true");
-        bAnim.setAttribute("data-title-es", quieto ? "Animaciones: no" : "Animaciones: sí");
-        bAnim.setAttribute("data-title-en", quieto ? "Animations: off" : "Animations: on");
-        bAnim.title = bAnim.getAttribute(html.getAttribute("data-l") === "en" ? "data-title-en" : "data-title-es");
-      };
-      pintarBoton();
+    // los dos botones están en «Efectos», en la barra, y otra vez al pie
+    document.querySelectorAll(".animaciones").forEach(function (bAnim) {
+      bAnim.setAttribute("aria-pressed", quieto ? "false" : "true");
+      bAnim.querySelectorAll(".si").forEach(function (e) { e.hidden = quieto; });
+      bAnim.querySelectorAll(".no").forEach(function (e) { e.hidden = !quieto; });
       bAnim.addEventListener("click", function () {
         try { localStorage.setItem("animaciones", quieto ? "si" : "no"); } catch (e) {}
-        location.reload();   // la escena del sobre y el ascensor se arman al cargar: recargar es lo más simple y seguro
+        location.reload();   // casi todo se arma al cargar: recargar es lo más simple y seguro
       });
+    });
+    var bTubos = document.querySelectorAll(".tubo"), pintarTubo = function () {
+      var si = !html.classList.contains("sin-tubo");
+      bTubos.forEach(function (b) {
+        b.setAttribute("aria-pressed", si);
+        b.querySelectorAll(".si").forEach(function (e) { e.hidden = !si; }); b.querySelectorAll(".no").forEach(function (e) { e.hidden = si; });
+      });
+    };
+    pintarTubo();
+    bTubos.forEach(function (bTubo) {
+      bTubo.addEventListener("click", function () {
+        var no = html.classList.toggle("sin-tubo"); try { localStorage.setItem("tubo", no ? "no" : "si"); } catch (e) {}
+        pintarTubo(); prenderTubo();
+      });
+    });
+    var efectos = document.querySelector(".efectos");
+    if (efectos) {   // se cierra con Escape, con un clic afuera o al salir con el teclado
+      document.addEventListener("click", function (e) { if (!efectos.contains(e.target)) efectos.open = false; });
+      efectos.addEventListener("focusout", function (e) { if (e.relatedTarget && !efectos.contains(e.relatedTarget)) efectos.open = false; });
+      efectos.addEventListener("keydown", function (e) { if (e.key === "Escape" && efectos.open) { efectos.open = false; efectos.querySelector("summary").focus(); } });
     }
-    var alCambiar = [];   // lo que hay que repintar cuando algo se mueve (la lupa lo copia)
-    var avisar = function () { alCambiar.forEach(function (f) { f(); }); };
+    var TRAMA = [-4, 0, -3, 1, 2, -2, 3, -1, -3, 1, -4, 0, 3, -1, 2, -2];   // la matriz de tramado de la PlayStation 1
+    // =====================================================================================================
+    // EL TUBO (herramientas/RECETA-TUBO.md). El papel ya viene hecho (muros.py); aquí va lo que depende de la página.
+    // 1. El halo: la luz de cada foto se derrama en el vidrio, o sea en el papel que la rodea. La foto se achica a unos
+    //    pocos puntos, se difumina y queda de fondo detrás de ella: se calcula una vez y después no cuesta nada.
+    // =====================================================================================================
+    var HALO = 56, difuminar = function (d, w, h, radio) {   // tres promedios seguidos son casi una campana de Gauss
+      var o = new Float32Array(d.length), pasar = function (de, a, n, salto, otras, brinco) {
+        for (var f = 0; f < otras; f++) for (var c = 0; c < 4; c++) {
+          var base = f * brinco * 4 + c, suma = 0, i;
+          for (i = 0; i <= radio && i < n; i++) suma += de[base + i * salto * 4];
+          for (i = 0; i < n; i++) {
+            a[base + i * salto * 4] = suma / (2 * radio + 1);
+            if (i + radio + 1 < n) suma += de[base + (i + radio + 1) * salto * 4];
+            if (i - radio >= 0) suma -= de[base + (i - radio) * salto * 4];
+          }
+        }
+      };
+      for (var v = 0; v < 3; v++) { pasar(d, o, w, 1, h, w); pasar(o, d, h, w, w, 1); }
+    };
+    var alumbrar = function (caja) {
+      var foto = caja.querySelector("img, video"); if (!foto) return;
+      var halo = document.createElement("div"); halo.className = "halo"; halo.setAttribute("aria-hidden", "true");
+      var pintar = function (im) {
+        var an = foto.offsetWidth, al = foto.offsetHeight; if (!an || !al || !im.naturalWidth) return;
+        try {
+          var e = 8, m = HALO / e, w = Math.round(an / e) + 2 * m, h = Math.round(al / e) + 2 * m, l = document.createElement("canvas"), x = l.getContext("2d");   // un punto cada 8 px
+          l.width = w; l.height = h; x.drawImage(im, m, m, w - 2 * m, h - 2 * m);
+          var d = x.getImageData(0, 0, w, h), p = d.data, f = new Float32Array(p.length), i;
+          for (i = 0; i < p.length; i += 4) { var a = p[i + 3] / 255; f[i] = p[i] * a; f[i + 1] = p[i + 1] * a; f[i + 2] = p[i + 2] * a; f[i + 3] = a; }
+          difuminar(f, w, h, 2);
+          for (i = 0; i < p.length; i += 4) {
+            var k = Math.max(f[i], f[i + 1], f[i + 2], 1);   // el color, a todo brillo; cuánto alumbra va en la transparencia
+            p[i] = f[i] / k * 255; p[i + 1] = f[i + 1] / k * 235; p[i + 2] = f[i + 2] / k * 225; p[i + 3] = Math.min(66, Math.pow(k / 255, 0.8) * 84);
+          }
+          x.putImageData(d, 0, 0); halo.style.backgroundImage = "url(" + l.toDataURL() + ")";
+          if (!halo.parentNode) caja.appendChild(halo);
+        } catch (err) {}   // (abierto como archivo suelto, el navegador no deja leer la foto)
+      };
+      var otra = caja.querySelector("[data-halo]");   // (la foto viene de YouTube y no se deja leer: alumbra una propia)
+      if (otra) { var pr = new Image(); pr.onload = function () { pintar(pr); }; pr.src = otra.getAttribute("data-halo"); }
+      else if (foto.tagName === "IMG") { foto.addEventListener("load", function () { pintar(foto); }); if (foto.complete) pintar(foto); }
+      else if (foto.poster) { var im = new Image(); im.onload = function () { pintar(im); }; im.src = foto.poster; }
+    };
+    document.querySelectorAll(".vista:not(.vista-px), .foto, .figura:not(.peli), .tapa-medio:not(.telefonos), .peli-marco, .medio, .navegador").forEach(alumbrar);
+
+    // =====================================================================================================
+    // 2. El vidrio: un solo lienzo detrás del texto. Dibuja los papeles y la foto de la portada como los mostraría un televisor de
+    //    tubo: líneas de barrido, colores que se separan hacia los lados y costados oscuros; la portada, además, curva y con el brillo
+    //    derramado. Todo va pegado a la página, nada a la pantalla: al bajar, la imagen pasa entera, sin cambiar de forma (lo contrario
+    //    marea). El nombre, el texto, las fotos y los botones no pasan por aquí.
+    //    Va punto por punto con el procesador, sin WebGL. Quieto no gasta nada. Si el equipo no alcanza, queda el papel del CSS.
+    // =====================================================================================================
+    var CURVA_X = 0.07, CURVA_Y = 0.1, COLOR = 0.15, COLOR_BORDE = 1.7, LINEA = 0.7, VINETA = 0.28;
+    var PASO = 288, MARGEN = 24, BORDE = 32;   // en puntos: el papel y lo que el lienzo sobra arriba y abajo (se ajusta a la pantalla: tabla) y a los lados
+    var prenderTubo = function () {}, tela = document.querySelector("main");
+    if (tela && window.Promise && window.ResizeObserver) (function () {
+      var lienzo = document.createElement("canvas"), ctx = lienzo.getContext("2d", { alpha: false }), px, W, H, V, S, imagen, sale, sep, luz;
+      var pozo, base, filas = 0, portada = null, papeles = {}, vivo = false, sucio = false, corre = false, cuentas = 0, gasto = 0, alto = 0, hecho = null, suelo = null;
+      lienzo.className = "vidrio"; lienzo.setAttribute("aria-hidden", "true");
+      var valor = function (e, n) { return getComputedStyle(e).getPropertyValue(n).trim(); };
+      var hoja = function (w, h, lee) { var l = document.createElement("canvas"); l.width = w; l.height = h; return l.getContext("2d", { willReadFrequently: !!lee }); };
+      var papel = function (e) {   // el papel de una sección, a la medida de los puntos
+        var url = (valor(e, "--tubo").match(/url\(["']?([^"')]+)/) || [])[1];
+        return papeles[url] = papeles[url] || new Promise(function (bien, mal) {
+          var im = new Image(); im.onerror = mal; im.src = url;
+          im.onload = function () { var x = hoja(PASO, PASO); x.drawImage(im, 0, 0, PASO, PASO); bien(x.canvas); };
+        });
+      };
+
+      // LA TABLA: para cada columna, cuánto se separan sus colores y cuánta luz le queda (en las filas claras y en las oscuras)
+      var tabla = function () {
+        px = parseFloat(valor(html, "--px")) || 2; W = Math.ceil(tela.clientWidth / px); alto = innerHeight; V = Math.ceil(alto / px); MARGEN = Math.round(V * 0.7); hecho = null; H = V + 2 * MARGEN; S = W + 2 * BORDE;
+        lienzo.width = W; lienzo.height = H; lienzo.style.width = W * px + "px"; lienzo.style.height = H * px + "px";
+        imagen = ctx.createImageData(W, H); sale = new Uint32Array(imagen.data.buffer); sep = new Uint8Array(W); luz = [new Uint16Array(W), new Uint16Array(W)];
+        for (var c = 0; c < W; c++) {
+          var u = (c + 0.5) / W * 2 - 1, l = 256 * (1 - VINETA * Math.pow(u, 4));
+          sep[c] = Math.round(COLOR + COLOR_BORDE * u * u); luz[0][c] = l; luz[1][c] = l * LINEA;
+        }
+      };
+
+      // EL FUNDIDO entre la portada y el papel que sigue: SUBE filas donde el de abajo aparece de a poco. Los demás papeles no se tocan (sitio.css, LAS FICHAS)
+      var SUBE = 40, asoma = function (n) { var t = (n + 0.5) / SUBE; return t * t * (3 - 2 * t); };
+
+      var mezclar = function (d, o, e, q, z) {   // una fila de `e` sobre una de `d`, con la fuerza z
+        z = Math.round(z * 256); var a = 256 - z;
+        for (var c = 0; c < S; c++, o++, q++) { var v = d[o], w = e[q]; d[o] = 0xff000000 | ((v & 0xff00ff) * a + (w & 0xff00ff) * z >>> 8) & 0xff00ff | ((v & 0xff00) * a + (w & 0xff00) * z >>> 8) & 0xff00; }
+      };
+
+      // LA IMAGEN PLANA: cada papel, ya repetido a lo ancho; `base` dice dónde empieza cada fila de la página
+      var armar = function () {
+        var caja = tela.getBoundingClientRect(), fila = function (y) { return Math.round((y - caja.top) / px); }, total = Math.max(1, Math.round(caja.height / px));
+        var partes = [{ de: 0, a: total, e: [tela] }];
+        tela.querySelectorAll(".banda, .tapa, .sala, .friso, .mitades > *, .portada").forEach(function (e) {
+          var r = e.getBoundingClientRect(); if (!r.height) return;
+          var p = { de: fila(r.top), a: fila(r.bottom), e: [e], portada: e.classList.contains("portada"), corte: 0 }, antes = partes[partes.length - 1];
+          if (antes.de === p.de && r.left > caja.left + 4) { antes.e.push(e); antes.corte = Math.round((r.left - caja.left) / px); antes.a = Math.max(antes.a, p.a); } else partes.push(p);
+        });
+        return Promise.all(partes.map(function (p) { return p.portada ? null : Promise.all(p.e.map(papel)); })).then(function (hojas) {
+          var trozos = [], largo = 0, sitio = {}, B = new Int32Array(total);
+          var meter = function (d) { var o = largo; trozos.push([d, o]); largo += d.length; return o; };
+          portada = null; var orla = null;
+          var fondos = partes.map(function (p, i) {
+            if (p.portada) { portada = { de: p.de, h: p.a - p.de, e: p.e[0] }; portada.o = largo; largo += S * portada.h; return portada.o; }
+            var clave = p.e.map(function (e) { return valor(e, "--tubo"); }).join() + p.corte; if (sitio[clave] !== undefined) return sitio[clave];
+            var x = hoja(S, PASO);
+            hojas[i].forEach(function (h, k) {
+              var a = k ? p.corte : 0, b = p.e.length > 1 && !k ? p.corte : W; x.save(); x.beginPath(); x.rect(k ? BORDE + a : 0, 0, p.e.length > 1 && !k ? BORDE + b : S, PASO); x.clip();
+              for (var c = Math.round(BORDE + (a + b - PASO) / 2) % PASO - PASO; c < S; c += PASO) x.drawImage(h, c, 0);
+              x.restore();
+            });
+            x.globalCompositeOperation = "lighter"; x.globalAlpha = 0.16; x.drawImage(x.canvas, 0, 0);   // lo que se llevan las líneas
+            return sitio[clave] = meter(new Uint32Array(x.getImageData(0, 0, S, PASO).data.buffer));
+          });
+          partes.forEach(function (p, i) { for (var y = Math.max(0, p.de); y < Math.min(total, p.a); y++) B[y] = fondos[i] + (p.portada ? y - p.de : (y - p.de) % PASO) * S; });
+          var filaDe = function (o) { for (var k = 0; k < trozos.length; k++) if (o >= trozos[k][1] && o < trozos[k][1] + trozos[k][0].length) return trozos[k][0].subarray(o - trozos[k][1], o - trozos[k][1] + S); };
+          partes.forEach(function (p, i) {
+            if (i < 2 || p.portada || p.de < SUBE || !partes[i - 1].portada) return;
+            orla = new Uint32Array(S * SUBE);   // sobre la portada se mezcla en cada cuadro: el video se mueve por debajo
+            for (var n = 0; n < SUBE; n++) {
+              var abajo = filaDe(fondos[i] + ((n - SUBE) % PASO + PASO) % PASO * S);
+              orla.set(abajo, n * S);
+            }
+          });
+          asentar(partes, caja); hecho = null;
+          pozo = new Uint32Array(largo); trozos.forEach(function (t) { pozo.set(t[0], t[1]); }); base = B; filas = total;
+          if (portada) { portada.orla = orla; portada.x = hoja(S, portada.h, true); portada.chica = hoja(Math.ceil(S / 6), Math.ceil(portada.h / 6)); curvar(); proyectar(); }
+        });
+      };
+
+      // EL SUELO: los mismos papeles en CSS, debajo del lienzo. El navegador mueve la página sin esperar a este código: si un golpe de
+      // rueda pasa de largo el lienzo, lo que asoma es este papel y no un corte.
+      var asentar = function (partes, caja) {
+        var s = document.createElement("div"); s.className = "suelo"; s.setAttribute("aria-hidden", "true");
+        partes.forEach(function (p) { if (!p.portada) p.e.forEach(function (e) {
+          var r = e === tela ? caja : e.getBoundingClientRect(), d = document.createElement("div");
+          d.style.cssText = "left:" + (r.left - caja.left) + "px;width:" + r.width + "px;top:" + p.de * px + "px;height:" + (p.a - p.de) * px + "px;background-image:" + valor(e, "--tubo");
+          s.appendChild(d);
+        }); });
+        if (suelo && suelo.parentNode) suelo.replaceWith(s); suelo = s;
+      };
+
+      // LA PORTADA: el cuadro del video (o la foto), con el brillo derramado y la sombra que sostiene el texto, curvo como un tubo. La curva se
+      // agranda lo justo para que las esquinas caigan en las esquinas: no asoma ningún borde
+      var curvar = function () {
+        var P = portada, h = P.h, x = P.sombra = hoja(S, h), som = x.createLinearGradient(0, h, 0, 0), i = 0, caja = P.e.getBoundingClientRect(), n = P.e.querySelector("h1").getBoundingClientRect(), sobre = (caja.bottom - n.top) / caja.height, bajo = (caja.bottom - n.bottom) / caja.height;
+        [[0.06, 0.95], [bajo, 0.78], [sobre, 0.56], [Math.min(0.98, sobre + 0.2), 0.12], [1, 0.3]].forEach(function (g) { som.addColorStop(g[0], "rgba(14, 7, 7, " + g[1] + ")"); });
+        x.fillStyle = som; x.fillRect(0, 0, S, h);   // (parecida a .escena::after, pero sigue al nombre: en el celular cae sobre la lámpara)
+        P.sale = new Int32Array(S * h);
+        for (var f = 0; f < h; f++) for (var c = 0, v = (f + 0.5) / h * 2 - 1; c < S; c++, i++) {
+          var u = (c + 0.5) / S * 2 - 1, a = u * (1 + CURVA_X * v * v) / (1 + CURVA_X), b = v * (1 + CURVA_Y * u * u) / (1 + CURVA_Y);
+          P.sale[i] = Math.min(h - 1, Math.floor((b + 1) / 2 * h)) * S + Math.min(S - 1, Math.floor((a + 1) / 2 * S));
+        }
+      };
+      var proyectar = function () {
+        var P = portada, x = P.x, c = P.chica, v = P.e.querySelector("video"), im = P.e.querySelector("img"), de = v && v.classList.contains("anda") && v.readyState > 1 ? v : im, w = de.videoWidth || de.naturalWidth, h = de.videoHeight || de.naturalHeight;
+        if (!w) return;
+        var e = Math.max(S / w, P.h / h); x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; x.drawImage(de, (S - w * e) / 2, (P.h - h * e) * 0.3, w * e, h * e);
+        c.globalCompositeOperation = "copy"; c.drawImage(x.canvas, 0, 0, c.canvas.width, c.canvas.height); c.globalCompositeOperation = "multiply"; c.drawImage(c.canvas, 0, 0); c.fillStyle = "#ffb482"; c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+        x.globalCompositeOperation = "screen"; x.globalAlpha = 0.6; x.drawImage(c.canvas, 0, 0, S, P.h);   // el brillo: lo claro, difuminado y sumado
+        x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
+        x.drawImage(P.sombra.canvas, 0, 0);
+        var plano = new Uint32Array(x.getImageData(0, 0, S, P.h).data.buffer), D = P.sale, O = P.o, n = plano.length;
+        for (var i = 0; i < n; i++) pozo[O + i] = plano[D[i]];
+        if (P.orla) for (i = Math.max(0, SUBE - P.h); i < SUBE; i++) mezclar(pozo, O + (P.h - SUBE + i) * S, P.orla, i * S, asoma(i));
+        P.t = v ? Math.floor(v.currentTime * 30) : 0;
+      };
+
+      // Cada fila es siempre la misma (va pegada a la página): al bajar, lo ya dibujado se corre y solo se calculan las filas nuevas. Y mientras
+      // quede bastante lienzo por delante no se toca nada.
+      var pintar = function (arriba, f, hasta) {
+        var P = pozo, D = sale, Z = sep, w = W, i = f * w;
+        for (; f < hasta; f++) {
+          var y = arriba + f, L = luz[y & 1], p = base[Math.max(0, Math.min(filas - 1, y))] + BORDE;
+          for (var c = 0; c < w; c++, i++, p++) {
+            var q = Z[c], k = L[c];
+            D[i] = 0xff000000 | ((P[p + q] >> 16 & 255) * k & 0xff00) << 8 | (P[p] >> 8 & 255) * k & 0xff00 | (P[p - q] & 255) * k >> 8;
+          }
+        }
+      };
+      var dibujar = function (cuadro) {   // `cuadro`: el video de la portada cambió de imagen
+        var t0 = performance.now(), arriba = Math.round((scrollY - tela.offsetTop) / px) - MARGEN, d = hecho === null ? H : arriba - hecho;
+        var laPortada = function () { var de = Math.max(0, portada.de - hecho), a = Math.min(H, portada.de + portada.h - hecho); if (a > de) pintar(hecho, de, a); return [de, Math.max(0, a - de)]; };
+        if (Math.abs(d) < MARGEN * 0.3) {
+          if (!cuadro) return;
+          var r = laPortada(); if (r[1]) ctx.putImageData(imagen, 0, 0, 0, r[0], W, r[1]);
+        } else {
+          if (Math.abs(d) >= H) pintar(arriba, 0, H);
+          else if (d > 0) { sale.copyWithin(0, d * W); pintar(arriba, H - d, H); }
+          else { sale.copyWithin(-d * W, 0, (H + d) * W); pintar(arriba, 0, -d); }
+          hecho = arriba; if (cuadro) laPortada(); ctx.putImageData(imagen, 0, 0); lienzo.style.transform = "translateY(" + arriba * px + "px)";
+        }
+        // un equipo que no alcanza se queda con el papel del CSS, que no cuesta nada
+        gasto += performance.now() - t0; if (++cuentas === 120) { if (gasto / 120 > 13) apagar(); cuentas = gasto = 0; }
+      };
+
+      // Solo se dibuja cuando algo cambió: la página se movió o el video de la portada pasó de cuadro
+      var moviendo = 0, vuelta = function (t) {
+        if (!vivo) { corre = false; return; }
+        var v = portada && scrollY < (portada.de + portada.h) * px + tela.offsetTop ? portada.e.querySelector("video") : null, anda = v && !v.paused;
+        if (anda && Math.floor(v.currentTime * 30) !== portada.t && t - moviendo > 120) { proyectar(); dibujar(true); }   // un cuadro nuevo del video (son 30 por segundo); mientras la página se mueve, espera
+        if (sucio) { sucio = false; dibujar(); }
+        if (anda) requestAnimationFrame(vuelta); else corre = false;
+      };
+      var pedir = function () { sucio = true; if (vivo && !corre) { corre = true; requestAnimationFrame(vuelta); } };
+
+      var turno = 0, montar = function () {
+        if (html.classList.contains("sin-tubo")) return;
+        var yo = ++turno; if (!luz || W !== Math.ceil(tela.clientWidth / px) || Math.abs(innerHeight - alto) > 110) tabla();
+        armar().then(function () {
+          if (yo !== turno || html.classList.contains("sin-tubo")) return;
+          if (!vivo) { vivo = true; tela.prepend(suelo, lienzo); }
+          dibujar(); html.classList.add("vivo"); pedir();
+        }).catch(function () {});
+      };
+      var apagar = function () { turno++; vivo = false; html.classList.remove("vivo"); lienzo.remove(); if (suelo) suelo.remove(); };
+      prenderTubo = function () { if (html.classList.contains("sin-tubo")) apagar(); else montar(); };
+
+      alMostrar(function () {
+        var medir = 0;
+        window.addEventListener("scroll", function () { moviendo = performance.now(); pedir(); }, { passive: true });
+        new ResizeObserver(function () { clearTimeout(medir); medir = setTimeout(montar, vivo ? 60 : 0); }).observe(tela);
+        window.addEventListener("resize", function () { clearTimeout(medir); medir = setTimeout(montar, 120); });
+        var foto = document.querySelector(".escena img"); if (foto) foto.addEventListener("load", function () { if (vivo && portada) { proyectar(); dibujar(true); } });
+        var video = document.querySelector(".escena video"); if (video) video.addEventListener("playing", pedir);
+      });
+    })();
+
+    // CÓMO TRABAJO CON IA: las letras están dentro del video, así que hay uno por idioma, y en el celular uno cuadrado. Al cambiar de
+    // idioma sigue en el mismo segundo.
+    var peli = document.getElementById("peli-ia"), ponerPeli = function () {
+      if (!peli) return;
+      var base = peli.getAttribute("data-base") + (matchMedia("(max-width: 760px)").matches ? "_chico_" : "_") + html.getAttribute("data-l"), t = peli.currentTime, andaba = !peli.paused;
+      if (peli.getAttribute("src") === base + ".mp4") return;
+      peli.poster = base + ".webp"; peli.src = base + ".mp4";
+      if (t) peli.addEventListener("loadedmetadata", function () { peli.currentTime = t; }, { once: true });
+      if (andaba) peli.play().catch(function () {});
+    };
+    ponerPeli();
+
+    // Sin animaciones ningún video parte solo: queda su portada, con los controles para verlo si se quiere
+    if (quieto) document.querySelectorAll('video[autoplay], video[preload="none"]').forEach(function (v) {
+      if (v.autoplay) { v.autoplay = false; v.pause(); v.load(); }
+      if (!v.closest(".tele, a")) v.controls = true;
+    });
+    // Los videos sin «autoplay» se bajan y parten recién al llegar a ellos, y paran al pasar de largo
+    else if ("IntersectionObserver" in window) (function () {
+      var ojo = new IntersectionObserver(function (es) { es.forEach(function (e) {   // (parte si te quedas: arrancar un video a mitad de una bajada rápida la traba)
+        var v = e.target; clearTimeout(v.espera); if (e.isIntersecting) v.espera = setTimeout(function () { v.play().catch(function () {}); }, 220); else v.pause();
+      }); }, { threshold: 0.2 });
+      document.querySelectorAll('video[preload="none"]').forEach(function (v) { ojo.observe(v); });
+    })();
+    // …y los dibujos animados, en un cuadro (en el visor sí se mueven: ahí se pidió verlos)
+    if (quieto) document.querySelectorAll("img[data-fijo]").forEach(function (im) {
+      im.setAttribute("data-mueve", im.getAttribute("src")); im.src = im.getAttribute("data-fijo");
+    });
 
     // Atributos que no se pueden duplicar con <span lang>: alt, title, aria-label, el título de la pestaña y la descripción.
     // En el HTML va el español; la versión en inglés, en data-*-en (data-alt-en, data-title-en, data-aria-label-en, data-en).
@@ -133,16 +357,17 @@
     };
     traducirAtributos(html.getAttribute("data-l"));
 
-    // Cifras de itch.io con el formato de cada idioma: 1.234 / 1,234 y 3-11-2026 / Nov 3, 2026
-    var MESES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    // Cifras de itch.io con el formato de cada idioma: 1.234 / 1,234 y 3 de noviembre de 2026 / Nov 3, 2026
+    var MESES = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"] };
     var pintarCifras = function () {
       var en = html.getAttribute("data-l") === "en";
       document.querySelectorAll("[data-itch][data-valor]").forEach(function (el) {
         el.textContent = Number(el.getAttribute("data-valor")).toLocaleString(en ? "en-US" : "es-CL");
       });
       document.querySelectorAll("[data-itch-fecha][data-valor]").forEach(function (el) {
-        var p = el.getAttribute("data-valor").split("-");   // dd-mm-aaaa
-        el.textContent = en && p.length === 3 ? MESES[+p[1] - 1] + " " + (+p[0]) + ", " + p[2] : (+p[0]) + "-" + (+p[1]) + "-" + p[2];
+        var p = el.getAttribute("data-valor").split("-"), mes = MESES[en ? "en" : "es"][+p[1] - 1];   // dd-mm-aaaa
+        if (mes) el.textContent = en ? mes + " " + (+p[0]) + ", " + p[2] : (+p[0]) + " de " + mes + " de " + p[2];
       });
     };
 
@@ -153,16 +378,17 @@
       try { localStorage.setItem("idioma", nuevo); } catch (e) {}
       traducirAtributos(nuevo);
       pintarCifras();
-      if (window.__rearmarPliego) window.__rearmarPliego();
+      ponerPeli();
     });
 
-    // El tráiler: la miniatura grande hasta que se hace clic (así se ve igual en la animación y en la carta)
+    // El tráiler: la miniatura grande hasta que se hace clic (YouTube no carga nada antes)
     document.querySelectorAll(".yt").forEach(function (bt) {
       bt.addEventListener("click", function () {
         var f = document.createElement("iframe");
         f.src = "https://www.youtube-nocookie.com/embed/" + bt.getAttribute("data-yt") + "?autoplay=1&rel=0";
-        f.title = "Tráiler de REZAGO"; f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
-        bt.replaceWith(f);
+        f.title = html.getAttribute("data-l") === "en" ? "REZAGO trailer" : "Tráiler de REZAGO";
+        f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+        bt.replaceWith(f); f.focus();
       });
     });
 
@@ -185,9 +411,9 @@
     // =====================================================================================================
     // VISOR DE CAPTURAS: PhotoSwipe 5 (galería libre: flechas, teclado, deslizar en el celular, zoom y contador).
     // Cada sección es su propia galería. Se descarga recién al primer clic; si no carga, queda el visor simple.
-    // El pixel art se agranda a escala entera (pixelado nítido) y el clip del ascensor se abre en grande.
+    // El pixel art se agranda a escala entera (pixelado nítido).
     // =====================================================================================================
-    var CAPTURAS = ".galeria img, .figura img, .telefono img, .navegador img, .galeria-px img, .mundo img, .evolucion .lamina img, .assets .lamina img, .manos img, .revisiones .lamina img, .emotes img";
+    var CAPTURAS = ".galeria img, .recorrido img, .figura img, .telefono img, .navegador img, figure .lamina img";
     var visor = document.getElementById("visor"), PS = null, PSV = "5.4.4";
     var cargarPS = function () {
       if (PS) return PS;
@@ -198,53 +424,50 @@
     };
     var en = function () { return html.getAttribute("data-l") === "en"; };
     var abrirVisor = function (items, i, clase) {
+      // mientras se abre, la librería ignora Escape: se recuerda y se cierra apenas termina de abrir
+      var arrepentido = false, esc = function (e) { if (e.key === "Escape") arrepentido = true; };
+      var olvidar = function () { document.removeEventListener("keydown", esc); };
+      document.addEventListener("keydown", esc);
       cargarPS().then(function (PhotoSwipe) {
+        if (arrepentido) return olvidar();
         // zoom para ver de cerca: rueda o doble toque/clic, y arrastrar para moverse dentro de la imagen.
         // En el pixel art llega a 8x (siempre pixelado nítido); en las capturas, hasta 3x.
         var px = clase === "pswp-px";
-        var p = new PhotoSwipe({ dataSource: items, index: i, bgOpacity: 0.92, mainClass: clase || "", showHideAnimationType: "fade",
+        var p = new PhotoSwipe({ dataSource: items, index: i, bgOpacity: 0.92, mainClass: clase || "", showHideAnimationType: html.classList.contains("quieto") ? "none" : "fade",
           initialZoomLevel: "fit", secondaryZoomLevel: px ? 3 : 1.6, maxZoomLevel: px ? 8 : 3, wheelToZoom: true,
           imageClickAction: "zoom-or-close", tapAction: "toggle-controls", doubleTapAction: "zoom",
           closeTitle: en() ? "Close (Esc)" : "Cerrar (Esc)", zoomTitle: en() ? "Zoom" : "Acercar",
           arrowPrevTitle: en() ? "Previous" : "Anterior", arrowNextTitle: en() ? "Next" : "Siguiente", errorMsg: en() ? "The image could not be loaded" : "No se pudo cargar la imagen" });
+        p.on("openingAnimationEnd", function () { olvidar(); if (arrepentido) setTimeout(function () { p.close(); }, 0); });
         p.init();
       }).catch(function () {   // sin conexión a la librería: el visor de siempre, con la imagen sola
+        olvidar();
         var it = items[i]; if (!visor || !it.src) return;
         visor.querySelector("img").src = it.src; visor.classList.add("abierto");
       });
     };
     if (visor) visor.addEventListener("click", function () { visor.classList.remove("abierto"); });
     document.querySelectorAll(CAPTURAS).forEach(function (img) {
+      if (img.closest("a, [aria-hidden]")) return;
+      img.classList.add("ampliable"); img.tabIndex = 0; img.setAttribute("role", "button");   // también con el teclado
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); img.click(); } });
       img.addEventListener("click", function () {
         if (html.classList.contains("lupa")) return;
-        var grupo = img.closest(".hoja, section, article") || document.body;
+        var grupo = img.closest(".hojas") || img.closest("section, main") || document.body;
         var imgs = Array.prototype.filter.call(grupo.querySelectorAll(CAPTURAS), function (x) { return x.offsetParent !== null; });
         var px = !!img.closest(".pagina-pixel");
         var items = imgs.map(function (x) {
           var w = x.naturalWidth || +x.getAttribute("width") || 1600, h = x.naturalHeight || +x.getAttribute("height") || 900;
           if (px) { var k = Math.max(1, Math.floor(Math.min(innerWidth * 0.86 / w, innerHeight * 0.82 / h))); w *= k; h *= k; }   // escala entera
-          return { src: x.currentSrc || x.src, width: w, height: h, alt: x.alt };
+          return { src: x.getAttribute("data-mueve") || x.currentSrc || x.src, width: w, height: h, alt: x.alt };
         });
         abrirVisor(items, Math.max(0, imgs.indexOf(img)), px ? "pswp-px" : "");
       });
     });
-    // el clip de Floor, Sir?: clic en el ascensor y se ve en grande
-    var asc = document.getElementById("ascensor-floor"), clipG = asc && asc.querySelector("video");
-    if (asc && clipG) {
-      asc.classList.add("ampliable"); asc.setAttribute("role", "button"); asc.setAttribute("tabindex", "0"); asc.removeAttribute("aria-hidden");
-      asc.setAttribute("aria-label", en() ? "Play the Floor, Sir? clip full size" : "Ver en grande el clip de Floor, Sir?");
-      var verClip = function () {
-        if (html.classList.contains("lupa")) return;
-        abrirVisor([{ html: '<div class="pswp-video"><video src="' + clipG.getAttribute("src") + '" poster="' + clipG.getAttribute("poster") + '" autoplay muted loop playsinline controls></video></div>' }], 0, "pswp-clip");
-      };
-      asc.addEventListener("click", verClip);
-      asc.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); verClip(); } });
-    }
-
     // =====================================================================================================
     // LA TELE DE EN VIVO. Un shader WebGL pinta el video como en un tubo: vidrio curvo, brillo del fósforo que se
-    // corre, aberración de color hacia los bordes, líneas de barrido, máscara RGB, viñeta, ruido y la franja que
-    // sube. Clic en la tele: el clip en grande y limpio. Sin WebGL queda el video con el rayado de CSS.
+    // corre, aberración de color hacia los bordes, viñeta y la franja que sube, sin rejilla. Clic en la tele: el clip
+    // en grande y limpio. Sin WebGL queda el video tal cual.
     // =====================================================================================================
     var tele = document.querySelector("figure.tele"), teleV = tele && tele.querySelector("video"), teleC = tele && tele.querySelector(".tele-crt");
     if (tele && teleV) {
@@ -259,15 +482,14 @@
       aparato.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); verTele(); } });
     }
     var gl = null;
-    try { gl = teleC && teleC.getContext("webgl", { alpha: false, antialias: false, premultipliedAlpha: false }); } catch (e) { gl = null; }
-    if (gl) (function () {
+    try { gl = !quieto && teleC && teleC.getContext("webgl", { alpha: false, antialias: false, premultipliedAlpha: false, failIfMajorPerformanceCaveat: true }); } catch (e) { gl = null; }
+    if (gl) (function () {   // (sin animaciones no hay tubo: queda la portada del video)
       var VS = "attribute vec2 p; varying vec2 v; void main(){ v = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }";
       var FS = [
         "precision mediump float;",
-        "uniform sampler2D t; uniform vec2 res; uniform vec2 esc; uniform float tiempo; uniform float lineas;",
+        "uniform sampler2D t; uniform vec2 res; uniform vec2 esc; uniform float tiempo;",
         "varying vec2 v;",
         "vec3 tx(vec2 uv){ return texture2D(t, (uv-.5)*esc+.5).rgb; }",
-        "float azar(vec2 c){ return fract(sin(dot(c, vec2(12.9898,78.233)))*43758.5453); }",
         "void main(){",
         "  vec2 uv = v*2.-1.; uv += uv*(uv.yx*uv.yx)*vec2(.075,.10); uv = uv*.5+.5;",   // la curva del vidrio
         "  float borde = smoothstep(0.,.012,uv.x)*smoothstep(0.,.012,uv.y)*smoothstep(0.,.012,1.-uv.x)*smoothstep(0.,.012,1.-uv.y);",
@@ -279,15 +501,8 @@
         "  bri += tx(uv+px*5.); bri += tx(uv-px*5.); bri += tx(uv+vec2(px.x,-px.y)*5.); bri += tx(uv+vec2(-px.x,px.y)*5.);",
         "  bri /= 8.; col = col*1.12 + max(bri-.12, 0.)*.75;",
         "  col = pow(col, vec3(.82))*1.12;",   // los tubos se veían más vivos que la captura del juego
-        "  float l = dot(col, vec3(.3,.59,.11));",
-        "  float s = .5+.5*cos(uv.y*lineas*6.28318);",   // barrido: la línea se ensancha cuando hay más luz
-        "  col *= 1. - .42*(1.-s)*(1.-.55*l);",
-        "  float m = mod(gl_FragCoord.x, 3.);",   // máscara de apertura RGB
-        "  vec3 mk = m < 1. ? vec3(1.,.8,.8) : (m < 2. ? vec3(.8,1.,.8) : vec3(.8,.8,1.)); col *= mk*1.12;",
         "  float vg = 16.*uv.x*uv.y*(1.-uv.x)*(1.-uv.y); col *= pow(vg, .28);",
         "  float fr = fract(tiempo*.09); col *= 1. + .07*exp(-pow((uv.y-fr)*9., 2.));",   // la franja que sube
-        "  col += (azar(floor(uv*res*.5)+tiempo) - .5)*.045;",
-        "  col *= 1. + .012*sin(tiempo*55.);",
         "  gl_FragColor = vec4(col*borde, 1.);",
         "}"].join("\n");
       var sh = function (tipo, src) { var s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
@@ -302,20 +517,20 @@
       var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
       [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      var U = {}; ["res", "esc", "tiempo", "lineas"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+      var U = {}; ["res", "esc", "tiempo"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
       var visible = false, corriendo = false, t0 = performance.now(), listo = false, apagado = false, revisar = 3;
       // «AL AIRE» va DENTRO de la imagen (un lienzo 2D con el cuadro del video y el cartel encima): así también pasa
       // por el tubo, con su curva, su brillo y sus líneas, como el grafismo de un canal de verdad.
       var lienzo = document.createElement("canvas"), c2 = lienzo.getContext("2d"), recorte = 0;
       var cartel = function (W, H) {
         var k = H / 540, txt = en() ? "ON AIR" : "AL AIRE";
-        c2.font = "700 " + Math.round(31 * k) + "px 'Source Sans 3', sans-serif";
+        c2.font = "700 " + Math.round(31 * k) + "px 'Libre Franklin', sans-serif";
         var tw = c2.measureText(txt).width, pw = tw + 64 * k, ph = 46 * k;
         var x = W * (1 - recorte) - pw - 34 * k, y = 34 * k;
         c2.fillStyle = "#c0352b"; c2.beginPath();
         if (c2.roundRect) c2.roundRect(x, y, pw, ph, 5 * k); else c2.rect(x, y, pw, ph);
         c2.fill();
-        var prendido = quieto || ((performance.now() - t0) % 1400) < 950;   // el punto titila, como el de verdad
+        var prendido = ((performance.now() - t0) % 1400) < 950;   // el punto titila, como el de verdad
         if (prendido) { c2.fillStyle = "#fff"; c2.beginPath(); c2.arc(x + 20 * k, y + ph / 2, 6 * k, 0, 6.2832); c2.fill(); }
         c2.fillStyle = "#fff"; c2.textBaseline = "middle"; c2.fillText(txt, x + 36 * k, y + ph / 2 + 1 * k);
       };
@@ -327,7 +542,6 @@
         gl.uniform2f(U.res, w, h);
         gl.uniform2f(U.esc, av > ac ? ac / av : 1, av > ac ? 1 : av / ac);   // como object-fit: cover
         recorte = av > ac ? (1 - ac / av) / 2 : 0;   // lo que el cover corta por cada lado (para que el cartel no quede fuera)
-        gl.uniform1f(U.lineas, Math.max(110, Math.min(260, r.height / 2.4)));
       };
       var pintar = function () {
         if (apagado || teleV.readyState < 2) return false;
@@ -337,7 +551,7 @@
         c2.drawImage(teleV, 0, 0, W, H);
         if (!listo || revisar > 0) {
           // RED DE SEGURIDAD: hay navegadores (decodificación por hardware) que entregan el cuadro en negro. Si el video
-          // ya avanzó y lo copiado sigue negro, se apaga el tubo y queda el video normal con el rayado de CSS.
+          // ya avanzó y lo copiado sigue negro, se apaga el tubo y queda el video normal.
           var mx = 0, px = c2.getImageData(0, 0, W, H).data;
           for (var q = 0; q < px.length; q += 4 * 997) mx = Math.max(mx, px[q], px[q + 1], px[q + 2]);
           if (mx < 6) { if (teleV.currentTime > 1.2) { apagado = true; tele.classList.remove("con-gl"); } return false; }
@@ -345,7 +559,7 @@
         }
         cartel(W, H);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, lienzo);
-        gl.uniform1f(U.tiempo, quieto ? 0 : (performance.now() - t0) / 1000);
+        gl.uniform1f(U.tiempo, (performance.now() - t0) / 1000);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         if (!listo) { listo = true; tele.classList.add("con-gl"); }
         return true;
@@ -361,268 +575,260 @@
       teleC.addEventListener("webglcontextlost", function (e) { e.preventDefault(); visible = false; tele.classList.remove("con-gl"); });
     })();
 
+    // LA BARRA lleva el logo; mi nombre aparece cuando el título grande ya pasó.
+    var grande = document.querySelector("h1");
+    if (grande && "IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      var baja = !es[es.length - 1].isIntersecting;
+      document.body.classList.toggle("bajando", baja);
+    }, { rootMargin: "-64px 0px 0px" }).observe(grande);
+
     // =====================================================================================================
-    // EL SOBRE DE REZAGO. Todo sigue a la barra de desplazamiento (y vuelve atrás al subir), con inercia suave.
-    // 127 cuadros dibujados por SobreVisual del juego (img/sobre/000..126): 0 frente · 1-48 se da vuelta ·
-    // 49-96 el abrecartas corta el borde · 97-102 la tira salta · 103-126 la carta asoma por la boca.
+    // LA PORTADA: primero la imagen; cuando la página ya cargó, el paseo por el hotel, en el tamaño que toca. Con las
+    // animaciones apagadas o con ahorro de datos queda la imagen.
     // =====================================================================================================
-    var correo = document.getElementById("correo-rezago");
-    var escena = correo && correo.querySelector(".escena-sobre");
-    var hoja = document.getElementById("hoja-rezago");
-    // geometría de los cuadros (en fracciones del cuadro de 944 × 873)
-    var G = { sx0: 0.0424, sx1: 0.9576, sy0: 0.2784, corte: 0.2924, cx0: 0.1339, cx1: 0.8661, cy0: 0.0062 };
-    if (escena && hoja && !quieto) {
-      var lienzo = document.getElementById("sobre-lienzo"), ctx = lienzo.getContext("2d");
-      var mesa = escena.querySelector(".sobre-mesa"), cuchillo = escena.querySelector(".abrecartas");
-      var pliego = escena.querySelector(".pliego"), pista = escena.querySelector(".pista-scroll"), fija = escena.querySelector(".escena-fija");
-      var N = 127, cuadros = new Array(N), dibujado = -1, quiero = 0;
-      var nombre = function (q) { return "img/sobre/" + ("00" + q).slice(-3) + ".webp"; };
-      // Los primeros cuadros se piden al tiro; el resto, cuando terminó la entrada de la página o al primer scroll,
-      // para no competir con la animación de llegada.
-      var cargar = function (q) {
-        var im = new Image(); im.src = nombre(q);
-        // solo se descargan: cada cuadro se decodifica al dibujarlo (decodificar los 127 de una ocupa ~400 MB y el navegador
-        // termina botándolos y rehaciéndolos en pleno scroll, que es lo que da tirones)
-        var listo = function () { cuadros[q] = im; if (dibujar && q <= quiero && q > dibujado) { dibujar(quiero); avisar(); } };   // (si ya estaba en caché llega antes de que exista dibujar: se dibuja al arrancar)   // (llegó uno que faltaba: se vuelve a dibujar)
-        if (im.complete && im.naturalWidth) listo(); else im.addEventListener("load", listo);
+    var portada = document.getElementById("portada");
+    if (portada) (function () {
+      var v = portada.querySelector("video"), red = navigator.connection || {};
+      if (!("IntersectionObserver" in window)) return;
+      if (quieto || red.saveData) return;
+      var empezar = function () {
+        v.addEventListener("playing", function () { v.classList.add("anda"); }, { once: true });
+        v.src = v.getAttribute(matchMedia("(max-width: 760px)").matches ? "data-chico" : "data-ancho");
+        new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) v.play().catch(function () {}); else v.pause(); }).observe(portada);
       };
-      for (var q = 0; q < 4; q++) cargar(q);
-      var restoPedido = false;
-      var pedirResto = function () {
-        if (restoPedido) return; restoPedido = true;
-        for (var q = 4; q < N; q++) cargar(q);
-      };
-      setTimeout(pedirResto, 1400);
-      window.addEventListener("scroll", pedirResto, { once: true, passive: true });
-      // el lienzo a la densidad real de la pantalla (si no, el navegador lo estira y los bordes quedan de sierra)
-      var medir = function () {
-        var d = Math.min(2, window.devicePixelRatio || 1);
-        var w = Math.round(mesa.offsetWidth * d), h = Math.round(mesa.offsetHeight * d);
-        if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; dibujado = -1; }
-      };
-      // el polvillo de papel (como las partículas del juego): `motas` son [x, y, radio, alfa] en px del sobre
-      var motas = [], habiaMotas = false;
-      var dibujar = function (q) {
-        quiero = q;
-        while (q > 0 && !cuadros[q]) q--;          // (si aún no llega, el anterior)
-        if (!cuadros[q] || (q === dibujado && !motas.length && !habiaMotas)) return;
-        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-        ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-        ctx.drawImage(cuadros[q], 0, 0, lienzo.width, lienzo.height);
-        window.__cuadroSobre = cuadros[q];   // (la lupa lo redibuja desde aquí, aumentado)
-        var d = lienzo.width / Math.max(1, mesa.offsetWidth);
-        motas.forEach(function (m) {
-          ctx.fillStyle = "rgba(245,235,205," + m[3].toFixed(3) + ")";
-          ctx.beginPath(); ctx.arc(m[0] * d, m[1] * d, m[2] * d, 0, 6.2832); ctx.fill();
-        });
-        habiaMotas = motas.length > 0;
-        dibujado = q;
-      };
-      var azar = function (n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+      alMostrar(function () { if (document.readyState === "complete") empezar(); else addEventListener("load", empezar, { once: true }); });
+    })();
 
-      // ---- el pliego: tres tercios de una copia de la hoja. Abajo sube sobre el medio, arriba baja encima de los dos ----
-      var P = { h: 0, w: 0 };
-      var copiaHoja = function () {
-        var c = hoja.cloneNode(true);
-        c.removeAttribute("id"); c.removeAttribute("data-anim"); c.classList.remove("lista");
-        c.querySelectorAll("[id]").forEach(function (e) { e.removeAttribute("id"); });
-        c.querySelectorAll("[data-lupa]").forEach(function (e) { e.removeAttribute("data-lupa"); });
-        c.querySelectorAll("img").forEach(function (im) { im.loading = "eager"; });
-        return c;
-      };
-      var div = function (clase, css) { var d = document.createElement("div"); d.className = clase; if (css) d.style.cssText = css; return d; };
-      var cara = function (k) {
-        var d = div("cara"), c = copiaHoja();
-        c.style.width = P.w + "px"; c.style.top = (-k * P.h) + "px";
-        d.appendChild(c); return d;
-      };
-      var armarPliego = function () {
-        // Mientras se abre, el pliego usa solo la parte de arriba de la hoja, con proporción de carta (la hoja real es larguísima
-        // y desdoblada se veía como una tira). Siempre llega más abajo del borde de la pantalla, así que al pasarle el lugar
-        // a la hoja de verdad no se nota que el resto aparece.
-        P.w = hoja.offsetWidth;
-        P.h = Math.min(hoja.offsetHeight, Math.max(P.w * 1.35, innerHeight - 40)) / 3;
-        pliego.innerHTML = "";
-        pliego.style.width = P.w + "px"; pliego.style.height = (3 * P.h) + "px";
-        var alto = "height:" + P.h + "px;";
-        // el del medio, fijo
-        var medio = div("panel", "top:" + P.h + "px;" + alto); P.pMedio = medio;
-        var cMedio = cara(1); P.sMedio = div("sombra"); cMedio.appendChild(P.sMedio);
-        // la sombra que echa cada tercio sobre el del medio mientras está levantado
-        P.proyA = div("proy arriba"); P.proyB = div("proy abajo"); cMedio.appendChild(P.proyA); cMedio.appendChild(P.proyB);
-        medio.appendChild(cMedio); medio.appendChild(div("reves"));
-        // el de abajo: gira por su borde de arriba
-        P.bAbajo = div("bisagra abajo", "top:" + (2 * P.h) + "px;" + alto);
-        var cAbajo = cara(2); P.sAbajo = div("sombra"); cAbajo.appendChild(P.sAbajo);
-        // el tinte: el papel se oscurece al quedar de canto a la luz (como `_cara` de plegada.gd)
-        P.tAbajoC = div("tinte"); cAbajo.appendChild(P.tAbajoC);
-        var rAbajo = div("reves"); P.tAbajoR = div("tinte"); rAbajo.appendChild(P.tAbajoR);
-        var pAbajo = div("panel", "top:0;" + alto); pAbajo.appendChild(cAbajo); pAbajo.appendChild(rAbajo); P.pAbajo = pAbajo;
-        P.bAbajo.appendChild(pAbajo);
-        // el de arriba: gira por su borde de abajo; su revés es lo que se ve por fuera
-        P.bArriba = div("bisagra arriba", "top:0;" + alto);
-        var revesFuera = div("reves");
-        [0.10, 0.22, 0.34].forEach(function (y, n) { revesFuera.appendChild(div("tras", "top:" + (y * 100) + "%;width:" + ((0.72 - 0.12 * n) * 100) + "%")); });
-        revesFuera.appendChild(div("tras", "top:28.5%;left:0;width:100%;background:rgba(0,0,0,.07)"));   // el doblez
-        revesFuera.appendChild(div("luz-canto"));
-        P.boca = div("boca"); revesFuera.appendChild(P.boca);
-        P.tArribaR = div("tinte"); revesFuera.appendChild(P.tArribaR);
-        var cArriba = cara(0); P.tArribaC = div("tinte"); cArriba.appendChild(P.tArribaC);
-        var pArriba = div("panel", "top:0;" + alto); pArriba.appendChild(cArriba); pArriba.appendChild(revesFuera); P.pArriba = pArriba;
-        P.bArriba.appendChild(pArriba);
-        pliego.appendChild(medio); pliego.appendChild(P.bAbajo); pliego.appendChild(P.bArriba);
-        // el resto de la hoja (lo que queda bajo el pliego): ya desdoblada, se despliega hacia abajo mientras se baja,
-        // así el borde inferior baja suave y sale de la pantalla antes de pasarle el lugar a la hoja de verdad
-        var resto = hoja.offsetHeight - 3 * P.h;
-        P.resto = null;
-        if (resto > 1) {
-          P.resto = div("panel", "top:" + (3 * P.h) + "px;height:" + resto + "px;visibility:hidden;box-shadow:none");
-          var cResto = div("cara"), copia = copiaHoja();
-          copia.style.width = P.w + "px"; copia.style.top = (-3 * P.h) + "px";
-          cResto.appendChild(copia); P.resto.appendChild(cResto);
-          pliego.appendChild(P.resto);
-          P.resto.setAttribute("data-anim", "");
-        }
-        [P.bAbajo, P.bArriba, P.sMedio, P.sAbajo, P.boca, P.tAbajoC, P.tAbajoR, P.tArribaC, P.tArribaR, P.proyA, P.proyB].forEach(function (e) { e.setAttribute("data-anim", ""); });
-      };
-      window.__rearmarPliego = function () { medir(); armarPliego(); fijo = -1; pedir(); };
-
-      var pintar = function (p) {
-        var vw = fija.offsetWidth, vh = fija.offsetHeight;
-        var mw = mesa.offsetWidth, mh = mesa.offsetHeight;
-        var mx = (vw - mw) / 2, my = (vh - mh) / 2;          // dónde está el sobre en la escena
-        // 1) se da vuelta; 2) llega el abrecartas y se encaja en la esquina; 3) corta de izquierda a derecha;
-        // 4) sale de la ranura; 5) una pausa y el chas (la tira salta, el sobre se aplasta y rebota); 6) la carta asoma
-        var gira = tramo(p, 0.03, 0.17), llega = suave(tramo(p, 0.175, 0.225)), encaje = tramo(p, 0.225, 0.24), corte = tramo(p, 0.24, 0.42);
-        var saca = tramo(p, 0.42, 0.445), chas = tramo(p, 0.45, 0.47), asoma = tramo(p, 0.475, 0.55);
-        var cambio = p >= 0.55;                              // desde aquí la carta es la copia de la hoja
-        var q = cambio ? 102 : asoma > 0 ? 102 + Math.max(1, Math.round(asoma * 24)) : chas > 0 ? 96 + Math.max(1, Math.round(chas * 6))
-          : corte > 0 ? 48 + Math.max(1, Math.round(corte * 48)) : gira > 0 ? Math.round(gira * 48) : 0;
-        var x0 = G.sx0 * mw, x1 = G.sx1 * mw, yc = G.corte * mh;
-        var k = (x1 - x0) / 216;                             // px por unidad del juego (el sobre mide 216 de ancho)
-        // el polvillo: la punta suelta fibras mientras corta, y al saltar la tira, un soplo por todo el borde
-        motas = [];
-        var corteL = (p - 0.24) / 0.18;                    // (sin tope: las últimas fibras terminan de caer)
-        if (corteL > 0 && corteL < 1.12) for (var n = 0; n < 70; n++) {
-          var nace = n / 70, edad = (corteL - nace) / 0.12;
-          if (edad <= 0 || edad >= 1) continue;
-          var tt = edad * 0.5;
-          motas.push([x0 + nace * (x1 - x0) + (azar(n) - 0.5) * 16 * k * tt, yc - (8 + azar(n + 9) * 14) * k * tt + 45 * k * tt * tt, (0.35 + azar(n + 3) * 0.4) * k, 0.8 * (1 - edad)]);
-        }
-        var polvo = tramo(p, 0.45, 0.56);
-        if (polvo > 0 && polvo < 1) for (var m = 0; m < 26; m++) {
-          var T = polvo * 0.6, ang = -Math.PI / 2 + (azar(m + 40) - 0.5) * 1.4, v = (10 + azar(m + 70) * 20) * k;
-          motas.push([x0 + azar(m + 20) * (x1 - x0) + Math.cos(ang) * v * T, yc + Math.sin(ang) * v * T + 45 * k * T * T, (0.5 + azar(m + 5) * 0.5) * k, 0.8 * (1 - polvo)]);
-        }
-        dibujar(q);
-        // el abrecartas: la punta en la ranura, el mango atrás y arriba (ANG_CORTE = π + 0,42 del juego)
-        var ang0 = -20, angC = -156, punx, puny, angulo, alza;
-        if (corte <= 0) {
-          punx = mezcla(x0 - 0.22 * mw, x0, llega); puny = mezcla(yc + 0.42 * mh, yc, llega);
-          angulo = mezcla(ang0, angC, suave(tramo(llega, 0.25, 1))); alza = 0.6 * (1 - encaje) + 0.4 * (1 - llega);
-        } else {
-          punx = mezcla(x0, x1, corte) + saca * 10 * k; puny = yc + Math.sin(p * 9000) * 0.35 * k * (corte < 1 ? 1 : 0) - saca * 14 * k;
-          angulo = angC - (corte < 1 ? 3.4 : 0); alza = saca;
-        }
-        var abL = 0.297 * mw, abH = abL * 29 / 280, esc = 1 + 0.12 * alza;
-        cuchillo.style.width = abL.toFixed(1) + "px";
-        cuchillo.style.opacity = (llega * (1 - saca)).toFixed(3);
-        cuchillo.style.transform = "translate(" + (punx - 0.014 * abL).toFixed(1) + "px," + (puny - abH / 2).toFixed(1) + "px) rotate(" + angulo.toFixed(2) + "deg) scale(" + esc.toFixed(3) + ")";
-        // su sombra es su misma silueta, más lejos y blanda en el aire (el filtro gira con la imagen: se compensa)
-        var th = angulo * Math.PI / 180, ox = (1.5 + 7 * alza) * k, oy = (2 + 10 * alza) * k;
-        var lx = Math.cos(th) * ox + Math.sin(th) * oy, ly = -Math.sin(th) * ox + Math.cos(th) * oy;
-        cuchillo.style.filter = "drop-shadow(" + (lx / esc).toFixed(1) + "px " + (ly / esc).toFixed(1) + "px " + ((0.4 + alza) * k).toFixed(1) + "px rgba(0,0,0," + (0.3 - 0.1 * alza).toFixed(2) + "))";
-        // mientras corta, la punta va dentro del sobre (tapada por el papel de la tira)
-        var dentro = corte > 0 && corte < 1 && saca === 0 ? "linear-gradient(90deg, rgba(0,0,0,.3) 0, rgba(0,0,0,.3) 11%, #000 12%)" : "none";
-        cuchillo.style.webkitMaskImage = dentro; cuchillo.style.maskImage = dentro;
-        // el chas: el sobre se aplasta un instante y rebota (escala 1,025 × 0,975 y vuelta con sobrepaso)
-        var aplasta = tramo(p, 0.45, 0.455), rebota = tramo(p, 0.455, 0.485), atras = function (t) { var c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
-        var golpe = rebota > 0 ? 1 - atras(rebota) : aplasta;
-        var aplastado = golpe !== 0 ? " scale(" + (1 + 0.025 * golpe).toFixed(4) + "," + (1 - 0.025 * golpe).toFixed(4) + ")" : "";
-        // 5) la carta termina de salir; 6) el sobre se va por la izquierda; 7) se abre arriba, luego abajo; 8) crece a su lugar
-        var sube = salida(tramo(p, 0.55, 0.62)), sale = suave(tramo(p, 0.62, 0.71));
-        var abreArriba = suave(tramo(p, 0.71, 0.80)), abreAbajo = suave(tramo(p, 0.79, 0.88)), crece = suave(tramo(p, 0.74, 0.99));
-        lienzo.style.transform = sale > 0 ? "translate(" + (-sale * (vw / 2 + mw * 1.1)).toFixed(1) + "px," + (sale * 40).toFixed(1) + "px) rotate(" + (-14 * sale).toFixed(2) + "deg)" : aplastado;
-        // tamaños: la carta que asoma mide lo mismo que la del juego (del 13 al 87 % del cuadro)
-        var sf = ((G.cx1 - G.cx0) * mw) / P.w, s2 = Math.min(1, (vw * 0.86) / P.w, (vh - 120) / (3 * P.h));   // abierta entera cabe bajo la cabecera
-        var s = sale < 1 ? mezcla(sf, s2, sale) : mezcla(s2, 1, crece);
-        // dónde va el borde de arriba de lo que se ve (el tercio del medio, tapado por el de arriba)
-        var asomaY = my + G.cy0 * mh, afuera = Math.max(84, my + G.sy0 * mh - P.h * sf - 0.03 * mh);
-        var centroY = 70 + (vh - 70) / 2 - P.h * s2 / 2, finalY = 96 + P.h;
-        var Y = !cambio ? asomaY : sale <= 0 ? mezcla(asomaY, afuera, sube) : crece <= 0 ? mezcla(afuera, centroY, sale) : mezcla(centroY, finalY, crece);
-        var fr = fija.getBoundingClientRect(), cxFinal = hoja.getBoundingClientRect().left - fr.left + P.w / 2;
-        var cxCarta = mezcla(mx + (G.cx0 + G.cx1) / 2 * mw, cxFinal, crece);
-        pliego.style.opacity = cambio ? 1 : 0;
-        pliego.style.zIndex = sale > 0.08 ? 3 : 1;
-        pliego.style.transform = "translate(" + (cxCarta - P.w / 2).toFixed(1) + "px," + (Y - P.h * s).toFixed(1) + "px) scale3d(" + s.toFixed(4) + "," + s.toFixed(4) + "," + s.toFixed(4) + ")";
-        // los dobleces (un poquito separados mientras están cerrados, para que no se pisen)
-        P.bArriba.style.transform = "translateZ(" + (3 * (1 - abreArriba)).toFixed(2) + "px) rotateX(" + (-179.4 * (1 - abreArriba)).toFixed(2) + "deg)";
-        P.bAbajo.style.transform = "translateZ(" + (1.5 * (1 - abreAbajo)).toFixed(2) + "px) rotateX(" + (179.6 * (1 - abreAbajo)).toFixed(2) + "deg)";
-        var sinA = Math.sin(Math.PI * abreArriba), sinB = Math.sin(Math.PI * abreAbajo);
-        var tA = (0.16 * (1 - Math.abs(Math.cos(Math.PI * abreArriba)))).toFixed(3), tB = (0.16 * (1 - Math.abs(Math.cos(Math.PI * abreAbajo)))).toFixed(3);
-        P.tArribaC.style.opacity = tA; P.tArribaR.style.opacity = tA; P.tAbajoC.style.opacity = tB; P.tAbajoR.style.opacity = tB;
-        P.proyA.style.opacity = (abreArriba > 0 && abreArriba < 1 ? 0.9 * sinA : 0).toFixed(3);
-        P.proyB.style.opacity = (abreAbajo > 0 && abreAbajo < 1 ? 0.9 * sinB : 0).toFixed(3);
-        P.sMedio.style.opacity = (0.8 * (1 - abreAbajo)).toFixed(3);
-        P.sAbajo.style.opacity = (0.6 * (1 - abreAbajo)).toFixed(3);
-        var aplana = suave(tramo(p, 0.86, 0.985)), sombraPanel = "3px 5px 12px rgba(0,0,0," + (0.26 * (1 - aplana)).toFixed(3) + ")";
-        P.pMedio.style.boxShadow = sombraPanel; P.pAbajo.style.boxShadow = sombraPanel; P.pArriba.style.boxShadow = sombraPanel;
-        if (P.resto) {
-          var despliega = abreAbajo >= 1 ? suave(tramo(p, 0.875, 0.985)) : 0;
-          P.resto.style.visibility = despliega > 0 ? "visible" : "hidden";
-          P.resto.style.clipPath = "inset(0 0 " + ((1 - despliega) * 100).toFixed(2) + "% 0)";
-        }
-        P.boca.style.opacity = (1 - sube).toFixed(3);
-        pista.style.opacity = (1 - tramo(p, 0.01, 0.05)).toFixed(3);
-        // al terminar, la copia le pasa el lugar a la hoja de verdad (que ya está exactamente ahí)
-        var lista = p >= 0.9995;   // (justo al final: antes, la hoja real todavía no calza con la copia y se notaba un salto)
-        if (saltar) saltar.classList.toggle("fuera", p > 0.85);
-        hoja.classList.toggle("lista", lista);
-        pliego.style.visibility = lista ? "hidden" : "visible";
-      };
-
-      var objetivo = 0, mostrado = 0, ultimo = 0, corriendo = false, fijo = -1;
-      // saltar la animación: baja de una al final de la escena (la carta ya abierta, en su lugar)
-      // y al final de la carta, el camino de vuelta: sube suave hasta el principio y la escena se repite al revés
-      // (la carta se dobla, entra y el sobre queda cerrado). Delegado: la copia de la hoja en el pliego también lo tiene.
-      document.querySelectorAll(".resellar").forEach(function (b) { b.hidden = false; });
-      document.addEventListener("click", function (ev) {
-        if (!ev.target.closest || !ev.target.closest(".resellar")) return;
-        window.scrollTo({ top: escena.getBoundingClientRect().top + scrollY, behavior: "smooth" });
-      });
-      var saltar = escena.querySelector(".saltar");
-      if (saltar) {
-        saltar.hidden = false;
-        saltar.addEventListener("click", function () {
-          var fin = escena.getBoundingClientRect().top + scrollY + escena.offsetHeight - innerHeight;
-          window.scrollTo({ top: fin, behavior: "auto" });
-        });
+    // =====================================================================================================
+    // LOS GRÁFICOS DEL INICIO: dos bucles que andan solo mientras se ven. Terminan como empiezan, así que no se nota la vuelta. Todo sale
+    // de `t`, el segundo del bucle: nada puede quedar a destiempo. En pausa, o sin animaciones, queda el resultado.
+    // =====================================================================================================
+    if (!quieto && "IntersectionObserver" in window) document.querySelectorAll(".grafico").forEach(function (graf) {
+      var poner = function (e, si) { if (e.classList.contains("si") !== si) e.classList.toggle("si", si); }, dura, fin, pintar;
+      if (graf.classList.contains("rapidez")) {
+        // en tiempo real: parten juntas a los 0,6 s y cada casilla tarda 0,06. Al final las dos vuelven al inicio: se vacían de derecha a izquierda y llegan juntas.
+        dura = 6; fin = 3;
+        pintar = function (t) {
+          graf.querySelectorAll(".barra").forEach(function (b) {
+            var n = b.classList.contains("ahora") ? 3 : 14, van = Math.floor((t - 0.6) / 0.06 + 1e-6), quedan = t < 5.1 ? n : Math.ceil(n * (1 - (t - 5.1) / 0.5));
+            b.querySelectorAll("i").forEach(function (c, i) { poner(c, i < quedan && i < van); });
+            poner(b.querySelector(".listo"), van >= n && t < 5.1);
+          });
+        };
+      } else {
+        // el auditor cruza el tablero y enciende cada decisión que no cambiaba nada; al final la cinta se rebobina
+        dura = 8.4; fin = 6;
+        var caja = graf.querySelector(".luces"), luces = [].slice.call(caja.children), cuenta = graf.querySelector(".quedan b"), linea = document.createElement("span");
+        linea.className = "auditor"; caja.appendChild(linea);
+        pintar = function (t) {
+          var x = t < 4.6 ? (t - 1.4) / 2.8 : t < 7.5 ? 1.1 : 1 - (t - 7.5) / 0.6, faltan = 0;   // por dónde va, de 0 a 1
+          luces.forEach(function (l, i) { if (!l.classList.contains("s")) return; var si = x > (i % 13 + 0.5) / 13; poner(l, si); if (!si) faltan++; });
+          if (cuenta.textContent !== "" + faltan) cuenta.textContent = faltan;
+          linea.style.opacity = x > 0 && x < 1 && t < 4.6 ? 1 : 0; linea.style.transform = "translateX(" + Math.round(Math.max(0, Math.min(1, x)) * caja.clientWidth) + "px)";
+        };
       }
-      var leer = function () {
-        var r = escena.getBoundingClientRect();
-        var total = escena.offsetHeight - innerHeight;
-        objetivo = window.__p != null ? window.__p : Math.min(1, Math.max(0, -r.top / Math.max(total, 1)));
+      var boton = graf.querySelector(".pausa"), t = 0, antes = 0, seVe = false, pedido = 0;
+      var paso = function (ahora) {
+        pedido = 0; if (!seVe || graf.classList.contains("quieta")) return;
+        t = (t + Math.min(0.1, (ahora - antes) / 1000)) % dura; antes = ahora; pintar(t); pedido = requestAnimationFrame(paso);
+      };
+      var andar = function () { if (!pedido) { antes = performance.now(); pedido = requestAnimationFrame(paso); } };
+      boton.hidden = false; graf.classList.add("anda"); pintar(0);
+      boton.addEventListener("click", function () { if (graf.classList.toggle("quieta")) { t = fin; pintar(t); } else { t = 0; andar(); } });
+      new IntersectionObserver(function (es) { seVe = es[es.length - 1].isIntersecting; if (seVe) andar(); }, { threshold: 0.5 }).observe(graf);
+    });
+
+    // =====================================================================================================
+    // EL MUSEO, SALA EN MOVIMIENTO: todos a la vez, sobre el mismo suelo y con el píxel del mismo tamaño. El que se elige muestra abajo sus
+    // animaciones y sus cuadros. Cada tira trae una fila por animación. Cada uno se dibuja solo al cambiar de cuadro, y solo si la sala se ve.
+    // =====================================================================================================
+    var museo = document.querySelector(".movimiento");
+    if (museo) (function () {
+      var tiras = museo.querySelector(".cuadros"), cuales = museo.querySelector(".cuales"), pausa = museo.querySelector(".pausa"), va = null, detenida = quieto, encima = false, seVe = false;
+      var dibujar = function (c, a, i, k) {
+        var x = c.getContext("2d"), q = k ? a.filas[a.fila][3] : [0, a.w];   // (en la tira, solo el ancho que usa esa animación)
+        if (k) { c.width = q[1]; c.height = a.h; c.style.width = q[1] * k + "px"; c.style.height = a.h * k + "px"; }
+        x.clearRect(0, 0, q[1], a.h); x.drawImage(a.im, i * a.w + q[0], a.fila * a.h, q[1], a.h, 0, 0, q[1], a.h);
+      };
+      var mostrar = function (a) {
+        dibujar(a.lienzo, a, a.cuadro); if (a !== va) return;
+        [].forEach.call(tiras.children, function (c, i) { c.classList.toggle("va", i === a.cuadro); });
+        var c = tiras.children[a.cuadro]; if (c && tiras.scrollWidth > tiras.clientWidth) tiras.scrollLeft = c.offsetLeft - tiras.offsetLeft - (tiras.clientWidth - c.offsetWidth) / 2;
+      };
+      var andar = function (a) {
+        clearTimeout(a.espera); if (detenida || !seVe || !a.listo || (encima && a === va)) return;
+        a.espera = setTimeout(function () { a.cuadro = (a.cuadro + 1) % a.dura().length; mostrar(a); andar(a); }, a.dura()[a.cuadro]);
+      };
+      var detener = function (si) { detenida = si; pausa.classList.toggle("quieta", si); actores.forEach(andar); };
+      var ir = function (i) { var n = va.dura().length; va.cuadro = (i + n) % n; mostrar(va); };
+      var armarTira = function () {
+        var k = parseInt(getComputedStyle(tiras).getPropertyValue("--k"), 10) || 2;
+        tiras.replaceChildren.apply(tiras, va.dura().map(function (_, i) {
+          var c = document.createElement("canvas"); dibujar(c, va, i, k);
+          c.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !detenida) { encima = true; clearTimeout(va.espera); ir(i); } });
+          c.addEventListener("click", function () { ir(i); detener(true); }); return c;
+        }));
+        tiras.scrollLeft = 0; [].forEach.call(cuales.children, function (b, i) { b.setAttribute("aria-pressed", i === va.fila); }); mostrar(va); andar(va);
+      };
+      var elegir = function (a) {
+        va = a; encima = false; actores.forEach(function (o) { o.boton.setAttribute("aria-pressed", o === a); andar(o); });
+        cuales.replaceChildren.apply(cuales, a.filas.map(function (f, i) {
+          var b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span lang="es">' + f[0] + '</span><span lang="en">' + f[1] + "</span>";
+          b.addEventListener("click", function () { a.fila = i; a.cuadro = 0; armarTira(); }); return b;
+        }));
+        if (a.listo) armarTira();
+      };
+      var actores = [].map.call(museo.querySelectorAll(".actor"), function (b) {
+        var a = { boton: b, lienzo: b.querySelector("canvas"), w: +b.getAttribute("data-w"), h: +b.getAttribute("data-h"), fila: 0, cuadro: 0, im: new Image(),
+          filas: b.getAttribute("data-filas").split(";").map(function (f) { f = f.split("|"); f[2] = f[2].split(",").map(Number); f[3] = f[3].split(",").map(Number); return f; }) };
+        a.dura = function () { return a.filas[a.fila][2]; };
+        a.im.onload = function () { a.listo = true; mostrar(a); if (a === va) armarTira(); else andar(a); };
+        a.im.src = "img/pixel/tiras/m_" + b.getAttribute("data-actor") + ".png";
+        b.addEventListener("click", function () { elegir(a); }); return a;
+      });
+      tiras.addEventListener("pointerleave", function () { encima = false; andar(va); });
+      tiras.addEventListener("keydown", function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && va.listo) { e.preventDefault(); detener(true); ir(va.cuadro + d); } });
+      pausa.hidden = false; pausa.classList.toggle("quieta", detenida); pausa.addEventListener("click", function () { detener(!detenida); });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seVe = es[es.length - 1].isIntersecting; actores.forEach(andar); }).observe(museo); else seVe = true;
+      var ancho = innerWidth; addEventListener("resize", function () { if (va.listo && innerWidth !== ancho) { ancho = innerWidth; armarTira(); } });
+      elegir(actores.filter(function (a) { return a.boton.getAttribute("data-actor") === "guerrero"; })[0]);
+    })();
+
+    // =====================================================================================================
+    // LOS OBJETOS que giran (el mapache de «Sobre mí» y otros tres): modelos de Your Floor, Sir? en 3D, dibujados triángulo a
+    // triángulo por este código, sin WebGL ni librerías: funcionan igual con la aceleración por hardware apagada. Se ven como en
+    // una PlayStation 1: pocos puntos, vértices que caen en puntos enteros (de ahí el temblor), texturas sin corregir y 32 tonos
+    // por color, tramados. Giran solos de izquierda a derecha, como lo que tomas en la tienda del juego (Tienda.girar_solo:
+    // 0,65 rad/s); se arrastran de lado, se quedan quietos mientras los sostienes y al soltarlos siguen con el impulso que traían.
+    // Con el teclado: flechas.
+    // =====================================================================================================
+    // Cada uno tiene su plano, como en una película. En grados, `ladea`: cuánto está recostado (positivo, hacia la izquierda); gira parejo, como sobre un plato, con el eje derecho; `mira`: la
+    // altura de la cámara (positivo, desde arriba; negativo, desde abajo). `giro`: por dónde empieza, en radianes. `lejos`: a cuánto está la cámara. `luz`: más luz para lo oscuro.
+    var POSES = {
+      mapache: { ladea: 13, mira: 20, giro: 0.55, lejos: 40000 }, ascensor: { ladea: -15, mira: 24, giro: -0.6, lejos: 40000 },
+      moai: { ladea: 13, mira: -10, giro: 0.6, lejos: 34000 }, manivela: { ladea: 34, mira: 18, giro: 0.75, lejos: 34000, luz: 1.5 }
+    };
+    if (window.fetch) document.querySelectorAll(".objeto").forEach(function (caja) {
+      var SOLO = quieto ? 0 : 0.65, nombre = caja.getAttribute("data-objeto"), lienzo = document.createElement("canvas"), ctx = lienzo.getContext("2d");
+      var M = null, tela, ancho = 0, N = 0, E = 0, imagen, salida, color, fondo, P = POSES[nombre], giro = P.giro, v = SOLO, toma = null, aMano = false, visible = false, corriendo = false, ultimo = 0, reloj = 0;
+      // N puntos por lado, cada uno de E × E puntos de la pantalla: siempre enteros, para que ninguno salga más gordo que otro
+      var medir = function () {
+        var d = window.devicePixelRatio || 1, e = 2 * Math.max(1, Math.round(d)), n = Math.floor(caja.clientWidth * d / e);
+        if (n < 8 || (n === N && e === E)) return false;
+        N = n; E = e; lienzo.width = lienzo.height = N * E; lienzo.style.width = lienzo.style.height = N * E / d + "px";
+        imagen = ctx.createImageData(N * E, N * E); salida = new Uint32Array(imagen.data.buffer); color = new Uint32Array(N * N); fondo = new Float32Array(N * N);
+        return true;
+      };
+      // el ascensor en miniatura anda como el de la tienda (objeto_mano.gd): sube, para, abre la reja, la cierra y baja
+      var suave = function (a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+      var mover = function () {
+        var c = reloj % 16.6, m = c % 8.3, f = suave(0, 4.5, m - 1.9), q = (reloj + 1.9) % 8.3;
+        var sube = 0.118 * (c < 8.3 ? f : 1 - f), reja = 1 - 0.84 * suave(0.4, 1.2, q) * (1 - suave(2.6, 3.4, q));
+        return { sube: sube * M.metro, cable: (0.145 - sube) / 0.145, contra: (0.037 + sube) / 0.037, reja: reja };
+      };
+      var rad = Math.PI / 180, cl = Math.cos(P.ladea * rad), sl = Math.sin(P.ladea * rad), cm = Math.cos(P.mira * rad), sm = Math.sin(P.mira * rad), c0 = Math.cos(P.giro), s0 = Math.sin(P.giro);
+      // el encuadre: lo que ocupa en una vuelta entera, para que llene el cuadro sin cortarse nunca
+      var encuadrar = function () {
+        var a = 1e9, b = -1e9, d = 1e9, g = -1e9;
+        for (var q = 0; q < 24; q++) for (var j = 0, s = Math.sin(q * Math.PI / 12), c = Math.cos(q * Math.PI / 12), p = M.v; j < p.length; j += 10) {
+          var a0 = p[j] * c0 + p[j + 2] * s0, z0 = p[j + 2] * c0 - p[j] * s0, y = a0 * sl + p[j + 1] * cl; a0 = a0 * cl - p[j + 1] * sl; var x = a0 * c + z0 * s, z = z0 * c - a0 * s;
+          var e = P.lejos / (P.lejos - z * cm - y * sm), h = (y * cm - z * sm) * e; x *= e;
+          if (x < a) a = x; if (x > b) b = x; if (h < d) d = h; if (h > g) g = h;
+        }
+        M.cx = (a + b) / 2; M.cy = (d + g) / 2; M.porte = Math.max(b - a, g - d) * 1.02;
+      };
+      var dibujar = function () {
+        var p = M.v, n = M.n, X = M.X, Y = M.Y, Z = M.Z, L = M.L, s = Math.sin(giro - P.giro), c = Math.cos(giro - P.giro), k = N / M.porte, i, j, q, an = nombre === "ascensor" ? mover() : null;
+        color.fill(0); fondo.fill(-1e9);
+        for (i = 0, j = 0, q = 0; i < n; i++, j += 10, q += 3) {
+          var px = p[j], py = p[j + 1], pieza = p[j + 9];
+          if (an && pieza) {
+            if (pieza === 1 || pieza === 5) py += an.sube; else if (pieza === 2) py -= an.sube;
+            else py = M.polea + (py - M.polea) * (pieza === 3 ? an.cable : an.contra);
+            if (pieza === 5) px = M.canto + (px - M.canto) * an.reja;
+          }
+          // recostarlo, girarlo como sobre un plato, mirarlo desde su altura, achicar con la distancia y caer en un punto entero: el temblor
+          var u = px * c0 + p[j + 2] * s0, w = p[j + 2] * c0 - px * s0, y = u * sl + py * cl; u = u * cl - py * sl; var x = u * c + w * s, z = w * c - u * s;
+          var h = y * cm - z * sm, f = z * cm + y * sm, e = P.lejos / (P.lejos - f);
+          X[i] = Math.round(N / 2 + (x * e - M.cx) * k); Y[i] = Math.round(N / 2 - (h * e - M.cy) * k); Z[i] = f;
+          // la luz se calcula en los vértices, como en la PlayStation 1: una lámpara tibia arriba a la izquierda, poca luz al otro lado y un canto frío
+          u = (p[j + 3] * c0 + p[j + 5] * s0) / 30000; w = (p[j + 5] * c0 - p[j + 3] * s0) / 30000; var ny = p[j + 4] / 30000, b = u * sl + ny * cl; u = u * cl - ny * sl; var a = u * c + w * s, d = w * c - u * s;
+          var l = Math.max(0, a * -0.55 + b * 0.6 + d * 0.58), r = Math.pow(Math.max(0, a * 0.86 + b * 0.2 - d * 0.1), 2), o = p[j + 8] / 1000 * (P.luz || 1);
+          L[q] = o * (0.25 + l * 1.16 + r * 0.16) * 256; L[q + 1] = o * (0.235 + l * 1.0 + r * 0.27) * 256; L[q + 2] = o * (0.27 + l * 0.74 + r * 0.42) * 256;
+        }
+        var C = M.c, T = tela, m = C.length;
+        for (i = 0; i < m; i += 3) {
+          var A = C[i], B = C[i + 1], D = C[i + 2], x0 = X[A], y0 = Y[A], x1 = X[B] - x0, y1 = Y[B] - y0, x2 = X[D] - x0, y2 = Y[D] - y0, area = x1 * y2 - x2 * y1;
+          if (area >= 0) continue;   // mira hacia atrás
+          var izq = Math.max(0, Math.min(x0, x0 + x1, x0 + x2)), der = Math.min(N, Math.max(x0, x0 + x1, x0 + x2)) - 1;
+          var arr = Math.max(0, Math.min(y0, y0 + y1, y0 + y2)), aba = Math.min(N, Math.max(y0, y0 + y1, y0 + y2)) - 1;
+          if (izq > der || arr > aba) continue;
+          var ax = y2 / area, ay = -x2 / area, bx = -y1 / area, by = x1 / area, ja = A * 10, jb = B * 10, jd = D * 10, la = A * 3, lb = B * 3, ld = D * 3;
+          var z0 = Z[A], zb = Z[B] - z0, zd = Z[D] - z0, u0 = p[ja + 6] / 30, ub = p[jb + 6] / 30 - u0, ud = p[jd + 6] / 30 - u0, v0 = p[ja + 7] / 30, vb = p[jb + 7] / 30 - v0, vd = p[jd + 7] / 30 - v0;
+          var r0 = L[la], rb = L[lb] - r0, rd = L[ld] - r0, g0 = L[la + 1], gb = L[lb + 1] - g0, gd = L[ld + 1] - g0, b0 = L[la + 2], bb = L[lb + 2] - b0, bd = L[ld + 2] - b0;
+          for (var yy = arr; yy <= aba; yy++) {
+            var w1 = (izq + 0.5 - x0) * ax + (yy + 0.5 - y0) * ay, w2 = (izq + 0.5 - x0) * bx + (yy + 0.5 - y0) * by;
+            for (var xx = izq, o2 = yy * N + izq; xx <= der; xx++, o2++, w1 += ax, w2 += bx) {
+              if (w1 < -1e-6 || w2 < -1e-6 || w1 + w2 > 1.000001) continue;
+              var zz = z0 + w1 * zb + w2 * zd; if (zz <= fondo[o2]) continue;
+              var t = ((v0 + w1 * vb + w2 * vd) | 0) * ancho + ((u0 + w1 * ub + w2 * ud) | 0) << 2;
+              if (!T[t + 3]) continue;   // los huecos de la reja
+              fondo[o2] = zz;
+              var tr = TRAMA[(yy & 3) << 2 | xx & 3];
+              var R = (T[t] * (r0 + w1 * rb + w2 * rd) >> 8) + tr, G = (T[t + 1] * (g0 + w1 * gb + w2 * gd) >> 8) + tr, H = (T[t + 2] * (b0 + w1 * bb + w2 * bd) >> 8) + tr;
+              color[o2] = 0xff000000 | (H > 255 ? 255 : H < 0 ? 0 : H & 248) << 16 | (G > 255 ? 255 : G < 0 ? 0 : G & 248) << 8 | (R > 255 ? 255 : R < 0 ? 0 : R & 248);
+            }
+          }
+        }
+        // a la pantalla: cada punto se agranda, sin filtro
+        var W = N * E;
+        salida.fill(0);
+        for (i = 0, yy = 0; yy < N; yy++) for (xx = 0; xx < N; xx++, i++) {
+          var K = color[i]; if (!K) continue;
+          for (j = 0, q = yy * E * W + xx * E; j < E; j++, q += W) for (m = 0; m < E; m++) salida[q + m] = K;
+        }
+        ctx.putImageData(imagen, 0, 0);
       };
       var paso = function (t) {
         var dt = Math.min(0.05, (t - ultimo) / 1000 || 0.016); ultimo = t;
-        leer();
-        mostrado += (objetivo - mostrado) * (1 - Math.exp(-dt * 9));   // inercia: se acerca suave al scroll
-        if (objetivo >= 1) mostrado = 1;   // (si ya se pasó la escena, no se queda la copia a medio camino mientras la hoja sigue)
-        if (Math.abs(objetivo - mostrado) < 0.0003 || window.__p != null) mostrado = objetivo;
-        if (mostrado !== fijo) { pintar(mostrado); fijo = mostrado; avisar(); }
-        if (mostrado !== objetivo) requestAnimationFrame(paso); else corriendo = false;
+        if (!toma) { v += ((aMano ? 0 : SOLO) - v) * (1 - Math.exp(-dt * 1.6)); giro += v * dt; }
+        if (SOLO) reloj += dt;
+        dibujar();
+        corriendo = visible && (toma || Math.abs(v) > 0.004);
+        if (corriendo) requestAnimationFrame(paso);
       };
-      var pedir = function () { if (!corriendo) { corriendo = true; ultimo = performance.now(); requestAnimationFrame(paso); } };
-      addEventListener("scroll", pedir, { passive: true });
-      var reaj = null;
-      addEventListener("resize", function () { clearTimeout(reaj); reaj = setTimeout(window.__rearmarPliego, 120); });
-      medir(); armarPliego();
-      leer(); mostrado = objetivo;
-      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { window.__rearmarPliego(); });
-      pedir();
-    } else if (hoja) {
-      hoja.classList.add("lista");
-    }
+      var andar = function () { if (M && !corriendo && visible) { corriendo = true; ultimo = performance.now(); requestAnimationFrame(paso); } };
+      var cargar = function () {
+        cargar = function () {};
+        var im = new Image(), listo = new Promise(function (bien, mal) { im.onload = bien; im.onerror = mal; }); im.src = "img/3d/" + nombre + ".webp";
+        Promise.all([fetch("img/3d/" + nombre + ".bin").then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }), listo]).then(function (l) {
+          var cab = new Uint16Array(l[0], 0, 4), n = cab[0], lz = document.createElement("canvas"); ancho = lz.width = cab[2]; lz.height = cab[3] + 1;   // (una fila de más: la uv puede caer justo en el borde)
+          var cx = lz.getContext("2d"); cx.drawImage(im, 0, 1); cx.clearRect(0, 0, cab[2], cab[3]); cx.drawImage(im, 0, 0); tela = cx.getImageData(0, 0, cab[2], cab[3] + 1).data;
+          M = { n: n, v: new Int16Array(l[0], 8, n * 10), c: new Uint16Array(l[0].slice(8 + n * 20)), X: new Float32Array(n), Y: new Float32Array(n), Z: new Float32Array(n), L: new Float32Array(n * 3),
+            metro: 75378, polea: 7952, canto: -2337 };   // (del ascensor en miniatura: cuánto es un metro en el archivo, y dónde están la polea y el canto de la reja)
+          encuadrar(); medir(); caja.appendChild(lienzo); dibujar(); caja.classList.add("lista"); andar();
+        }).catch(function () {});
+      };
+      window.addEventListener("resize", function () { if (M && medir()) dibujar(); });
+      new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; if (visible) { cargar(); andar(); } }, { rootMargin: "80px" }).observe(caja);
+      caja.addEventListener("pointerdown", function (e) {
+        if (e.button || !M) return;
+        toma = { x: e.clientX, t: e.timeStamp }; v = 0; aMano = false; caja.setPointerCapture(e.pointerId); caja.classList.add("toma"); andar();
+      });
+      caja.addEventListener("pointermove", function (e) {
+        if (!toma) return;
+        var gira = (e.clientX - toma.x) / Math.max(260, caja.clientWidth) * 4.4, dt = Math.max(1, e.timeStamp - toma.t) / 1000;   // casi una vuelta por cada ancho del dibujo
+        giro += gira; v = v * 0.5 + Math.max(-14, Math.min(14, gira / dt)) * 0.5; toma.x = e.clientX; toma.t = e.timeStamp;
+      });
+      ["pointerup", "pointercancel"].forEach(function (tipo) {
+        caja.addEventListener(tipo, function (e) { if (!toma) return; if (e.timeStamp - toma.t > 90) v = 0; toma = null; caja.classList.remove("toma"); andar(); });
+      });
+      caja.addEventListener("keydown", function (e) {
+        var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || !M) return;
+        e.preventDefault(); aMano = true; v = d * 1.5; andar();
+      });
+      caja.addEventListener("blur", function () { aMano = false; if (SOLO) andar(); });
+    });
 
     // ---------- FitTracker: despertar el servidor antes de que hagan clic ----------
     // La demo vive en Render gratis, que duerme el servidor sin visitas y tarda ~45 s en despertar. Si la página tiene
@@ -642,115 +848,64 @@
       });
     }
 
-    // ---------- El ascensor de Floor, Sir?: aguja, timbre y puertas al aparecer ----------
-    var ascensor = document.getElementById("ascensor-floor");
-    if (ascensor) {
-      var clip = ascensor.querySelector("video");
-      // el clip parte cuando aparece (puertas 2,9 s, reja 4 s, luz de la cabina 4,8 s y el video a los 5,5 s)
-      var llegar = function () { ascensor.classList.add("llega"); avisar(); if (clip) setTimeout(function () { var r = clip.play(); if (r && r.catch) r.catch(function () {}); }, quieto ? 0 : 5400); };
-      if (quieto || !("IntersectionObserver" in window)) llegar();
-      else {
-        var obs = new IntersectionObserver(function (ent) { if (ent[0].isIntersecting) { obs.disconnect(); llegar(); } }, { threshold: 0.6 });
-        obs.observe(ascensor);
-      }
-    }
-
     // =====================================================================================================
-    // LA LUPA (como la del juego). Dentro del vidrio va una copia de la página aumentada; el filtro #vidrio-lupa hace
-    // lo del shader de lente.gd: aumenta más al centro, junta la orilla y separa los colores en el canto. Al tomarla
-    // enfoca (borroso → nítido) y el aro se calienta cuando hay algo escondido bajo el cristal ([data-lupa]).
-    // Lo animado ([data-anim]) se copia en cada cuadro, así la lupa sigue también la escena del sobre.
+    // LA LUPA (como la del juego). Lee los puntos de la captura que tiene debajo y pinta solo su vidrio: aumenta más al centro, junta la
+    // orilla y separa los colores en el canto, con los mismos mapas que el shader lente.gd. Fuera de las capturas vuelve el cursor normal.
     // =====================================================================================================
     var boton = document.querySelector(".boton-lupa"), lupa = document.querySelector(".lupa-mano");
-    if (boton && lupa) {
-      var mundo = lupa.querySelector(".mundo"), R = 110, Z = 2.1, zoom = Z, raton = null;
-      var desenfoque = document.getElementById("enfoque-lupa");
-      var main = document.querySelector("main");
-      var pares = [], lienzosC = [], fijaO = null, fijaC = null, secretos = [];
-      var copiar = function () {
-        var c = main.cloneNode(true);
-        var orig = main.querySelectorAll("[data-anim]"), copia = c.querySelectorAll("[data-anim]");
-        pares = [];
-        for (var i = 0; i < orig.length && i < copia.length; i++) pares.push([orig[i], copia[i]]);
-        var lo = main.querySelectorAll("canvas"), lc = c.querySelectorAll("canvas");
-        lienzosC = [];
-        for (var k = 0; k < lo.length && k < lc.length; k++) lienzosC.push([lo[k], lc[k]]);
-        c.querySelectorAll("[id]").forEach(function (e) { e.removeAttribute("id"); });
-        var m = main.getBoundingClientRect();
-        c.style.cssText = "position:absolute;margin:0;left:" + (m.left + scrollX) + "px;top:" + (m.top + scrollY) + "px;width:" + m.width + "px";
-        fijaO = main.querySelector(".escena-fija"); fijaC = c.querySelector(".escena-fija");
-        mundo.innerHTML = ""; mundo.appendChild(c);
-        secretos = Array.prototype.slice.call(document.querySelectorAll("[data-lupa]"));
-        espejar();
+    if (boton && lupa) (function () {
+      var R = 110, Z = 2.1, FUERA = [15, 11, 8], ORILLO = [233, 220, 189];
+      var lente = lupa.querySelector("canvas"), N = Math.round(2 * R * Math.min(1.5, window.devicePixelRatio || 1)), ctx, hoja, mapas = null, raton = null, pedido = false, zoom = Z, desde = 0, sobre = null;
+      var capturas = [].slice.call(document.querySelectorAll("main .figura img, main .hoja .figura video, .recorrido img")), leidas = new Map();
+      var puntos = function (im, w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; };
+      var preparar = function () {   // cuánto se corre cada punto del vidrio, por color
+        lente.width = lente.height = N; ctx = lente.getContext("2d"); hoja = ctx.createImageData(N, N);
+        Promise.all(["r", "g", "b"].map(function (c) { var im = new Image(); im.src = "img/vidrio_" + c + ".png"; return im.decode().then(function () { return puntos(im, N, N); }); })).then(function (l) {
+          mapas = l.map(function (d) {
+            var o = new Float32Array(N * N * 2);
+            for (var y = 0, i = 0; y < N; y++) for (var x = 0; x < N; x++, i++) { o[i * 2] = (x + .5) / N * 2 * R - R + (d[i * 4] / 255 - .5) * .4 * R; o[i * 2 + 1] = (y + .5) / N * 2 * R - R + (d[i * 4 + 1] / 255 - .5) * .4 * R; }
+            return o;
+          });
+          pedir();
+        });
       };
-      var espejar = function () {   // lo animado, igual que en la página
-        if (!html.classList.contains("lupa")) return;
-        pares.forEach(function (par) { par[1].style.cssText = par[0].style.cssText; par[1].className = par[0].className; });
-        if (fijaO && fijaC) {
-          fijaC.style.position = "relative";
-          fijaC.style.top = (fijaO.getBoundingClientRect().top - fijaO.parentNode.getBoundingClientRect().top) + "px";
+      var mirar = function (im) {
+        if (sobre && sobre.videoWidth && !html.classList.contains("quieto")) sobre.play().catch(function () {});
+        if (im && im.videoWidth) { im.pause(); leidas.delete(im); }
+        sobre = im; desde = 0;
+      };
+      var pintar = function (t) {
+        pedido = false;
+        if (!html.classList.contains("lupa") || !raton) return;
+        var im = document.elementFromPoint(raton.x, raton.y); if (capturas.indexOf(im) < 0 || !(im.naturalWidth || im.videoWidth)) im = null;
+        if (sobre !== im) mirar(im);   // un clip se detiene mientras se mira con la lupa, y sigue al salir
+        lupa.classList.toggle("fuera", !im || !mapas);
+        if (!im || !mapas) return;
+        var w = im.naturalWidth || im.videoWidth, h = im.naturalHeight || im.videoHeight; if (!desde) desde = t;
+        if (!leidas.has(im)) leidas.set(im, puntos(im, w, h));
+        var a = html.classList.contains("quieto") ? 1 : Math.min(1, (t - desde) / 260); zoom = mezcla(1, Z, 1 - Math.pow(1 - a, 3));
+        var q = im.getBoundingClientRect(), D = leidas.get(im), S = hoja.data, borde = 5 * w / im.clientWidth;
+        var e = w / im.clientWidth, cx = (raton.x - q.left - im.clientLeft) * e, cy = (raton.y - q.top - im.clientTop) * e, f = e / zoom;
+        for (var c = 0; c < 3; c++) for (var i = 0, M = mapas[c], n = N * N; i < n; i++) {
+          var x = cx + M[i * 2] * f - .5, y = cy + M[i * 2 + 1] * f - .5, x0 = Math.floor(x), y0 = Math.floor(y);
+          if (x0 < 0 || y0 < 0 || x0 >= w - 1 || y0 >= h - 1) { S[i * 4 + c] = (x < -borde || y < -borde || x > w + borde || y > h + borde ? FUERA : ORILLO)[c]; continue; }
+          var u = x - x0, v = y - y0, k = (y0 * w + x0) * 4 + c, A = D[k] + (D[k + 4] - D[k]) * u; k += w * 4;
+          S[i * 4 + c] = A + (D[k] + (D[k + 4] - D[k]) * u - A) * v;
         }
-        lienzosC.forEach(function (par) {
-          // el sobre, bajo la lupa, se redibuja desde su cuadro original al tamaño aumentado (si se copiara el lienzo de la
-          // página, que ya está a tamaño normal, el aumento lo estira y quedan bordes de sierra)
-          var fuente = par[0].id === "sobre-lienzo" && window.__cuadroSobre;
-          var d = Math.min(2, window.devicePixelRatio || 1);
-          var w = fuente ? Math.round(par[0].offsetWidth * Z * d) : par[0].width, h = fuente ? Math.round(par[0].offsetHeight * Z * d) : par[0].height;
-          if (par[1].width !== w || par[1].height !== h) { par[1].width = w; par[1].height = h; }
-          var cc = par[1].getContext("2d"); cc.clearRect(0, 0, w, h);
-          cc.imageSmoothingEnabled = true; cc.imageSmoothingQuality = "high";
-          if (fuente) cc.drawImage(fuente, 0, 0, w, h); else cc.drawImage(par[0], 0, 0);
-        });
-        mover();
-      };
-      alCambiar.push(espejar);
-      var mover = function () {
-        if (!raton) return;
+        for (i = 3; i < S.length; i += 4) S[i] = 255;
+        ctx.putImageData(hoja, 0, 0);
         lupa.style.transform = "translate(" + raton.x + "px," + raton.y + "px)";
-        mundo.style.transform = "translate(" + (R - (raton.x + scrollX) * zoom) + "px," + (R - (raton.y + scrollY) * zoom) + "px) scale(" + zoom + ")";
-        // ¿hay algo escondido bajo el cristal?
-        var caliente = secretos.some(function (e) {
-          var r = e.getBoundingClientRect(); if (!r.width) return false;
-          var dx = r.left + r.width / 2 - raton.x, dy = r.top + r.height / 2 - raton.y;
-          return dx * dx + dy * dy < (R * 0.75) * (R * 0.75);
-        });
-        lupa.classList.toggle("caliente", caliente);
+        if (a < 1) pedir();
       };
-      // al tomarla, la vista se acomoda: del tamaño real al aumento, de borrosa a nítida (0,45 s, como `_acerca`)
-      var enfoqueN = 0;
-      var enfocar = function () {
-        var t0 = performance.now(), mio = ++enfoqueN;
-        var f = function (t) {
-          if (mio !== enfoqueN) return;
-          var a = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - a, 3);
-          zoom = mezcla(1, Z, e);
-          if (desenfoque) desenfoque.setAttribute("stdDeviation", (0.014 * (1 - e)).toFixed(4));
-          mover();
-          if (a < 1 && html.classList.contains("lupa")) requestAnimationFrame(f);
-        };
-        requestAnimationFrame(f);
-      };
-      document.addEventListener("mousemove", function (e) {
-        raton = { x: e.clientX, y: e.clientY };
-        if (!html.classList.contains("lupa")) return;
-        lupa.classList.toggle("fuera", !!(e.target.closest && e.target.closest(".boton-lupa")));   // sobre el botón, el cursor normal
-        requestAnimationFrame(mover);
-      });
+      var pedir = function () { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } };
+      document.addEventListener("mousemove", function (e) { raton = { x: e.clientX, y: e.clientY }; if (html.classList.contains("lupa")) pedir(); });
       document.addEventListener("mouseleave", function () { lupa.classList.add("fuera"); });
-      addEventListener("scroll", function () { if (html.classList.contains("lupa")) requestAnimationFrame(espejar); }, { passive: true });
-      addEventListener("resize", function () { if (html.classList.contains("lupa")) copiar(); });
-      var soltar = function () { html.classList.remove("lupa"); boton.setAttribute("aria-pressed", "false"); mundo.innerHTML = ""; pares = []; lienzosC = []; };
-      var tomar = function (e) {
-        html.classList.add("lupa"); boton.setAttribute("aria-pressed", "true");
-        if (e && (e.clientX || e.clientY)) raton = { x: e.clientX, y: e.clientY };
-        lupa.classList.add("fuera");   // (recién tomada está sobre el botón)
-        copiar(); enfocar();
-      };
-      boton.addEventListener("click", function (e) { if (html.classList.contains("lupa")) soltar(); else tomar(e); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && html.classList.contains("lupa")) soltar(); });
-      document.addEventListener("contextmenu", function (e) { if (html.classList.contains("lupa")) { e.preventDefault(); soltar(); } });
-      window.__lupa = { tomar: tomar, mover: function (x, y) { enfoqueN++; raton = { x: x, y: y }; zoom = Z; if (desenfoque) desenfoque.setAttribute("stdDeviation", "0"); lupa.classList.remove("fuera"); espejar(); } };   // (para capturas de prueba)
-    }
+      addEventListener("scroll", function () { if (html.classList.contains("lupa")) pedir(); }, { passive: true });
+      var poner = function (si) { html.classList.toggle("lupa", si); boton.setAttribute("aria-pressed", si ? "true" : "false"); lupa.classList.add("fuera"); mirar(null); if (!si) leidas.clear(); else if (!mapas) preparar(); };
+      boton.addEventListener("click", function () { poner(!html.classList.contains("lupa")); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && html.classList.contains("lupa")) poner(false); });
+      document.addEventListener("contextmenu", function (e) { if (html.classList.contains("lupa")) { e.preventDefault(); poner(false); } });
+    })();
 
     // Cifras de itch.io: las actualiza cada día la tarea de GitHub (datos/itch.json).
     fetch("datos/itch.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
@@ -769,110 +924,66 @@
 })();
 
 // =====================================================================================================
-// ÍNDICE DE CADA CASO: una barra pegada arriba con los títulos de la página (y la sección en la que vas), para que
-// quien tiene poco tiempo salte directo a lo que le interesa. Se arma sola con los <h2> de «main.caso»: el nombre
-// corto sale de data-corto-es / data-corto-en y, si no lo hay, del título hasta los dos puntos.
+// EL RECORRIDO POR PISOS (Your Floor, Sir?): se elige un piso y la foto viaja como el ascensor. Sube o baja por el hueco, pasan los pisos
+// del medio y cada losa lleva pintado su número; entre salas del mismo piso, va de lado. Dura un segundo como mucho y se puede interrumpir.
+// Con las animaciones apagadas, o en el celular (donde se desliza con el dedo), cambia de una vez. Sin JavaScript se leen todos los textos.
 // =====================================================================================================
-(function () {
-  document.addEventListener("DOMContentLoaded", function () {
-    var main = document.querySelector("main.caso"), cab = document.querySelector("header");
-    if (!main) return;
-    var titulos = Array.prototype.slice.call(main.querySelectorAll("h2"));
-    if (titulos.length < 3) return;
-    var html = document.documentElement;
-
-    var items = [], resumen = main.querySelector(".resumen-caso");
-    if (resumen) { resumen.id = resumen.id || "resumen"; items.push({ el: resumen, es: "Resumen", en: "Summary" }); }
-    titulos.forEach(function (h, i) {
-      if (!h.id) h.id = "seccion-" + (i + 1);
-      var it = { el: h };
-      ["es", "en"].forEach(function (l) {
-        var sp = h.querySelector('span[lang="' + l + '"]');
-        it[l] = h.getAttribute("data-corto-" + l) || (sp ? sp.textContent : h.textContent).split(":")[0].trim();
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".recorrido").forEach(function (r) {
+    var salas = [].slice.call(r.children), hueco = null, viaje = null;
+    var piso = function (i) { return salas[i].querySelector("button b").textContent; };
+    var llegar = function () { if (viaje) viaje.cancel(); if (hueco) hueco.remove(); hueco = viaje = null; };
+    var viajar = function (a, b) {
+      llegar();
+      var foto = salas[a].querySelector(".foto"), alto = foto.querySelector("img").clientHeight, lado = piso(a) === piso(b), paso = b > a ? 1 : -1;
+      if (document.documentElement.classList.contains("quieto") || !matchMedia("(min-width: 1001px)").matches || !foto.animate) return;
+      var ruta = [a]; if (!lado) for (var k = a + paso; k !== b; k += paso) if (piso(k) !== piso(a) && piso(k) !== piso(b) && piso(k) !== piso(ruta[ruta.length - 1])) ruta.push(k);
+      ruta.push(b); if (paso < 0) ruta.reverse();   // siempre en el orden del edificio: arriba el piso más alto
+      hueco = document.createElement("li"); hueco.className = "hueco" + (lado ? " de-lado" : ""); hueco.setAttribute("aria-hidden", "true"); hueco.style.height = foto.querySelector("img").offsetHeight + "px";
+      var tira = document.createElement("div");
+      ruta.forEach(function (n, i) {
+        if (i) { var losa = document.createElement("i"); if (!lado) losa.textContent = piso(paso > 0 ? n : ruta[i - 1]); tira.appendChild(losa); }
+        var o = salas[n].querySelector("img"), im = new Image(); im.decoding = "sync"; im.alt = ""; im.src = o.currentSrc || o.src; im.style.height = alto + "px"; tira.appendChild(im);
       });
-      items.push(it);
+      hueco.appendChild(tira); r.appendChild(hueco);
+      var n = ruta.length - 1, largo = lado ? tira.clientWidth + 40 : n * (alto + 56), eje = function (v) { return lado ? "translateX(" + -v + "px)" : "translateY(" + -v + "px)"; };
+      var de = paso > 0 ? 0 : largo, hasta = largo - de, pasa = (hasta - de) / largo * 5;   // al llegar se pasa 5 px y se nivela, como la cabina
+      viaje = tira.animate([{ transform: eje(de), easing: "cubic-bezier(.5, 0, .2, 1)" }, { transform: eje(hasta + (lado ? 0 : pasa)), offset: .84, easing: "ease-in-out" }, { transform: eje(hasta) }], { duration: lado ? 520 : 620 + 130 * n, fill: "both" });
+      viaje.onfinish = llegar;
+    };
+    r.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var va = salas.indexOf(b.closest("li")), estaba = salas.indexOf(r.querySelector(".activa")); if (va === estaba) return;
+      salas.forEach(function (li, i) { li.classList.toggle("activa", i === va); li.querySelector("button").setAttribute("aria-expanded", i === va); });
+      viajar(estaba, va);
     });
+    addEventListener("resize", llegar);
+  });
+});
 
-    var nav = document.createElement("div");   // un div con rol de navegación: un <nav> heredaría las reglas de la cabecera
-    nav.className = "indice-caso"; nav.setAttribute("role", "navigation");
-    nav.setAttribute("aria-label", html.getAttribute("data-l") === "en" ? "On this page" : "En esta página");
-    nav.setAttribute("data-aria-label-es", "En esta página"); nav.setAttribute("data-aria-label-en", "On this page");
-    var rot = document.createElement("span");
-    rot.className = "indice-titulo"; rot.innerHTML = '<span lang="es">Ir a</span><span lang="en">Jump to</span>';
-    var lista = document.createElement("div");   // la lista se desliza de lado en el celular; la barra de fondo ocupa todo el ancho
-    lista.className = "indice-lista"; nav.appendChild(lista);
-    lista.appendChild(rot);
-    var enlaces = items.map(function (it) {
-      var a = document.createElement("a");
-      a.href = "#" + it.el.id;
-      var es = document.createElement("span"), en = document.createElement("span");
-      es.lang = "es"; es.textContent = it.es; en.lang = "en"; en.textContent = it.en;
-      a.appendChild(es); a.appendChild(en); lista.appendChild(a);
-      return a;
-    });
-    var ancla = main.querySelector(".bajada") || main.querySelector("h1");
-    if (!ancla) return;
-    ancla.insertAdjacentElement("afterend", nav);
-
-    // la barra se pega justo debajo de la cabecera (que cambia de alto en el celular), y los títulos dejan ese margen
-    var medir = function () {
-      var c = cab ? cab.offsetHeight : 0;
-      nav.style.top = c + "px";
-      html.style.setProperty("--indice-alto", (c + nav.offsetHeight + 14) + "px");
-    };
-    medir(); window.addEventListener("resize", medir);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
-    if (window.ResizeObserver) { var ro = new ResizeObserver(medir); if (cab) ro.observe(cab); ro.observe(nav); }   // el alto cambia al traducir o al cargar las fuentes
-
-    // posición de un título sin el desvío de su animación de entrada (que lo corre 28 px mientras aparece)
-    var arriba = function (el) {
-      var t = el.getBoundingClientRect().top, m = getComputedStyle(el).transform;
-      if (m && m !== "none") { try { t -= new DOMMatrix(m).m42; } catch (e) {} }
-      return t;
-    };
-    var destino = function (el) { return Math.max(0, arriba(el) + window.scrollY - ((cab ? cab.offsetHeight : 0) + nav.offsetHeight + 14)); };
-
-    var quieto = function () { return html.classList.contains("quieto"); };
-    var vigente = -1, esperando = false, hasta = 0;
-    var marcar = function () {
-      esperando = false;
-      if (Date.now() < hasta) return;   // un clic está llevando a una sección: ya quedó marcada
-      var y = (cab ? cab.offsetHeight : 0) + nav.offsetHeight + 30, actual = -1;
-      items.forEach(function (it, i) { if (arriba(it.el) <= y) actual = i; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) actual = items.length - 1;
-      if (actual === vigente) return;
-      vigente = actual;
-      enlaces.forEach(function (a, i) {
-        a.classList.toggle("activo", i === actual);
-        if (i === actual) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
-      });
-      var a = enlaces[actual];   // en el celular la barra se desliza para que la sección actual quede a la vista
-      if (a && lista.scrollWidth > lista.clientWidth) lista.scrollTo({ left: a.offsetLeft - (lista.clientWidth - a.offsetWidth) / 2, behavior: quieto() ? "auto" : "smooth" });
-    };
-    window.addEventListener("scroll", function () { if (!esperando) { esperando = true; requestAnimationFrame(marcar); } }, { passive: true });
-    marcar();
-
-    // El clic: marca la sección al instante y lleva hasta ella calculando el destino sin el desvío de la animación;
-    // si algo se mueve en el camino (imágenes, fuentes) corrige al final, salvo que la persona ya esté moviendo la página.
-    var tomada = false;
-    ["wheel", "touchstart", "keydown"].forEach(function (e) { window.addEventListener(e, function () { tomada = true; }, { passive: true }); });
-    enlaces.forEach(function (a, i) {
-      a.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        var el = items[i].el;
-        vigente = i; hasta = Date.now() + 1900; tomada = false;
-        enlaces.forEach(function (b, j) { b.classList.toggle("activo", j === i); if (j === i) b.setAttribute("aria-current", "location"); else b.removeAttribute("aria-current"); });
-        window.scrollTo({ top: destino(el), behavior: quieto() ? "instant" : "smooth" });
-        try { history.replaceState(null, "", "#" + el.id); } catch (e) {}
-        [900, 1800].forEach(function (ms) {
-          setTimeout(function () {
-            if (tomada) return;
-            var d = destino(el);
-            if (Math.abs(d - window.scrollY) > 2) window.scrollTo({ top: d, behavior: "instant" });
-          }, ms);
-        });
-        setTimeout(marcar, 1950);
-      });
+// =====================================================================================================
+// EL ÍNDICE A LA IZQUIERDA (casos): la lista está en el HTML y se queda fija con CSS; aquí solo se marca por cuál parte vas.
+// =====================================================================================================
+document.addEventListener("DOMContentLoaded", function () {
+  var enlaces = [].slice.call(document.querySelectorAll(".lateral a")); if (!enlaces.length) return;
+  var metas = enlaces.map(function (a) { return document.getElementById(a.hash.slice(1)).closest(".hoja"); }), actual = -1, esperando = false;
+  var marcar = function () {
+    esperando = false;
+    var va = 0; metas.forEach(function (m, i) { if (m.getBoundingClientRect().top <= innerHeight * .5) va = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) va = metas.length - 1;
+    if (va === actual) return; actual = va;
+    enlaces.forEach(function (a, i) { if (i === va) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+  };
+  addEventListener("scroll", function () { if (!esperando) { esperando = true; requestAnimationFrame(marcar); } }, { passive: true });
+  addEventListener("resize", marcar);
+  // Al elegir una parte queda entera al centro de la pantalla (si no cabe, desde su título)
+  enlaces.forEach(function (a, i) {
+    a.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || !matchMedia("(min-width: 1001px)").matches) return;
+      e.preventDefault(); history.pushState(null, "", a.hash);
+      metas[i].scrollIntoView({ block: metas[i].offsetHeight < innerHeight - 40 ? "center" : "start" });
+      var h = metas[i].querySelector("h2"); h.tabIndex = -1; h.focus({ preventScroll: true });
     });
   });
-})();
+  marcar();
+});

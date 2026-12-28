@@ -1,123 +1,183 @@
 <!doctype html>
-<html lang="es" data-l="es" data-titulo-en="HubLab meeting minutes · how I built it">
+<html lang="es" data-l="es" data-titulo-en="HubLab meeting minutes: how I built it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://bandiohgames.github.io/hublab">
-<title>Minutas de HubLab · cómo lo hice</title>
-<meta name="description" content="Caso de estudio del módulo de minutas de HubLab: práctica profesional con Google Apps Script, de un formulario a un tablero de temas." data-en="Case study of the HubLab meeting-minutes module: an internship project in Google Apps Script, from a form to a topic board.">
-<meta property="og:image" content="https://bandiohgames.github.io/img/web/minuta_tablero.webp">
+<title>Minutas de HubLab: cómo lo hice</title>
+<meta name="description" content="El módulo de minutas de HubLab, de mi práctica profesional: de un formulario simple a un tablero de temas con historial, en Google Apps Script." data-en="The HubLab meeting-minutes module from my internship: from a simple form to a topic board with history, in Google Apps Script.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Minutas de HubLab: cómo lo hice">
+<meta property="og:description" content="El módulo de minutas de HubLab, de mi práctica profesional: de un formulario simple a un tablero de temas con historial, en Google Apps Script.">
+<meta property="og:image" content="https://bandiohgames.github.io/img/og/hublab.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120a0c">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono_32.png">
 <link rel="apple-touch-icon" href="img/icono_180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=6171b0f0">
-<link rel="stylesheet" href="secciones.css?v=7babe574">
-<script src="sitio.js?v=e04ee9ea"></script>
+<link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sitio.css?v=38e41711">
+<script src="sitio.js?v=6c2786b9"></script>
 </head>
-<body class="area-web">
+<body class="de-caso">
 
 <!--comun:cabecera-->
-<header><div class="ancho">
-  <a class="marca" href="./"><img class="logo" decoding="async" src="img/marca.png" alt="bandioh games · inicio" data-alt-en="bandioh games · home"></a>
-  <nav>
+<a class="saltar-a" href="#contenido"><span lang="es">Ir al contenido</span><span lang="en">Skip to content</span></a>
+<header class="cab"><div class="ancho">
+  <a class="marca" href="./"><img src="img/mapache_barra.svg" width="64" height="64" alt="Inicio" data-alt-en="Home"><img class="letras" src="img/marca_letras.svg" width="752" height="256" alt="bandioh games" data-alt-en="bandioh games"></a>
+  <a class="yo" href="./" tabindex="-1" aria-label="Esteban Flores, inicio" data-aria-label-en="Esteban Flores, home"><i><b>E</b></i><i><b>S</b></i><i><b>T</b></i><i><b>E</b></i><i><b>B</b></i><i><b>A</b></i><i><b>N</b></i><i><b>F</b></i><i><b>L</b></i><i><b>O</b></i><i><b>R</b></i><i><b>E</b></i><i><b>S</b></i></a>
+  <nav aria-label="Principal" data-aria-label-en="Main">
     <a href="juegos"><span lang="es">Juegos</span><span lang="en">Games</span></a>
-    <a href="web" class="activo" aria-current="page">Web</a>
+    <a href="web" aria-current="page">Web</a>
     <a href="pixel">Pixel art</a>
-    <a href="#sobre"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
     <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
   </nav>
-  <button class="animaciones" aria-pressed="true" title="Animaciones: sí" data-title-en="Animations: on"><span class="icono-anim" aria-hidden="true"></span><span lang="es">Animaciones</span><span lang="en">Animations</span></button>
-  <button class="idioma" aria-label="Cambiar idioma / Change language"><span lang="es"><b>ES</b> · EN</span><span lang="en">ES · <b>EN</b></span></button>
+  <button class="idioma" type="button"><span lang="es"><span lang="en-US">En<span class="resto">glish</span></span></span><span lang="en"><span lang="es-CL">Es<span class="resto">pañol</span></span></span></button>
+  <details class="efectos"><summary><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 2l5 5 5-5M3 7h18v13H3zM6 10h9v7H6zM18 11h.01M18 14h.01"/></svg><span lang="es">Efectos</span><span lang="en">Effects</span></summary>
+    <div class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></div></details>
 </div></header>
 <!--/comun:cabecera-->
 
-<main class="ancho caso" style="padding-top:44px">
+<main id="contenido" class="p-hublab">
 
-<h1 class="mono" style="font-size:40px;line-height:1.1"><span lang="es">Minutas de HubLab</span><span lang="en">HubLab meeting minutes</span></h1>
-<p class="bajada" style="color:var(--texto-tenue);font-size:19px;margin:10px 0 20px">
-  <span lang="es">El módulo de minutas de reuniones del ecosistema HubLab, hecho durante mi práctica profesional: de un formulario simple a un tablero de temas con historial.</span>
-  <span lang="en">The meeting-minutes module of the HubLab ecosystem, built during my internship: from a simple form to a topic board with history.</span>
-</p>
-<dl class="resumen-caso" aria-label="Resumen" data-aria-label-en="Summary">
-  <div><dt><span lang="es">Qué hice</span><span lang="en">What I did</span></dt><dd><span lang="es">El módulo de minutas, de un formulario a un tablero con historial (~13.000 líneas), y el liderazgo de Data Control, el equipo que coordinaba el laboratorio.</span><span lang="en">The meeting-minutes module, from a form to a board with history (~13,000 lines), and leading Data Control, the team that coordinated the lab.</span></dd></div>
-  <div><dt><span lang="es">Qué demuestra</span><span lang="en">What it shows</span></dt><dd><span lang="es">Construir una herramienta que usan otros equipos, iterarla con su feedback y liderar personas hasta el traspaso.</span><span lang="en">Building a tool other teams use, iterating on their feedback and leading people through the handover.</span></dd></div>
-  <div><dt><span lang="es">Resultado</span><span lang="en">Outcome</span></dt><dd><span lang="es">Las reuniones de cada célula quedaron registradas en un solo lugar; al irme dejé el ecosistema documentado y a los líderes siguientes capacitados.</span><span lang="en">Every cell's meetings were recorded in one place; when I left, the ecosystem was documented and the next leaders were trained.</span></dd></div>
-</dl>
-<dl class="ficha-tecnica">
-  <div><dt><span lang="es">Rol</span><span lang="en">Role</span></dt><dd><span lang="es">Desarrollé el módulo y lideré Data Control, el equipo que coordinaba al resto del laboratorio</span><span lang="en">Built the module and led Data Control, the team that coordinated the rest of the lab</span></dd></div>
-  <div><dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Práctica profesional, de marzo a mayo de 2026</span><span lang="en">Internship, March to May 2026</span></dd></div>
-  <div><dt><span lang="es">Tamaño</span><span lang="en">Size</span></dt><dd><span lang="es">Unas 13.000 líneas y 56 funciones de servidor</span><span lang="en">About 13,000 lines and 56 server functions</span></dd></div>
-  <div><dt><span lang="es">Tecnología</span><span lang="en">Tech</span></dt><dd>Google Apps Script, Google Sheets, JavaScript, Bootstrap, Looker Studio</dd></div>
-  <div><dt><span lang="es">Código</span><span lang="en">Code</span></dt><dd><span lang="es">De HubLab, no es público</span><span lang="en">HubLab's, not public</span></dd></div>
+<section class="tapa"><div class="ancho">
+<p class="migas"><a href="web"><span lang="es">Aplicaciones web</span><span lang="en">Web apps</span></a></p>
+<h1><span lang="es">Minutas de HubLab</span><span lang="en">HubLab meeting minutes</span></h1>
+<div class="duo">
+<p class="guia" lang="es">El módulo de minutas de reuniones del ecosistema HubLab, hecho durante mi práctica profesional: de un formulario simple a un tablero de temas con historial.</p>
+<p class="guia" lang="en">The meeting-minutes module of the HubLab ecosystem, built during my internship: from a simple form to a topic board with history.</p>
+
+</div>
+<figure class="tapa-medio figura"><img src="img/web/minuta_tablero.webp" width="2560" height="1600" alt="Tablero de temas de una célula, con columnas pendiente, en progreso y completado" data-alt-en="A team’s topic board, with to-do, in-progress and done columns" decoding="async"></figure>
+<dl class="datos">
+<div><dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Práctica profesional, de marzo a mayo de 2026</span><span lang="en">Internship, March to May 2026</span></dd></div>
+<div><dt><span lang="es">Tamaño</span><span lang="en">Size</span></dt><dd><span lang="es">Unas 13.000 líneas y 56 funciones de servidor</span><span lang="en">About 13,000 lines and 56 server functions</span></dd></div>
+<div><dt><span lang="es">Tecnología</span><span lang="en">Tech</span></dt><dd>Google Apps Script, Google Sheets, JavaScript, Bootstrap, Looker Studio</dd></div>
+<div><dt><span lang="es">Código</span><span lang="en">Code</span></dt><dd><span lang="es">De HubLab, no es público</span><span lang="en">HubLab’s, not public</span></dd></div>
 </dl>
 
-<h2><span lang="es">El problema</span><span lang="en">The problem</span></h2>
+</div></section>
+
+<section class="banda capitulo"><div class="ancho con-indice">
+<nav class="indice lateral" style="--partes:8" aria-label="En esta página" data-aria-label-en="On this page"><p><span lang="es">En esta página</span><span lang="en">On this page</span></p>
+<ul>
+<li><a href="#mi-rol"><span lang="es">Mi rol</span><span lang="en">My role</span></a></li>
+<li><a href="#tablero"><span lang="es">El tablero</span><span lang="en">The board</span></a></li>
+<li><a href="#tarjeta"><span lang="es">La tarjeta</span><span lang="en">The card</span></a></li>
+<li><a href="#minuta"><span lang="es">La minuta</span><span lang="en">The minutes</span></a></li>
+<li><a href="#antes"><span lang="es">Así partió</span><span lang="en">How it started</span></a></li>
+<li><a href="#data-control"><span lang="es">Data Control</span><span lang="en">Data Control</span></a></li>
+<li><a href="#aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></a></li>
+<li><a href="#tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></a></li>
+</ul></nav>
+<div class="hojas">
+<section class="hoja">
+<h2 id="mi-rol"><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
+<p lang="es">Hice solo este módulo, donde cada equipo registra sus reuniones. El ecosistema ya existía; esta parte terminó siendo la más grande.</p>
+<p lang="en">I built this module on my own. It’s where each team records its meetings. The ecosystem already existed; this part ended up being the largest.</p>
+<p lang="es">Después otra persona del laboratorio la revisó y modificó algunas cosas. Descarté unas ideas y rehíce las otras.</p>
+<p lang="en">Later, someone else in the lab reviewed it and changed a few things. I dropped some of those ideas and rebuilt the others.</p>
+<p lang="es">Programé con ayuda de IA: gran parte con Gemini y, al final, con Claude.</p>
+<p lang="en">I programmed with help from AI: mostly Gemini, then Claude towards the end.</p>
+<p class="nota" lang="es">En los videos corre la app real, con personas y datos inventados. El código es de HubLab y no es público.</p>
+<p class="nota" lang="en">The videos show the real app running with made-up people and data. The code belongs to HubLab and isn’t public.</p>
+</section>
+
+<section class="hoja">
+<h2 id="tablero"><span lang="es">El tablero</span><span lang="en">The board</span></h2>
+<p lang="es">Cada tema de la reunión es una tarjeta que se arrastra. Sigue viva de una semana a la otra, hasta que se completa.</p>
+<p lang="en">Each meeting topic is a card you can drag. It lives on from one week to the next until it’s done.</p>
+<figure class="figura"><video poster="img/web/hub_clip_tablero.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Una tarjeta se arrastra a «Completado», otra a «En progreso», y después se busca un tema" data-aria-label-en="One card is dragged to Done, another to In progress, and then a topic is searched"><source src="img/web/hub_clip_tablero_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/hub_clip_tablero.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="hoja">
+<h2 id="tarjeta"><span lang="es">La tarjeta</span><span lang="en">The card</span></h2>
+<p lang="es">Adentro van los pasos, los responsables y la conversación. Si nombras a alguien con @, le llega un aviso.</p>
+<p lang="en">Inside are the steps, the owners and the conversation. Mention someone with @ and they get a notification.</p>
+<figure class="figura"><video poster="img/web/hub_clip_tarjeta.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Se escribe un comentario que menciona a una integrante del equipo" data-aria-label-en="A comment is written that mentions a team member"><source src="img/web/hub_clip_tarjeta_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/hub_clip_tarjeta.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="hoja">
+<h2 id="minuta"><span lang="es">La minuta</span><span lang="en">The minutes</span></h2>
+<p lang="es">Al terminar se marca quién faltó y se guarda. El historial conserva la asistencia y una foto del tablero de ese día.</p>
+<p lang="en">At the end you mark who was absent and save. The history keeps the attendance and a snapshot of that day’s board.</p>
+<figure class="figura"><video poster="img/web/hub_clip_minuta.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Se marca a un ausente, se confirma la minuta y aparece primera en el historial" data-aria-label-en="Someone is marked absent, the minutes are confirmed and show up first in the history"><source src="img/web/hub_clip_minuta_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/hub_clip_minuta.mp4" type="video/mp4"></video></figure>
+</section>
+
+<section class="hoja">
+<h2 id="antes"><span lang="es">Así partió</span><span lang="en">How it started</span></h2>
+<p lang="es">La primera versión era un formulario de unas 1.100 líneas, con los temas en texto libre. La actual tiene unas 13.000.</p>
+<p lang="en">The first version was a form of about 1,100 lines, with topics as free text. The current one has about 13,000.</p>
+<figure class="figura"><img decoding="async" loading="lazy" src="img/web/minuta_v1_limpia.webp" width="1258" height="608" alt="La primera versión: un formulario blanco con fecha, asistencia, temas y acuerdos" data-alt-en="The first version: a white form with date, attendance, topics and agreements"></figure>
+</section>
+
+<section class="hoja">
+<h2 id="data-control"><span lang="es">Data Control</span><span lang="en">Data Control</span></h2>
+<p lang="es">Además lideré Data Control, el equipo que coordinaba al resto del laboratorio: unas 15 células y cerca de 40 practicantes.</p>
+<p lang="en">I also led Data Control, the team that coordinated the rest of the lab: about 15 teams and some 40 interns.</p>
+</section>
+
+<section class="hoja">
+<h2 id="aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></h2>
+<p lang="es">Aprendí por mi cuenta: el ecosistema lo llevábamos los mismos practicantes. Dos compañeros me ayudaron mucho, y con ellos aprendí a trabajar en equipo.</p>
+<p lang="en">I taught myself: we interns ran the ecosystem. Two teammates helped me a lot, and with them I learned to work as part of a team.</p>
+<p lang="es">Como líder aprendí a coordinar gente y a llevar reuniones. Al irme lo dejé todo documentado, para que a los siguientes les costara menos.</p>
+<p lang="en">As a leader I learned to coordinate people and run meetings. When I left I documented it all, so it would be easier for those who came next.</p>
+</section>
+
+<section class="hoja">
+<h2 id="tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></h2>
+<p lang="es">El resto del módulo y del trabajo, por tema.</p>
+<p lang="en">The rest of the module and the job, by topic.</p>
+<details class="mas">
+<summary><span lang="es">El problema y cómo creció</span><span lang="en">The problem and how it grew</span></summary>
 <p lang="es">Cada célula de HubLab se reúne cada semana, y lo que se hablaba quedaba en notas sueltas que nadie volvía a encontrar. El módulo reúne cada reunión en un solo lugar: quién asistió, cómo avanzó cada tema y qué se acordó.</p>
 <p lang="en">Every HubLab team meets weekly, and what was discussed ended up in scattered notes nobody could find again. The module keeps every meeting in one place: who attended, how each topic progressed and what was agreed.</p>
-
-<h2><span lang="es">Qué hace</span><span lang="en">What it does</span></h2>
-  <div class="texto">
-      <ul lang="es">
+<p lang="es"><b>Versión actual, de unas 13.000 líneas y 56 funciones de servidor.</b> Los temas dejaron de ser texto: ahora son tarjetas que siguen vivas de una reunión a la otra, y cada minuta guarda una foto del tablero para ver cómo avanzó cada tema.</p>
+<p lang="en"><b>Current version, about 13,000 lines and 56 server functions.</b> Topics stopped being free text: they are now cards that live on from one meeting to the next, and each record stores a snapshot of the board to show how every topic progressed.</p>
+<p lang="es">Además, el historial alimenta un panel en Looker Studio para la coordinación.</p>
+<p lang="en">The history also feeds a Looker Studio dashboard for coordinators.</p>
+</details>
+<details class="mas">
+<summary><span lang="es">Todo lo que hace el módulo</span><span lang="en">Everything the module does</span></summary>
+<ul lang="es">
         <li><b>Acceso:</b> identificación por RUT contra la base de RRHH, PIN por célula y modo lectura para visitas.</li>
         <li><b>Equipo:</b> roles de líder y colíder, altas y bajas desde RRHH y postulaciones a una célula.</li>
         <li><b>Historial:</b> cada minuta guarda asistencia, acuerdos y una foto del tablero, con filtros por célula, autor, integrante, estado y fecha.</li>
         <li><b>Avisos:</b> notificaciones, registro de actividad, tutorial guiado y tema claro u oscuro.</li>
       </ul>
-      <ul lang="en">
+<ul lang="en">
         <li><b>Access:</b> national ID check against the HR database, per-team PIN and read-only mode for visitors.</li>
         <li><b>Team:</b> leader and co-leader roles, adding and removing members from HR, and requests to join a team.</li>
         <li><b>History:</b> each record keeps attendance, agreements and a snapshot of the board, filterable by team, author, member, status and date.</li>
         <li><b>Alerts:</b> notifications, activity log, guided tutorial and light or dark theme.</li>
       </ul>
-    </div>
-
-  <figure class="captura">
-    <div class="navegador"><div class="barra"><i></i><i></i><i></i><span>HubLab · Minutas</span></div><img decoding="async" src="img/web/minuta_tablero.webp" alt="Tablero de temas de una célula, con columnas pendiente, en progreso y completado" data-alt-en="A team's topic board, with to-do, in-progress and done columns" width="1280" height="800" loading="lazy"></div>
-    <figcaption lang="es"><b>Tablero de temas.</b> Columnas y etiquetas propias de cada célula; tarjetas y columnas se arrastran, y cada tarjeta tiene prioridad, responsables, fecha y checklist.</figcaption>
-    <figcaption lang="en"><b>Topic board.</b> Each team has its own columns and tags; cards and columns can be dragged, and every card has priority, owners, a due date and a checklist.</figcaption>
-  </figure>
-
-  <div class="dos-col">
-    <figure class="captura"><div class="navegador"><div class="barra"><i></i><i></i><i></i><span>HubLab · Minutas</span></div><img decoding="async" src="img/web/minuta_tarjeta.webp" alt="Detalle de una tarjeta con checklist y comentarios con menciones" data-alt-en="Card detail with a checklist and comments with mentions" width="980" height="820" loading="lazy"></div>
+<div class="dos-col ancha">
+    <figure class="captura"><div class="navegador"><img decoding="async" src="img/web/minuta_tarjeta.webp" alt="Detalle de una tarjeta con checklist y comentarios con menciones" data-alt-en="Card detail with a checklist and comments with mentions" width="980" height="820" loading="lazy"></div>
       <figcaption lang="es"><b>Detalle de un tema:</b> checklist con avance, responsables y comentarios con @menciones que avisan a la persona.</figcaption>
       <figcaption lang="en"><b>Topic detail:</b> checklist with progress, owners and comments with @mentions that notify the person.</figcaption></figure>
     <div>
-      <figure class="captura"><div class="navegador"><div class="barra"><i></i><i></i><i></i><span>HubLab · Minutas</span></div><img decoding="async" width="2560" height="1350" src="img/web/minuta_asistencia.webp" alt="Acuerdos y asistencia del equipo" data-alt-en="The team's agreements and attendance" loading="lazy"></div>
+      <figure class="captura"><div class="navegador"><img decoding="async" width="2560" height="1350" src="img/web/minuta_asistencia.webp" alt="Acuerdos y asistencia del equipo" data-alt-en="The team’s agreements and attendance" loading="lazy"></div>
         <figcaption lang="es"><b>Acuerdos y asistencia</b> de cada reunión, con el rol de cada integrante.</figcaption>
         <figcaption lang="en"><b>Agreements and attendance</b> for each meeting, with each member&#39;s role.</figcaption></figure>
-      <figure class="captura"><div class="navegador"><div class="barra"><i></i><i></i><i></i><span>HubLab · Minutas</span></div><img decoding="async" src="img/web/minuta_historial.webp" alt="Historial de minutas con filtros" data-alt-en="Meeting history with filters" width="1280" height="600" loading="lazy"></div>
+      <figure class="captura"><div class="navegador"><img decoding="async" src="img/web/minuta_historial.webp" alt="Historial de minutas con filtros" data-alt-en="Meeting history with filters" width="1280" height="600" loading="lazy"></div>
         <figcaption lang="es"><b>Historial</b> con filtros que se combinan.</figcaption>
         <figcaption lang="en"><b>History</b> with combinable filters.</figcaption></figure>
     </div>
   </div>
-
-  <h2><span lang="es">Cómo creció</span><span lang="en">How it grew</span></h2>
-  <div class="dos-col">
-    <figure class="captura"><div class="navegador"><div class="barra"><i></i><i></i><i></i><span lang="es">Primera versión</span><span lang="en">First version</span></div><img decoding="async" src="img/web/minuta_v1.webp" alt="Primera versión de la minuta: un formulario" data-alt-en="First version of the minutes: a form" width="1280" height="617" loading="lazy"></div>
-      <figcaption lang="es"><b>Primera versión · ~1.100 líneas.</b> Un formulario: fecha, líder, asistencia, temas y acuerdos en texto libre.</figcaption>
-      <figcaption lang="en"><b>First version · ~1,100 lines.</b> A form: date, leader, attendance, topics and agreements as free text.</figcaption></figure>
-    <div class="texto">
-      <p lang="es"><b>Versión actual · ~13.000 líneas y 56 funciones de servidor.</b> Los temas dejaron de ser texto: ahora son tarjetas que siguen vivas de una reunión a la otra, y cada minuta guarda una foto del tablero para ver cómo avanzó cada tema.</p>
-      <p lang="en"><b>Current version · ~13,000 lines and 56 server functions.</b> Topics stopped being free text: they are now cards that live on from one meeting to the next, and each record stores a snapshot of the board to show how every topic progressed.</p>
-      <p lang="es">Además, el historial alimenta un panel en Looker Studio para la coordinación.</p>
-      <p lang="en">The history also feeds a Looker Studio dashboard for coordinators.</p>
-      <div class="etiquetas"><span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Bootstrap</span><span>Looker Studio</span><span lang="es">Liderazgo</span><span lang="en">Leadership</span></div>
-      <p class="nota" lang="es">Capturas de la app real corriendo con personas y datos inventados. El código pertenece a HubLab y no es público.</p>
-      <p class="nota" lang="en">Screenshots of the real app running with made-up people and data. The code belongs to HubLab and is not public.</p>
-    </div>
-  </div>
-
-  <h2><span lang="es">Liderando Data Control</span><span lang="en">Leading Data Control</span></h2>
-  <div class="dos-col">
-    <div class="texto">
-      <p lang="es">HubLab es un laboratorio para explorar y llevar a cabo ideas. El trabajo lo hacen las <b>células</b>, equipos que se juntan alrededor de un proyecto: las que no llegan a nada se cierran y las que funcionan siguen creciendo. Por encima están las <b>capas</b>, que mantienen el orden: Data Control, Entrevistas, Moderación, Onboarding y Cultura.</p>
-      <p lang="en">HubLab is a lab for exploring ideas and carrying them out. The work is done by <b>cells</b>, teams that form around a project: the ones that go nowhere are closed and the ones that work keep growing. Above them are the <b>layers</b>, which keep everything in order: Data Control, Interviews, Moderation, Onboarding and Culture.</p>
-      <p lang="es">Data Control coordina a las capas, y a mí me tocó liderarla: pasé de construir una herramienta del ecosistema a hacerme cargo de que el ecosistema entero funcionara.</p>
-      <p lang="en">Data Control coordinates the layers, and I ended up leading it: I went from building one tool of the ecosystem to being in charge of keeping the whole ecosystem running.</p>
-    </div>
-    <div class="texto">
-      <ul lang="es">
+</details>
+<details class="mas">
+<summary><span lang="es">Cómo funciona HubLab y qué hacía en Data Control</span><span lang="en">How HubLab works and what I did at Data Control</span></summary>
+<p lang="es">HubLab es un laboratorio para explorar y llevar a cabo ideas. El trabajo lo hacen las <b>células</b>, equipos que se juntan alrededor de un proyecto: las que no llegan a nada se cierran y las que funcionan siguen creciendo. Por encima están las <b>capas</b>, que mantienen el orden: Data Control, Entrevistas, Moderación, Onboarding y Cultura.</p>
+<p lang="en">HubLab is a lab for exploring ideas and carrying them out. The work is done by <b>cells</b>, teams that form around a project: the ones that go nowhere are closed and the ones that work keep growing. Above them are the <b>layers</b>, which keep everything in order: Data Control, Interviews, Moderation, Onboarding and Culture.</p>
+<p lang="es">Data Control coordina a las capas, y a mí me tocó liderarla: pasé de construir una herramienta del ecosistema a hacerme cargo de que el ecosistema entero funcionara.</p>
+<p lang="en">Data Control coordinates the layers, and I ended up leading it: I went from building one tool of the ecosystem to being in charge of keeping the whole ecosystem running.</p>
+<ul lang="es">
         <li><b>Coordinación:</b> agendaba y seguía las reuniones de todas las células y capas.</li>
         <li><b>Células:</b> creaba y cerraba células, y asignaba a cada integrante a la suya.</li>
         <li><b>Soporte:</b> resolvía los problemas que me traían los estudiantes y seguía los reportes de errores.</li>
@@ -126,64 +186,60 @@
         <li><b>Minuta:</b> la presenté a todo HubLab y a Data Control para que todos supieran usarla.</li>
         <li><b>Traspaso:</b> al terminar mi práctica capacité a los líderes que siguieron y les dejé la documentación del ecosistema completo, la de la minuta (la pieza más grande y compleja) y una guía con las tareas del líder.</li>
       </ul>
-      <ul lang="en">
+<ul lang="en">
         <li><b>Coordination:</b> I scheduled and followed the meetings of every cell and layer.</li>
         <li><b>Cells:</b> I opened and closed cells and assigned each member to theirs.</li>
         <li><b>Support:</b> I solved the problems students brought me and kept track of bug reports.</li>
         <li><b>Internships:</b> I evaluated internships and scheduled their closing meetings.</li>
         <li><b>Team:</b> I recruited and supervised new Data Control members.</li>
         <li><b>Minutes:</b> I presented the module to all of HubLab and to Data Control so everyone knew how to use it.</li>
-        <li><b>Handover:</b> when my internship ended I trained the leaders who came next and left them documentation of the whole ecosystem, of the minutes module (its largest and most complex piece) and a guide to the leader's duties.</li>
+        <li><b>Handover:</b> when my internship ended I trained the leaders who came next and left them documentation of the whole ecosystem, of the minutes module (its largest and most complex piece) and a guide to the leader’s duties.</li>
       </ul>
-    </div>
-  </div>
-<nav class="navegar-caso" aria-label="Más proyectos" data-aria-label-en="More projects">
-  <a class="volver" href="web"><span class="flecha" aria-hidden="true">←</span><span><small lang="es">Volver a</small><small lang="en">Back to</small><b lang="es">Desarrollo web</b><b lang="en">Web development</b></span></a>
-  <a class="siguiente" href="portafolio"><span><small lang="es">Siguiente proyecto</small><small lang="en">Next project</small><b lang="es">Este portafolio</b><b lang="en">This portfolio</b></span><span class="flecha" aria-hidden="true">→</span></a>
-</nav>
-</main>
-<div class="ancho">
-<!--comun:sobre-->
-<section id="sobre">
-  <h2 class="titulo"><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
-  <div class="sobre">
-    <div>
-      <p lang="es">Soy Analista Programador titulado de INACAP y vivo en Santiago de Chile. Hago videojuegos como <b>bandioh games</b>, aplicaciones web que la gente usa a diario y pixel art desde 2023.</p>
-      <p lang="en">I'm a software developer with a Programmer Analyst degree from INACAP, based in Santiago, Chile. Since 2023 I've been making games as <b>bandioh games</b>, web apps people use every day, and pixel art.</p>
-      <p lang="es">Trabajo en ciclos cortos: construir, ponerlo en manos de alguien, mirar dónde se traba y corregir. Uso IA como herramienta de programación; el diseño, la escritura, el arte y las pruebas los dirijo yo.</p>
-      <p lang="en">I work in short cycles: build it, put it in someone's hands, watch where they get stuck and fix it. I use AI as a programming tool; I direct the design, writing, art and testing.</p>
-    </div>
-    <div class="habilidades">
-      <div><b lang="es">Motores</b><b lang="en">Engines</b><span>Godot 4 (GDScript, 2D y 3D) · Unity (C#)</span></div>
-      <div><b>Web</b><span>React · TypeScript · Node.js · JavaScript · HTML/CSS · Google Apps Script</span></div>
-      <div><b lang="es">Programación</b><b lang="en">Programming</b><span>Python · SQL (PostgreSQL) · Git · C#</span></div>
-      <div><b lang="es">Arte</b><b lang="en">Art</b><span>Aseprite · Blender · Photopea</span></div>
-      <div><b lang="es">Idiomas</b><b lang="en">Languages</b><span lang="es">Español nativo · inglés y portugués intermedio</span><span lang="en">Native Spanish · intermediate English and Portuguese</span></div>
-    </div>
-  </div>
+</details>
 </section>
-<!--/comun:sobre-->
-
-<!--comun:contacto-->
-<section id="contacto">
-  <h2 class="titulo"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
-  <p class="contacto-intro" lang="es">¿Tienes un proyecto o un puesto en mente? Escríbeme.</p>
-  <p class="contacto-intro" lang="en">Have a project or a role in mind? Get in touch.</p>
-  <div class="contacto">
-    <div class="correos">
-      <a class="sobre-correo blanco" href="mailto:esteban.flores.dio@gmail.com"><small><span lang="es">Escríbeme a</span><span lang="en">Email me at</span></small><b>esteban.flores.dio@gmail.com</b></a>
-    </div>
-    <div class="redes">
-      <a class="red" href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span><b>LinkedIn</b><small>esteban-flores-pizarro</small></span></a>
-    </div>
-  </div>
-</section>
-<!--/comun:contacto-->
 </div>
+</div></section>
+
+<div class="banda cierre"><nav class="sigue ancho" aria-label="Más proyectos" data-aria-label-en="More projects">
+<a class="boton vuelve" href="web"><span lang="es">Volver a Aplicaciones web</span><span lang="en">Back to Web apps</span></a>
+<a class="boton" href="portafolio"><span lang="es">Siguiente: Este portafolio</span><span lang="en">Next: This portfolio</span></a>
+</nav></div>
+
+</main>
 
 <!--comun:pie-->
-<footer><div class="ancho">© 2026 Esteban Flores Pizarro · bandioh games</div></footer>
+<footer class="pie" id="contacto"><div class="ancho">
+    <div class="escribe"><h2><span lang="es">Escríbeme</span><span lang="en">Email me</span></h2>
+      <a href="mailto:esteban.flores.dio@gmail.com">esteban.flores.dio@gmail.com</a></div>
+    <div class="col">
+      <h2><span lang="es">Currículum en PDF</span><span lang="en">Résumé (PDF)</span></h2>
+      <ul>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Videojuegos.pdf" target="_blank" rel="noopener">Videojuegos</a><a lang="en" href="cv/CV_Esteban_Flores_Game_Developer.pdf" target="_blank" rel="noopener">Games</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Web.pdf" target="_blank" rel="noopener">Web</a><a lang="en" href="cv/CV_Esteban_Flores_Web_Developer.pdf" target="_blank" rel="noopener">Web</a></li>
+        <li><a lang="es" href="cv/CV_Esteban_Flores_Datos.pdf" target="_blank" rel="noopener">Datos y soporte TI</a><a lang="en" href="cv/CV_Esteban_Flores_Data_IT.pdf" target="_blank" rel="noopener">Data and IT support</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2><span lang="es">En línea</span><span lang="en">Online</span></h2>
+      <ul class="en-dos">
+        <li><a href="https://github.com/BandiohGames" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></li>
+        <li><a href="https://linkedin.com/in/esteban-flores-pizarro" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Esteban Flores</h2>
+      <ul>
+        <li lang="es">Analista Programador titulado de INACAP, en Santiago de Chile.</li>
+        <li lang="en">Higher-level technical degree in programming from INACAP, based in Santiago, Chile.</li>
+        <li><a href="./#sobre"><span lang="es">Sobre mí</span><span lang="en">About me</span></a></li>
+        <li><a href="./#ia"><span lang="es">Cómo trabajo con IA</span><span lang="en">How I work with AI</span></a></li>
+      </ul>
+    </div>
+    <div class="base"><span>© 2026 Esteban Flores Pizarro, bandioh games</span>
+      <span class="ajustes"><button class="tubo" type="button" aria-pressed="true"><span lang="es">Filtro de tele: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">TV filter: <span class="si">on</span><span class="no" hidden>off</span></span></button>
+      <button class="animaciones" type="button" aria-pressed="true"><span lang="es">Animaciones: <span class="si">sí</span><span class="no" hidden>no</span></span><span lang="en">Animations: <span class="si">on</span><span class="no" hidden>off</span></span></button></span></div>
+</div></footer>
 <!--/comun:pie-->
-<div id="visor"><img decoding="async" alt=""></div>
+<div id="visor"><img alt=""></div>
 </body>
 </html>
