@@ -200,6 +200,7 @@
           partes.forEach(function (p, i) {
             if (i < 2 || p.portada || p.de < SUBE || !partes[i - 1].portada) return;
             orla = new Uint32Array(S * SUBE);   // sobre la portada se mezcla en cada cuadro: el video se mueve por debajo
+            if (p.e[0].classList.contains("friso")) { orla.fill(0xff0c0a12); return; }   // el rótulo es liso (--noche): la portada se funde con ese color
             for (var n = 0; n < SUBE; n++) {
               var abajo = filaDe(fondos[i] + ((n - SUBE) % PASO + PASO) % PASO * S);
               orla.set(abajo, n * S);

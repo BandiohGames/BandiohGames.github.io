@@ -21,8 +21,8 @@ PAGINAS = {
     'pixel.html': ('pixel', 'bandioh.pixelart@gmail.com'),
 }
 
-MENU = [('juegos', 'juegos', '<span lang="es">Juegos</span><span lang="en">Games</span>'),
-        ('web', 'web', 'Web'),
+MENU = [('web', 'web', 'Web'),
+        ('juegos', 'juegos', '<span lang="es">Juegos</span><span lang="en">Games</span>'),
         ('pixel', 'pixel', 'Pixel art'),
         ('contacto', '#contacto', '<span lang="es">Contacto</span><span lang="en">Contact</span>')]
 
@@ -70,8 +70,8 @@ REDES_DE = {
     'pixel': ['linkedin'],
 }
 TRABAJO, JUEGOS, PIXEL = 'esteban.flores.dio@gmail.com', 'bandioh.games@gmail.com', 'bandioh.pixelart@gmail.com'
-CVS = [('Videojuegos', 'cv/CV_Esteban_Flores_Videojuegos.pdf', 'Games', 'cv/CV_Esteban_Flores_Game_Developer.pdf'),
-       ('Web', 'cv/CV_Esteban_Flores_Web.pdf', 'Web', 'cv/CV_Esteban_Flores_Web_Developer.pdf'),
+CVS = [('Web', 'cv/CV_Esteban_Flores_Web.pdf', 'Web', 'cv/CV_Esteban_Flores_Web_Developer.pdf'),
+       ('Videojuegos', 'cv/CV_Esteban_Flores_Videojuegos.pdf', 'Games', 'cv/CV_Esteban_Flores_Game_Developer.pdf'),
        ('Datos y soporte TI', 'cv/CV_Esteban_Flores_Datos.pdf', 'Data and IT support', 'cv/CV_Esteban_Flores_Data_IT.pdf')]
 
 

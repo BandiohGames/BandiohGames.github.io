@@ -335,11 +335,31 @@ figcaption { margin-top: 18px; font-size: var(--t-chico); line-height: 1.5; colo
 
 /* EL INICIO va más apretado que las otras páginas: se recorre en siete pantallas */
 .en-inicio :is(.banda, .sala) { padding-block: calc(44px + var(--franja)) 44px; }
-.en-inicio .portada + * { padding-top: 44px; }
+.en-inicio .portada + * { padding-top: 0; }
+.en-inicio main > .portada + *::after { background: var(--noche); }   /* lo que sigue es el rótulo, liso: la portada se funde con ese color */
 .en-inicio .friso { padding: 28px 0; }
 .en-inicio .friso + .banda { padding-top: 24px; }
 .en-inicio .friso + .mitades > * { padding-top: 28px; }
-.en-inicio .vista-px img { width: 128px; height: 100%; min-width: 0; object-fit: none; object-position: 50% 100%; }   /* a su tamaño real: solo se recorta el aire */
+/* el pixel art del inicio: el elenco suelto sobre un mismo suelo, con el píxel de igual tamaño para todos (--k) */
+.en-inicio .p-pixel { padding-bottom: 0; }
+.escenario { --k: 6; display: flex; justify-content: center; align-items: flex-end; gap: 0 44px; margin-top: 12px; padding: 0 var(--margen); box-shadow: inset 0 -56px rgba(0, 0, 0, .34); }
+.figurante { display: grid; justify-items: center; margin: 0; }
+.figurante .spr { margin-bottom: calc(var(--flota) * var(--k) * 1px); }
+.figurante figcaption { display: grid; place-items: center; height: 56px; margin: 0; color: var(--tinta); font-size: var(--t-chico); font-weight: 640; line-height: 1.2; text-align: center; }
+:is(.figurante, .duelo) .spr { animation: cuadros var(--dura) steps(var(--n)) infinite; }
+.quieto :is(.figurante, .duelo) .spr { animation: none; }
+@keyframes cuadros { to { background-position-x: calc((var(--x) + var(--paso) * var(--n)) * var(--k) * -1px); } }
+/* el encargo: a la izquierda la original, a la derecha la suya */
+.vista.duelo { text-decoration: none; }
+.duelo { --k: 3; --atlas: url(img/pixel/tiras/encargo.png); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.duelo > span { display: grid; align-content: center; justify-items: center; gap: 12px; }
+.duelo > span > span { display: flex; justify-content: center; gap: 12px; }
+.duelo b { display: inline-block; font-size: var(--t-chico); font-weight: 640; line-height: 1.2; }
+.duelo .antes { background: #3b3a3e; color: #dcdad6; } .duelo .mia { background: #8a3318; color: #fff3e0; }
+/* dos obras enteras, sin recortar y a escala entera; el aire sobre la segunda es de su mismo color */
+.vista.obras { --k: 8; display: flex; justify-content: center; align-items: flex-end; background-color: #001d2a; }
+.obras img { flex: none; object-fit: fill; width: calc(48px * var(--k)); height: calc(32px * var(--k)); }
+.obras img + img { width: calc(24px * var(--k)); height: calc(24px * var(--k)); }
 .en-inicio .mitades > * { padding-block: calc(32px + var(--franja)) 36px; }
 .en-inicio .mitades .vista { aspect-ratio: 9 / 4; }
 .en-inicio .mitades h3 { margin: 18px 0 6px; }
@@ -942,3 +962,15 @@ html.lupa :is(main .figura, .recorrido) :is(img, video) { cursor: none; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 @media print { .vidrio { display: none; } }
 @media print { .pausa, .escena, .pie .base, .cab nav, .idioma { display: none; } }
+
+@media (min-width: 1001px) and (max-width: 1390px) { .escenario { --k: 5; gap: 0 30px; } .duelo { --k: 2; } .vista.obras { --k: 6; } }
+@media (max-width: 1000px) { .escenario { --k: 4; gap: 0 24px; } .duelo { --k: 2; } .duelo > span { gap: 4px; } .vista.obras { --k: 4; } }
+@media (max-width: 760px) {   /* celular: dos filas de tres; el guerrero y el Tue-Tue, arriba */
+  .escenario { --k: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 28px; padding: 0 8px; box-shadow: none; }
+  .en-inicio .mitades .obras { --k: 7; aspect-ratio: auto; height: calc(32px * var(--k) + 2 * var(--orilla, 5px)); background-color: #000b85; } .obras img + img { display: none; }   /* el castillo solo, más grande */
+  .figurante { align-content: end; } .f-guerrero, .f-tuetue, .f-chilote { order: -1; } .figurante figcaption { height: 44px; }
+}
+@media (max-width: 383px) { .en-inicio .mitades .obras { --k: 6; } }
+@media (min-width: 440px) and (max-width: 760px) { .en-inicio .mitades .obras { --k: 8; } }
+@media (min-width: 761px) and (max-width: 859px) { .yo { display: none; } }   /* en tablet el nombre no cabe junto al menú */
+@media (max-width: 343px) { .duelo .spr + .spr { display: none; } }
