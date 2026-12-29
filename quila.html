@@ -20,8 +20,8 @@
 <link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=897cf3d7">
-<script src="sitio.js?v=d781e8ad"></script>
+<link rel="stylesheet" href="sitio.css?v=c2853ae7">
+<script src="sitio.js?v=e3be91c4"></script>
 </head>
 <body class="de-caso">
 
@@ -55,9 +55,9 @@
 </div>
 <figure class="tapa-medio figura"><video class="sin-barra" src="img/web/quila_portada.mp4" poster="img/web/quila_portada.jpg" width="1600" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Recorrido por la página de inicio de Quila Surf Club" data-aria-label-en="A tour of Quila Surf Club’s home page"></video><figcaption><span lang="es">La página de inicio. El mar y las palmeras se mueven, y después baja por el rack de tablas a escala, la pizarra con el pronóstico, la escuela y el comprobante de reserva.</span><span lang="en">The home page. The sea and palm trees move, then it scrolls through the rack of boards to scale, the forecast board, the school and the booking receipt.</span></figcaption></figure>
 <dl class="datos">
-<div><dt><span lang="es">Tamaño</span><span lang="en">Size</span></dt><dd><span lang="es">Unas 17.000 líneas de TypeScript, con servidor y pruebas</span><span lang="en">About 17,000 lines of TypeScript, server and tests included</span></dd></div>
+<div><dt><span lang="es">Pruebas</span><span lang="en">Tests</span></dt><dd><span lang="es">56 automatizadas, con un PostgreSQL real</span><span lang="en">56 automated, with a real PostgreSQL</span></dd></div>
 <div><dt><span lang="es">Hecho con</span><span lang="en">Built with</span></dt><dd>React 19, TypeScript, Vite, Tailwind, Node, Express, PostgreSQL (Neon), Vitest, Playwright, Render</dd></div>
-<div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español, portugués e inglés, con unos 1.140 textos cada uno</span><span lang="en">Spanish, Portuguese and English, with about 1,140 strings each</span></dd></div>
+<div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd><span lang="es">Español, portugués e inglés</span><span lang="en">Spanish, Portuguese and English</span></dd></div>
 <div><dt><span lang="es">Para entrar a la demo</span><span lang="en">Demo sign-in</span></dt><dd><span lang="es">Panel: <code>dueno@quilasurf.demo</code>, clave <code>olas2026</code>. Mostrador: PIN <code>1234</code>. Si nadie la usó hace poco, el servidor gratuito tarda cerca de un minuto en despertar.</span><span lang="en">Dashboard: <code>dueno@quilasurf.demo</code>, password <code>olas2026</code>. Counter: PIN <code>1234</code>. If nobody has used it recently, the free server takes about a minute to wake up.</span></dd></div>
 </dl>
 
@@ -74,8 +74,8 @@
 <li><a href="#mostrador"><span lang="es">El mostrador</span><span lang="en">The counter</span></a></li>
 <li><a href="#panel"><span lang="es">El panel</span><span lang="en">The dashboard</span></a></li>
 <li><a href="#rendimiento"><span lang="es">Sin trabar</span><span lang="en">No stutter</span></a></li>
-<li><a href="#aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></a></li>
-<li><a href="#tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></a></li>
+<li><a href="#aprendizajes"><span lang="es">Tres pantallas</span><span lang="en">Three screens</span></a></li>
+<li><a href="#tecnico"><span lang="es">El código</span><span lang="en">The code</span></a></li>
 </ul></nav>
 <div class="hojas">
 <section class="hoja">
@@ -146,22 +146,15 @@
 </section>
 
 <section class="hoja">
-<h2 id="aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></h2>
-<p lang="es">Una misma tabla es una foto para el cliente, una fila del calendario para el dueño y un código QR para el trabajador. Diseñar para los tres me obligó a pensar cada dato de tres formas.</p>
-<p lang="en">The same board is a photo for the customer, a calendar row for the owner and a QR code for the staff. Designing for all three made me think about each piece of data in three ways.</p>
+<h2 id="aprendizajes"><span lang="es">Una tabla, tres pantallas</span><span lang="en">One board, three screens</span></h2>
+<p lang="es">Una misma tabla es una foto para el cliente, una fila del calendario para el dueño y un código QR para el trabajador. Antes de dibujar cada pantalla tuve que decidir cuál de las tres era.</p>
+<p lang="en">The same board is a photo for the customer, a calendar row for the owner and a QR code for the staff. Before drawing each screen I had to decide which of the three it was.</p>
 </section>
 
 <section class="hoja">
-<h2 id="tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></h2>
-<p lang="es">Las decisiones, el código y las medidas, por tema.</p>
-<p lang="en">The decisions, the code and the numbers, by topic.</p>
-<details class="mas">
-<summary><span lang="es">El servidor y la base de datos</span><span lang="en">The server and the database</span></summary>
-<p lang="es">La primera versión guardaba las reservas en el navegador de cada persona: si reservabas en tu celular, el dueño no se enteraba. Ahora hay una API en Node y Express con una base PostgreSQL, y los tres ven lo mismo desde sus propios equipos.</p>
-<p lang="en">The first version kept bookings in each person’s browser: if you booked on your phone, the owner never knew. Now there is a Node and Express API with a PostgreSQL database, and all three see the same thing from their own devices.</p>
-<h3><span lang="es">La base impide la reserva doble</span><span lang="en">The database prevents the double booking</span></h3>
-<p lang="es">Revisar primero si la tabla está libre y guardar después no alcanza: entre las dos cosas puede entrar otra persona. Por eso la regla vive en PostgreSQL y vale aunque dos pedidos lleguen juntos. El cupo de las clases se cuida igual.</p>
-<p lang="en">Checking that the board is free and then saving isn’t enough: someone else can get in between the two. That’s why the rule lives in PostgreSQL, and it holds even when two requests arrive together. Class capacity is protected the same way.</p>
+<h2 id="tecnico"><span lang="es">La regla vive en la base de datos</span><span lang="en">The rule lives in the database</span></h2>
+<p lang="es">La primera versión guardaba las reservas en el navegador de cada persona, y el dueño no se enteraba. Ahora hay una API en Node y Express con PostgreSQL. Revisar si la tabla está libre y guardar después no alcanza, porque entre las dos cosas puede entrar otra persona. Esta regla vale aunque dos pedidos lleguen juntos.</p>
+<p lang="en">The first version kept bookings in each person’s browser, and the owner never knew. Now there is a Node and Express API with PostgreSQL. Checking that the board is free and then saving isn’t enough, because someone else can get in between the two. This rule holds even when two requests arrive together.</p>
 <figure class="codigo">
 <div class="codigo-barra"><b>001_inicial.sql</b><span lang="es">PostgreSQL, la regla de los arriendos</span><span lang="en">PostgreSQL, the rental rule</span></div>
 <pre tabindex="0"><code><span class="c">-- La misma tabla física no puede tener dos arriendos vigentes con días en común.</span>
@@ -170,25 +163,17 @@
   daterange(fecha_inicio, fecha_fin, <span class="s">'[]'</span>) <span class="k">WITH</span> &amp;&amp;
 ) <span class="k">WHERE</span> (tipo = <span class="s">'arriendo'</span> <span class="k">AND</span> estado <span class="k">IN</span> (<span class="s">'PENDIENTE'</span>, <span class="s">'CONFIRMADA'</span>, <span class="s">'ACTIVA'</span>))</code></pre>
 </figure>
-<h3><span lang="es">El servidor no le cree al navegador</span><span lang="en">The server doesn’t trust the browser</span></h3>
+<details class="mas">
+<summary><span lang="es">El servidor no le cree al navegador</span><span lang="en">The server doesn’t trust the browser</span></summary>
 <p lang="es">El precio lo calcula el servidor, aunque el navegador mande otro. Un carrito se reserva entero o no se reserva, y un doble clic no crea dos reservas.</p>
 <p lang="en">The server works out the price, even if the browser sends a different one. A cart is booked whole or not at all, and a double click doesn’t create two bookings.</p>
-<h3><span lang="es">Cada quien ve lo suyo</span><span lang="en">Everyone sees only their part</span></h3>
-<p lang="es">El trabajador ve los arriendos sin montos ni correos, y solo entrega y recibe. La clave y el PIN se guardan como hash (scrypt), nunca en texto, y la sesión va en una cookie que el código de la página no puede leer.</p>
-<p lang="en">Staff see rentals without amounts or emails, and can only hand out and take back. The password and PIN are stored as scrypt hashes, never as text, and the session travels in a cookie the page’s code can’t read.</p>
-<h3><span lang="es">Una demo abierta, sin datos expuestos</span><span lang="en">An open demo with no exposed data</span></h3>
-<p lang="es">Cualquiera puede entrar al panel, porque el acceso está a la vista. Por eso el correo y el teléfono se guardan ya tapados, y lo que reserva un visitante se borra a las 24 horas.</p>
-<p lang="en">Anyone can open the dashboard, because the sign-in is public. So emails and phone numbers are masked before they’re saved, and whatever a visitor books is deleted after 24 hours.</p>
+<p lang="es">El trabajador ve los arriendos sin montos ni correos. La clave y el PIN se guardan como hash (scrypt), nunca en texto, y la sesión va en una cookie que el código de la página no puede leer. Como el acceso al panel está a la vista, los correos y teléfonos se guardan ya tapados.</p>
+<p lang="en">Staff see rentals without amounts or emails. The password and PIN are stored as scrypt hashes, never as text, and the session travels in a cookie the page’s code can’t read. Since the dashboard sign-in is public, emails and phone numbers are masked before they’re saved.</p>
 </details>
 <details class="mas">
-<summary><span lang="es">El objetivo y las decisiones técnicas</span><span lang="en">The goal and the technical decisions</span></summary>
-<p lang="es">Mi familia evalúa abrir una escuela de surf con arriendo de tablas en Brasil. Antes de invertir, quería que pudieran ver cómo funcionaría el negocio por dentro: qué ve el cliente al reservar, qué controla el dueño y cómo entrega las tablas el trabajador. Por eso tenía que estar en portugués para el público local, en español para nosotros y en inglés para los turistas, con reales, pesos o dólares y medidas en centímetros o en pies.</p>
-<p lang="en">My family is considering opening a surf school with board rentals in Brazil. Before investing, I wanted them to see how the business would work from the inside: what customers see when booking, what the owner keeps track of and how staff hand out the boards. So it had to be in Portuguese for locals, Spanish for us and English for tourists, with reais, pesos or dollars and sizes in centimeters or feet.</p>
-<div class="antes-despues">
-  <h3 class="titulo-cambio"><span lang="es">Tu estatura, una sola vez para todo el sitio</span><span lang="en">Your height, once for the whole site</span></h3>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Elegir tabla depende de tu estatura, y aparece en la portada, el catálogo, cada ficha y la pizarra. Pedirla en cada lugar, o que cada parte guarde su propia copia, terminaría con números distintos en la misma pantalla.</span><span lang="en">Choosing a board depends on your height, and it appears on the home page, the catalog, each board page and the forecast board. Asking for it everywhere, or letting each part keep its own copy, would end up showing different numbers on the same screen.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Un solo dato compartido con <code>useSyncExternalStore</code>: al moverlo en cualquier parte, todas las tablas se vuelven a comparar contigo («+28 cm, más alta que tú»). Por dentro todo se guarda en centímetros y kilos; cm o pies es solo cómo se muestra.</span><span lang="en">A single shared value with <code>useSyncExternalStore</code>: change it anywhere and every board is compared with you again (“+28 cm, taller than you”). Internally everything is stored in centimeters and kilos; cm or feet is only how it’s displayed.</span></div>
-</div>
+<summary><span lang="es">Tu estatura, guardada una sola vez</span><span lang="en">Your height, stored only once</span></summary>
+<p lang="es">Aparece en la portada, el catálogo, cada ficha y la pizarra. Si cada parte guardara su copia, terminaría con números distintos en la misma pantalla. Es un solo dato compartido, siempre en centímetros: los pies son solo cómo se muestra.</p>
+<p lang="en">It shows up on the home page, the catalog, every board and the forecast. If each part kept its own copy, one screen would end up with different numbers. It’s a single shared value, always in centimeters: feet are only how it’s displayed.</p>
 <figure class="codigo">
   <div class="codigo-barra"><b>estatura.ts</b><span lang="es">TypeScript, un dato compartido por todo el sitio</span><span lang="en">TypeScript, one value shared across the site</span></div>
   <pre><code><span class="k">let</span> actual = leer();                 <span class="c">// lo guardado en el navegador, o 170 cm</span>
@@ -206,16 +191,11 @@
   <figcaption lang="es">Cualquier componente lee la estatura con <code>useEstatura()</code> y la cambia con <code>fijarEstatura()</code>. No hace falta pasarla de padre a hijo ni un contexto: el rack, el catálogo y el afiche de la pizarra se actualizan juntos.</figcaption>
   <figcaption lang="en">Any component reads the height with <code>useEstatura()</code> and changes it with <code>fijarEstatura()</code>. No prop drilling and no context needed: the rack, the catalog and the forecast board poster update together.</figcaption>
 </figure>
-<div class="antes-despues">
-  <h3 class="titulo-cambio"><span lang="es">Tres idiomas y tres monedas desde el primer día</span><span lang="en">Three languages and three currencies from day one</span></h3>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Traducir al final obliga a revisar cada pantalla, y los textos en portugués o inglés suelen ser más largos: botones que se cortan y tarjetas que cambian de alto.</span><span lang="en">Translating at the end means going back over every screen, and Portuguese or English texts are often longer: buttons get cut off and cards change height.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Cada texto pasa por <code>t()</code> con el español como clave y diccionarios de portugués e inglés (unos 1.140 textos cada uno). Los precios viven en reales y se convierten al mostrarlos, con montos cortos según el país («R$ 78,3 mil», «US$ 14.7K»). Donde un texto cambia de largo, el espacio se reserva para su versión más larga y nada salta al cambiar de idioma o de nivel.</span><span lang="en">Every string goes through <code>t()</code> with Spanish as the key and Portuguese and English dictionaries (about 1,140 strings each). Prices live in reais and are converted for display, with short amounts by country (“R$ 78,3 mil”, “US$ 14.7K”). Where a text changes length, space is reserved for its longest version, so nothing jumps when switching language or level.</span></div>
-</div>
-<div class="antes-despues">
-  <h3 class="titulo-cambio"><span lang="es">Un mostrador que funciona con lo que haya</span><span lang="en">A counter that works with whatever is at hand</span></h3>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">El trabajador entrega y recibe tablas en la playa, con un celular cualquiera. La cámara puede no tener permiso, la etiqueta puede estar mojada o rayada, y el lector de QR pesa.</span><span lang="en">Staff hand out and take back boards on the beach, with any phone. The camera may not have permission, the label may be wet or scratched, and the QR reader is heavy.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Tres caminos para la misma tabla: escanear con la cámara, sacarle una foto a la etiqueta o escribir el código. El lector se descarga solo al abrir el mostrador (importación dinámica), así no pesa para los clientes. Y el código escrito se normaliza: «sb 244 a» y «SB-244-A» llevan a la misma tabla.</span><span lang="en">Three ways to the same board: scan with the camera, take a photo of the label or type the code. The reader is only downloaded when the counter opens (dynamic import), so it adds no weight for customers. And typed codes are normalized: “sb 244 a” and “SB-244-A” lead to the same board.</span></div>
-</div>
+</details>
+<details class="mas">
+<summary><span lang="es">«sb 244 a» y «SB-244-A» son la misma tabla</span><span lang="en">“sb 244 a” and “SB-244-A” are the same board</span></summary>
+<p lang="es">En la playa la cámara puede no tener permiso y la etiqueta puede estar mojada. Por eso el código también se escribe, de cualquier forma. El lector de QR se descarga solo al abrir el mostrador, así no pesa para los clientes.</p>
+<p lang="en">On the beach the camera may lack permission and the label may be wet. So the code can also be typed, any which way. The QR reader downloads only when the counter opens, so customers don’t pay for it.</p>
 <div class="capturas-dos">
   <figure class="captura">
     <div class="navegador"><img class="sin-barra" decoding="async" src="img/web/quila_d_etiquetas.webp" alt="Etiquetas QR imprimibles, una por tabla, con su código de inventario" data-alt-en="Printable QR labels, one per board, with its inventory code" width="1920" height="1080" loading="lazy"></div>
@@ -240,29 +220,14 @@
 </figure>
 </details>
 <details class="mas">
-<summary><span lang="es">Los tres problemas de rendimiento</span><span lang="en">The three performance problems</span></summary>
-<p lang="es">La portada tiene mar, palmeras y sombras que se mueven. Lo probé con un stream de Twitch abierto en otra ventana, como lo usaría cualquiera, y así aparecieron tres problemas.</p>
-<p lang="en">The home page has a moving sea, palm trees and shadows. I tested it with a Twitch stream open in another window, the way anyone would use it, and that’s how three problems showed up.</p>
-<div class="antes-despues">
-  <h3 class="titulo-cambio"><span lang="es">Las animaciones trababan otro video</span><span lang="en">The animations made another video stutter</span></h3>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Las capas de la portada animadas con CSS seguían dibujándose aunque estuvieras mirando otra ventana, y el stream se cortaba.</span><span lang="en">The home page layers animated with CSS kept drawing even while you were looking at another window, and the stream stuttered.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Un solo ciclo en JavaScript que se congela si la ventana pierde el foco, si la pestaña se oculta o si la portada sale de vista. Medido: de unos 300 cuadros dibujados en 5 segundos mirando otra ventana a 0.</span><span lang="en">A single JavaScript loop that freezes when the window loses focus, the tab is hidden or the home page scrolls out of view. Measured: from about 300 frames drawn in 5 seconds while looking at another window down to 0.</span></div>
-</div>
-<div class="antes-despues">
-  <h3 class="titulo-cambio"><span lang="es">La pizarra perdía fluidez al bajar</span><span lang="en">The forecast board lost smoothness when scrolling</span></h3>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">Al pasar por la pizarra el scroll se ponía pesado, pero el código iba a 60 cuadros por segundo. La causa eran dos sombras de palmera que se mecen encima con <code>mix-blend-mode: multiply</code>: la tarjeta gráfica tenía que volver a mezclarlas con todo lo de abajo en cada cuadro.</span><span lang="en">Scrolling past the forecast board felt heavy, yet the code ran at 60 frames per second. The cause was two swaying palm shadows on top with <code>mix-blend-mode: multiply</code>: the graphics card had to re-blend them with everything underneath on every frame.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">Multiplicar por un gris da lo mismo que pintar negro semitransparente encima, así que convertí las sombras a negro con la transparencia equivalente y quité la fusión. Comparadas con las de antes, cambian 1 o 2 niveles de color de 255: a la vista son iguales, y la tarjeta gráfica ya no tiene que remezclar nada.</span><span lang="en">Multiplying by a gray gives the same result as painting semi-transparent black on top, so I converted the shadows to black with the equivalent transparency and removed the blending. Compared with the old ones they differ by 1 or 2 color levels out of 255: they look the same, and the graphics card no longer has to re-blend anything.</span></div>
-</div>
-<div class="antes-despues">
-  <h3 class="titulo-cambio"><span lang="es">La ola se veía pixelada en el celular</span><span lang="en">The wave looked pixelated on phones</span></h3>
-  <div><h4><span lang="es">El problema</span><span lang="en">The problem</span></h4><span lang="es">La ola del surfista se dibuja en un lienzo a menor resolución para que la animación sea liviana, pero el cálculo usaba los puntos de la pantalla y no sus píxeles reales. En un celular, con 2 a 3 píxeles por punto, el lienzo quedaba de 332 px y se estiraba casi tres veces.</span><span lang="en">The surfer’s wave is drawn on a reduced-resolution canvas to keep the animation light, but the calculation used screen points instead of real pixels. On a phone, with 2 to 3 pixels per point, the canvas ended up 332 px wide and was stretched almost three times.</span></div>
-  <div><h4><span lang="es">La solución</span><span lang="en">The solution</span></h4><span lang="es">El lienzo usa el 85 % de los píxeles reales (<code>devicePixelRatio</code>), con el mismo tope de 1400 px de ancho que ya tenía. En el celular pasó de 332 a 912 px y se ve nítido; en el computador no cambió nada.</span><span lang="en">The canvas now uses 85% of the real pixels (<code>devicePixelRatio</code>), with the same 1400 px width cap it already had. On phones it went from 332 to 912 px and looks sharp; on desktop nothing changed.</span></div>
-</div>
+<summary><span lang="es">Iba a 60 cuadros y se sentía pesada</span><span lang="en">It ran at 60 frames and felt heavy</span></summary>
+<p lang="es">Al pasar por la pizarra, el código iba a 60 cuadros por segundo y el scroll igual se trababa. Eran dos sombras de palmera con <code>mix-blend-mode</code>: la tarjeta gráfica las volvía a mezclar con todo lo de abajo en cada cuadro. Las cambié por negro con la transparencia equivalente. Difieren 1 o 2 niveles de color de 255, y dejó de pesar.</p>
+<p lang="en">Scrolling past the forecast board, the code ran at 60 frames per second and still stuttered. It was two palm shadows with <code>mix-blend-mode</code>: the graphics card re-blended them with everything underneath on every frame. I swapped them for black with the equivalent transparency. They differ by 1 or 2 color levels out of 255, and the drag was gone.</p>
 </details>
 <details class="mas">
-<summary><span lang="es">Cómo lo revisé</span><span lang="en">How I tested it</span></summary>
-<p lang="es">56 pruebas automatizadas, con un PostgreSQL real: 52 de reglas, permisos y textos, y 4 que usan la app en Chrome, desde la reserva en un celular hasta la entrega en el mostrador.</p>
-<p lang="en">56 automated tests, with a real PostgreSQL: 52 for rules, permissions and translations, and 4 that use the app in Chrome, from booking on a phone to handing out the board at the counter.</p>
+<summary><span lang="es">Las 56 pruebas</span><span lang="en">The 56 tests</span></summary>
+<p lang="es">Usan un PostgreSQL real: 52 revisan reglas, permisos y textos, y 4 usan la app en Chrome, desde la reserva en un celular hasta la entrega en el mostrador.</p>
+<p lang="en">They use a real PostgreSQL: 52 check rules, permissions and translations, and 4 use the app in Chrome, from booking on a phone to handing out the board at the counter.</p>
 <figure class="codigo">
 <div class="codigo-barra"><b>reservas.test.ts</b><span lang="es">TypeScript, 20 pedidos a la vez (abreviado)</span><span lang="en">TypeScript, 20 requests at once (shortened)</span></div>
 <pre tabindex="0"><code>it(<span class="s">'20 personas piden la misma tabla a la vez: gana una sola'</span>, async () =&gt; {
@@ -272,33 +237,6 @@
   expect(r.filter((x) =&gt; x.estado === <span class="n">409</span>)).toHaveLength(<span class="n">19</span>);
 });</code></pre>
 </figure>
-<ul lang="es">
-  <li><b>Capturas automáticas</b> con Playwright en Edge, en celulares de 360, 390 y 412 px y en escritorio: nada se sale de la pantalla y ningún botón queda bajo 24 px.</li>
-  <li><b>Los cuatro temas de luz</b> (día, atardecer, noche y neón), con el contraste del texto medido. Así encontré un control que en neón quedaba claro sobre papel crema.</li>
-  <li><b>Los tres idiomas</b>, midiendo que los textos más largos no rompan tarjetas ni botones.</li>
-  <li><b>El video de la portada</b> se grabó con un reloj controlado: cada cuadro avanza justo 1/60 de segundo en las animaciones, aunque la captura tarde más, para que se vea fluido.</li>
-</ul>
-<ul lang="en">
-  <li><b>Automated screenshots</b> with Playwright on Edge, on phones of 360, 390 and 412 px and on desktop: nothing overflows the screen and no button is under 24 px.</li>
-  <li><b>All four light themes</b> (day, sunset, night and neon), with text contrast measured. That’s how I found a control that was light-on-cream in neon.</li>
-  <li><b>All three languages</b>, checking that the longest texts don’t break cards or buttons.</li>
-  <li><b>The video at the top</b> was recorded with a controlled clock: each frame advances the animations exactly 1/60 of a second, even if the capture takes longer, so it plays smoothly.</li>
-</ul>
-</details>
-<details class="mas">
-<summary><span lang="es">Otros aprendizajes</span><span lang="en">Other lessons</span></summary>
-<ul lang="es">
-  <li>Diseñar para tres usuarios distintos (cliente, dueño y trabajador) obliga a pensar el mismo dato de tres formas: una tabla es una foto para el cliente, una fila en la carta Gantt para el dueño y un código QR para el trabajador.</li>
-  <li>Los idiomas y las monedas cuestan poco al principio y mucho al final.</li>
-  <li>Que el código vaya a 60 cuadros por segundo no significa que la página sea fluida: parte del trabajo lo hace la tarjeta gráfica, y hay que medirlo por separado.</li>
-  <li>Probar como lo usaría la gente, con otras cosas abiertas y en un celular real, mostró problemas que no aparecían en el computador de desarrollo.</li>
-</ul>
-<ul lang="en">
-  <li>Designing for three different users (customer, owner and staff) means thinking about the same data three ways: a board is a photo for the customer, a row in the Gantt chart for the owner and a QR code for staff.</li>
-  <li>Languages and currencies are cheap at the start and expensive at the end.</li>
-  <li>Code running at 60 frames per second doesn’t mean the page is smooth: part of the work is done by the graphics card, and that needs to be measured separately.</li>
-  <li>Testing the way people would use it, with other things open and on a real phone, revealed problems that didn’t show up on the development computer.</li>
-</ul>
 </details>
 <p class="nota" lang="es">Capturas y videos de la demo. Los clientes, las reservas de ejemplo y las cifras del panel son inventados: el negocio todavía no existe. El código es público en GitHub.</p>
 <p class="nota" lang="en">Screenshots and videos from the demo. The customers, sample bookings and dashboard figures are made up: the business doesn’t exist yet. The code is public on GitHub.</p>

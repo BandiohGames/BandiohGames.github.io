@@ -20,8 +20,8 @@
 <link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=897cf3d7">
-<script src="sitio.js?v=d781e8ad"></script>
+<link rel="stylesheet" href="sitio.css?v=c2853ae7">
+<script src="sitio.js?v=e3be91c4"></script>
 </head>
 <body>
 
@@ -63,20 +63,12 @@
 </div>
 <div class="duo cuerpo">
 <div class="txt">
-<p class="guia" lang="es">Te dice qué toca hoy, con cuánto peso y si de verdad estás avanzando. La hice para mis propios entrenamientos.</p>
-<p class="guia" lang="en">It tells you what’s on for today, how much weight to use and whether you’re really progressing. I built it for my own workouts.</p>
-<ul lang="es">
-  <li>Sube repeticiones o peso según el tipo de ejercicio y cómo te fue la vez anterior.</li>
-  <li>La migré de Apps Script y planillas a React, Node y PostgreSQL con mis datos reales. Ya migrada, guardar una serie tardaba 0,84 segundos por la distancia a la base de datos; junté las consultas y bajó a 0,18.</li>
-  <li>Un coach con IA puede cambiar la rutina, pero solo con las funciones que ya usa la app. Hay 40 pruebas automáticas.</li>
-</ul>
-<ul lang="en">
-  <li>It raises reps or weight depending on the exercise type and how your last session went.</li>
-  <li>I migrated it from Apps Script and spreadsheets to React, Node and PostgreSQL with my real data. Once migrated, saving a set took 0.84 seconds because of the distance to the database; I combined the queries and it dropped to 0.18.</li>
-  <li>An AI coach can change the routine, but only through functions the app already uses. There are 40 automated tests.</li>
-</ul>
+<p class="guia" lang="es">Te dice qué toca hoy, con cuánto peso y si estás avanzando. La hice para mis propios entrenamientos.</p>
+<p class="guia" lang="en">It tells you what’s on for today, how much weight to use and whether you’re progressing. I built it for my own workouts.</p>
+<p lang="es">Partió en una planilla de Google y la migré a React, Node y PostgreSQL con mis datos reales. También tiene un coach con IA: si le cuentas que te torciste un tobillo, cambia los ejercicios que lo cargan.</p>
+<p lang="en">It started on a Google spreadsheet and I migrated it to React, Node and PostgreSQL with my real data. It also has an AI coach: tell it you twisted an ankle and it swaps the exercises that load it.</p>
 </div>
-<div class="lado"><div class="acciones"><a class="boton" href="https://fittracker-9y5d.onrender.com" target="_blank" rel="noopener"><span lang="es">Probar la demo</span><span lang="en">Try the demo</span></a><a href="fittracker"><span lang="es">Cómo lo hice</span><span lang="en">How I built it</span></a></div>
+<div class="lado"><div class="acciones"><a class="boton" href="https://fittracker-9y5d.onrender.com" target="_blank" rel="noopener"><span lang="es">Probar la demo</span><span lang="en">Try the demo</span></a><a href="fittracker"><span lang="es">El coach y la migración</span><span lang="en">The coach and the migration</span></a></div>
 <p class="nota" lang="es">Capturas de la app real con datos de ejemplo. El código completo es privado; el núcleo es <a href="https://github.com/BandiohGames/fittracker-nucleo" target="_blank" rel="noopener">público en GitHub</a>.</p>
 <p class="nota" lang="en">Screenshots of the real app with sample data. The full code is private; its core is <a href="https://github.com/BandiohGames/fittracker-nucleo" target="_blank" rel="noopener">public on GitHub</a>.</p></div>
 </div>
@@ -94,18 +86,10 @@
 <div class="txt">
 <p class="guia" lang="es">Mi familia evalúa abrir una escuela de surf en Brasil, y este sitio muestra cómo funcionaría antes de invertir.</p>
 <p class="guia" lang="en">My family is considering opening a surf school in Brazil, and this site shows how it would work before investing.</p>
-<ul lang="es">
-  <li><b>El cliente</b> compara cada tabla con su estatura, ve el pronóstico real de olas y reserva. Si dos piden la misma tabla a la vez, se la queda una sola persona.</li>
-  <li><b>El dueño</b> tiene un panel con ingresos, agenda, arriendos e inventario con etiquetas QR.</li>
-  <li><b>El trabajador</b> entrega y recibe las tablas escaneando el QR con su celular.</li>
-</ul>
-<ul lang="en">
-  <li><b>Customers</b> compare each board with their height, check a real surf forecast and book. If two ask for the same board at once, only one gets it.</li>
-  <li><b>The owner</b> gets a dashboard with revenue, schedule, rentals and an inventory with QR labels.</li>
-  <li><b>Staff</b> hand out and take back boards by scanning the QR code with their phone.</li>
-</ul>
+<p lang="es">El cliente reserva, el dueño ve la agenda y los ingresos, y el trabajador entrega las tablas escaneando un QR con su celular. Si dos personas piden la misma tabla a la vez, se la queda una sola.</p>
+<p lang="en">Customers book, the owner sees the schedule and the revenue, and staff hand out boards by scanning a QR code with their phone. If two people ask for the same board at once, only one gets it.</p>
 </div>
-<div class="lado"><div class="acciones"><a class="boton" href="https://quila-surf.onrender.com" target="_blank" rel="noopener"><span lang="es">Ver la demo</span><span lang="en">See the demo</span></a><a href="quila"><span lang="es">Cómo lo hice</span><span lang="en">How I built it</span></a></div>
+<div class="lado"><div class="acciones"><a class="boton" href="https://quila-surf.onrender.com" target="_blank" rel="noopener"><span lang="es">Ver la demo</span><span lang="en">See the demo</span></a><a href="quila"><span lang="es">Cómo evita la reserva doble</span><span lang="en">How it prevents double booking</span></a></div>
 <p class="nota" lang="es">Para entrar al panel del dueño: <code>dueno@quilasurf.demo</code> y clave <code>olas2026</code>. Mostrador: PIN <code>1234</code>. Los datos de ejemplo son inventados; lo que reserves sí queda guardado, por 24 horas. El código es <a href="https://github.com/BandiohGames/marea-negra" target="_blank" rel="noopener">público en GitHub</a>.</p>
 <p class="nota" lang="en">To open the owner’s dashboard: <code>dueno@quilasurf.demo</code>, password <code>olas2026</code>. Counter: PIN <code>1234</code>. The sample data is made up; what you book is really saved, for 24 hours. The code is <a href="https://github.com/BandiohGames/marea-negra" target="_blank" rel="noopener">public on GitHub</a>.</p></div>
 </div>
@@ -122,27 +106,24 @@
 <div class="txt">
 <p class="guia" lang="es">Cada equipo de HubLab se reúne todas las semanas. Este módulo reemplazó las notas sueltas por un solo lugar donde queda quién vino, qué avanzó y qué se acordó.</p>
 <p class="guia" lang="en">Every HubLab team meets weekly. This module replaced scattered notes with a single place that keeps who came, what moved forward and what was agreed.</p>
-<ul lang="es">
-  <li>Unas 13.000 líneas y 56 funciones de servidor, con acceso por RUT contra la base de RRHH.</li>
-  <li>Un tablero de temas que se arrastra y un historial con filtros por equipo, autor, estado y fecha.</li>
-  <li>También lideré Data Control, el equipo que coordinaba las reuniones y el traspaso a los líderes siguientes.</li>
-</ul>
-<ul lang="en">
-  <li>About 13,000 lines and 56 server functions, with sign-in checked against the HR database.</li>
-  <li>A drag-and-drop topic board and a history you can filter by team, author, status and date.</li>
-  <li>I also led Data Control, the team that coordinated the meetings and the handover to the next leaders.</li>
-</ul>
+<p lang="es">Cada tema es una tarjeta que se arrastra y sigue viva de una semana a la otra. Además lideré Data Control, el equipo que coordinaba las reuniones y el traspaso a los líderes siguientes.</p>
+<p lang="en">Each topic is a card you drag, and it lives on from one week to the next. I also led Data Control, the team that coordinated the meetings and the handover to the next leaders.</p>
 </div>
-<div class="lado"><div class="acciones"><a class="boton" href="hublab"><span lang="es">Cómo lo hice</span><span lang="en">How I built it</span></a></div></div>
+<div class="lado"><div class="acciones"><a class="boton" href="hublab"><span lang="es">Del formulario al tablero</span><span lang="en">From form to board</span></a></div></div>
 </div>
 </div></section>
 
-<section class="sala" id="portafolio"><div class="ancho duo">
-<h2><span lang="es">Este portafolio</span><span lang="en">This portfolio</span></h2>
+<section class="banda proyecto" id="portafolio"><div class="ancho">
+<div class="titulo-fila"><h2><span lang="es">Este portafolio</span><span lang="en">This portfolio</span></h2><p class="tenue"><span lang="es">Noviembre de 2026, rediseñado en diciembre. HTML, CSS y JavaScript sin frameworks.</span><span lang="en">November 2026, redesigned in December. HTML, CSS and JavaScript with no frameworks.</span></p></div>
+<figure class="captura"><div class="navegador"><video poster="img/web/sitio_inicio.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="El inicio de arriba abajo: el hotel, las aplicaciones, los juegos, el pixel art, la experiencia, el trabajo con IA y el mapache que gira" data-aria-label-en="The home page from top to bottom: the hotel, the apps, the games, the pixel art, the experience, working with AI and the spinning raccoon"><source src="img/web/sitio_inicio_chico.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/web/sitio_inicio.mp4" type="video/mp4"></video></div></figure>
+<div class="duo cuerpo">
 <div class="txt">
-<p lang="es">El sitio también es un proyecto: HTML, CSS y JavaScript sin frameworks, en GitHub Pages. Está armado como el catálogo de decoración de mi juego, con sus mismos empapelados, y el mapache de «Sobre mí» lo dibuja un código propio, sin librerías.</p>
-<p lang="en">The site is a project too: HTML, CSS and JavaScript with no frameworks, on GitHub Pages. It’s laid out like my game’s decoration catalog, with the same wallpapers, and the raccoon in About me is drawn by my own code, with no libraries.</p>
-<div class="acciones"><a href="portafolio"><span lang="es">Cómo lo hice</span><span lang="en">How I built it</span></a></div>
+<p class="guia" lang="es">El sitio también es un proyecto. Está armado como el catálogo de decoración de mi juego, con sus mismos empapelados.</p>
+<p class="guia" lang="en">The site is a project too. It’s laid out like my game’s decoration catalog, with the same wallpapers.</p>
+<p lang="es">El mapache de «Sobre mí» lo dibuja un código propio, sin librerías. Está publicado en GitHub Pages.</p>
+<p lang="en">The raccoon in About me is drawn by my own code, with no libraries. It’s hosted on GitHub Pages.</p>
+</div>
+<div class="lado"><div class="acciones"><a class="boton" href="portafolio"><span lang="es">El filtro y el mapache</span><span lang="en">The filter and the raccoon</span></a></div></div>
 </div>
 </div></section>
 

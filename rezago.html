@@ -20,8 +20,8 @@
 <link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=897cf3d7">
-<script src="sitio.js?v=d781e8ad"></script>
+<link rel="stylesheet" href="sitio.css?v=c2853ae7">
+<script src="sitio.js?v=e3be91c4"></script>
 </head>
 <body class="de-caso">
 
@@ -72,8 +72,8 @@
 <li><a href="#luz-uv"><span lang="es">La luz UV</span><span lang="en">The UV light</span></a></li>
 <li><a href="#telefono"><span lang="es">El teléfono</span><span lang="en">The phone</span></a></li>
 <li><a href="#lanzamiento"><span lang="es">Lanzamiento</span><span lang="en">Launch</span></a></li>
-<li><a href="#aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></a></li>
-<li><a href="#tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></a></li>
+<li><a href="#aprendizajes"><span lang="es">El ritmo</span><span lang="en">Pacing</span></a></li>
+<li><a href="#tecnico"><span lang="es">Cuándo vale un hilo</span><span lang="en">When a thread counts</span></a></li>
 </ul></nav>
 <div class="hojas">
 <section class="hoja">
@@ -128,13 +128,13 @@
 </section>
 
 <section class="hoja">
-<h2 id="aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></h2>
-<p lang="es">Los problemas de ritmo solo aparecen al final, así que hay que jugar la partida completa. Guardar los textos como datos desde el primer día ahorra semanas al traducir y corregir. Y con IA, mi trabajo pasa a ser decidir y revisar: escribir buenas reglas de diseño y probar cada cambio jugando.</p>
-<p lang="en">Pacing problems only show up at the end, so you have to play the whole game. Storing text as data from day one saves weeks when translating and fixing. And with AI, my job becomes deciding and reviewing: writing clear design rules and testing every change by playing.</p>
+<h2 id="aprendizajes"><span lang="es">El ritmo solo se nota jugando entero</span><span lang="en">Pacing only shows when you play it all</span></h2>
+<p lang="es">Por partes todo parecía andar bien: los problemas de ritmo solo aparecen en la partida completa. Y guardar los textos como datos desde el primer día ahorra semanas al traducir y corregir.</p>
+<p lang="en">In pieces everything seemed fine: pacing problems only show up in a full playthrough. And storing text as data from day one saves weeks when translating and fixing.</p>
 </section>
 
 <section class="hoja">
-<h2 id="tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></h2>
+<h2 id="tecnico"><span lang="es">Cuándo vale un hilo</span><span lang="en">When a thread counts</span></h2>
 <p lang="es">Esta función decide si un hilo rojo vale. Tiene que unir algo encontrado en la carta con una casa correcta, o dos pistas de esa misma carta. No sabe nada de pantallas, así que se prueba sin abrir el juego.</p>
 <p lang="en">This function decides whether a red thread counts. It has to link something found in the letter to a correct house, or two clues from that same letter. It knows nothing about screens, so it’s tested without opening the game.</p>
 <figure class="codigo">
@@ -157,7 +157,7 @@
     <span class="k">return</span> <span class="k">false</span></code></pre>
 </figure>
 <details class="mas">
-<summary><span lang="es">Ver el detalle técnico</span><span lang="en">See the technical details</span></summary>
+<summary><span lang="es">Los textos, los objetos y el código de la lupa</span><span lang="en">The text, the objects and the magnifier’s code</span></summary>
 <h3><span lang="es">Los textos</span><span lang="en">The text</span></h3>
 <p lang="es">Las cartas, las noches y el barrio están en archivos de datos. Eso permitió traducir el juego a 8 idiomas. Además, un script de Python avisa si una pista no tiene origen en el mapa o la libreta.</p>
 <p lang="en">Letters, nights and the neighborhood live in data files. That made it possible to translate the game into 8 languages. A Python script also warns me when a clue has no source on the map or in the notebook.</p>

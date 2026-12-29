@@ -113,13 +113,26 @@ def poner(html, nombre, bloque):
 import hashlib
 
 
+def huella(archivo):
+    return '%s?v=%s' % (archivo, hashlib.md5(open(os.path.join(RAIZ, archivo), 'rb').read()).hexdigest()[:8])
+
+
+def tiras(texto):
+    """Las hojas de sprites llevan huella: si una cambia de medidas y el navegador guarda la vieja, los dibujos salen cortados."""
+    return re.sub(r'(img/pixel/tiras/\w+\.png)(?:\?v=[0-9a-f]+)?', lambda m: huella(m.group(1)), texto)
+
+
 def versionar(html):
     def marca(m):
-        archivo = m.group(2)
-        v = hashlib.md5(open(os.path.join(RAIZ, archivo), 'rb').read()).hexdigest()[:8]
-        return '%s="%s?v=%s"' % (m.group(1), archivo, v)
+        return '%s="%s"' % (m.group(1), huella(m.group(2)))
+    html = tiras(html)
     return re.sub(r'(href|src)="(sitio\.css|sitio\.js)(?:\?v=[0-9a-f]+)?"', marca, html)
 
+
+hoja = os.path.join(RAIZ, 'sitio.css')   # antes que las páginas, que llevan la huella de esta hoja
+css = io.open(hoja, encoding='utf-8').read()
+if tiras(css) != css:
+    io.open(hoja, 'w', encoding='utf-8', newline='\n').write(tiras(css))
 
 for pagina, (activa, correo) in PAGINAS.items():
     ruta = os.path.join(RAIZ, pagina)

@@ -20,8 +20,8 @@
 <link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=897cf3d7">
-<script src="sitio.js?v=d781e8ad"></script>
+<link rel="stylesheet" href="sitio.css?v=c2853ae7">
+<script src="sitio.js?v=e3be91c4"></script>
 </head>
 <body class="de-caso">
 
@@ -56,7 +56,7 @@
 <figure class="tapa-medio figura"><img src="img/web/minuta_tablero.webp" width="2560" height="1600" alt="Tablero de temas de una célula, con columnas pendiente, en progreso y completado" data-alt-en="A team’s topic board, with to-do, in-progress and done columns" decoding="async"></figure>
 <dl class="datos">
 <div><dt><span lang="es">Contexto</span><span lang="en">Context</span></dt><dd><span lang="es">Práctica profesional, de marzo a mayo de 2026</span><span lang="en">Internship, March to May 2026</span></dd></div>
-<div><dt><span lang="es">Tamaño</span><span lang="en">Size</span></dt><dd><span lang="es">Unas 13.000 líneas y 56 funciones de servidor</span><span lang="en">About 13,000 lines and 56 server functions</span></dd></div>
+<div><dt><span lang="es">Uso</span><span lang="en">Use</span></dt><dd><span lang="es">Unas 15 células, con cerca de 40 practicantes</span><span lang="en">About 15 teams, with some 40 interns</span></dd></div>
 <div><dt><span lang="es">Tecnología</span><span lang="en">Tech</span></dt><dd>Google Apps Script, Google Sheets, JavaScript, Bootstrap, Looker Studio</dd></div>
 <div><dt><span lang="es">Código</span><span lang="en">Code</span></dt><dd><span lang="es">De HubLab, no es público</span><span lang="en">HubLab’s, not public</span></dd></div>
 </dl>
@@ -72,8 +72,8 @@
 <li><a href="#minuta"><span lang="es">La minuta</span><span lang="en">The minutes</span></a></li>
 <li><a href="#antes"><span lang="es">Así partió</span><span lang="en">How it started</span></a></li>
 <li><a href="#data-control"><span lang="es">Data Control</span><span lang="en">Data Control</span></a></li>
-<li><a href="#aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></a></li>
-<li><a href="#tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></a></li>
+<li><a href="#aprendizajes"><span lang="es">El traspaso</span><span lang="en">The handover</span></a></li>
+<li><a href="#tecnico"><span lang="es">Lo demás</span><span lang="en">The rest</span></a></li>
 </ul></nav>
 <div class="hojas">
 <section class="hoja">
@@ -111,8 +111,8 @@
 
 <section class="hoja">
 <h2 id="antes"><span lang="es">Así partió</span><span lang="en">How it started</span></h2>
-<p lang="es">La primera versión era un formulario de unas 1.100 líneas, con los temas en texto libre. La actual tiene unas 13.000.</p>
-<p lang="en">The first version was a form of about 1,100 lines, with topics as free text. The current one has about 13,000.</p>
+<p lang="es">Cada célula se reúne todas las semanas, y lo que se hablaba quedaba en notas sueltas. La primera versión fue un formulario con los temas en texto libre: servía para guardar, pero no para seguir un tema de una reunión a la otra.</p>
+<p lang="en">Every team meets weekly, and what was said ended up in scattered notes. The first version was a form with topics as free text: good for storing, but not for following a topic from one meeting to the next.</p>
 <figure class="figura"><img decoding="async" loading="lazy" src="img/web/minuta_v1_limpia.webp" width="1258" height="608" alt="La primera versión: un formulario blanco con fecha, asistencia, temas y acuerdos" data-alt-en="The first version: a white form with date, attendance, topics and agreements"></figure>
 </section>
 
@@ -123,28 +123,13 @@
 </section>
 
 <section class="hoja">
-<h2 id="aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></h2>
-<p lang="es">Aprendí por mi cuenta: el ecosistema lo llevábamos los mismos practicantes. Dos compañeros me ayudaron mucho, y con ellos aprendí a trabajar en equipo.</p>
-<p lang="en">I taught myself: we interns ran the ecosystem. Two teammates helped me a lot, and with them I learned to work as part of a team.</p>
-<p lang="es">Como líder aprendí a coordinar gente y a llevar reuniones. Al irme lo dejé todo documentado, para que a los siguientes les costara menos.</p>
-<p lang="en">As a leader I learned to coordinate people and run meetings. When I left I documented it all, so it would be easier for those who came next.</p>
+<h2 id="aprendizajes"><span lang="es">Lo dejé documentado</span><span lang="en">I left it documented</span></h2>
+<p lang="es">El ecosistema lo llevábamos los mismos practicantes, así que aprendí por mi cuenta y con dos compañeros que me ayudaron mucho. Al irme lo dejé todo documentado, para que a los siguientes les costara menos.</p>
+<p lang="en">We interns ran the ecosystem, so I learned on my own and from two teammates who helped me a lot. When I left I documented it all, so it would be easier for those who came next.</p>
 </section>
 
 <section class="hoja">
-<h2 id="tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></h2>
-<p lang="es">El resto del módulo y del trabajo, por tema.</p>
-<p lang="en">The rest of the module and the job, by topic.</p>
-<details class="mas">
-<summary><span lang="es">El problema y cómo creció</span><span lang="en">The problem and how it grew</span></summary>
-<p lang="es">Cada célula de HubLab se reúne cada semana, y lo que se hablaba quedaba en notas sueltas que nadie volvía a encontrar. El módulo reúne cada reunión en un solo lugar: quién asistió, cómo avanzó cada tema y qué se acordó.</p>
-<p lang="en">Every HubLab team meets weekly, and what was discussed ended up in scattered notes nobody could find again. The module keeps every meeting in one place: who attended, how each topic progressed and what was agreed.</p>
-<p lang="es"><b>Versión actual, de unas 13.000 líneas y 56 funciones de servidor.</b> Los temas dejaron de ser texto: ahora son tarjetas que siguen vivas de una reunión a la otra, y cada minuta guarda una foto del tablero para ver cómo avanzó cada tema.</p>
-<p lang="en"><b>Current version, about 13,000 lines and 56 server functions.</b> Topics stopped being free text: they are now cards that live on from one meeting to the next, and each record stores a snapshot of the board to show how every topic progressed.</p>
-<p lang="es">Además, el historial alimenta un panel en Looker Studio para la coordinación.</p>
-<p lang="en">The history also feeds a Looker Studio dashboard for coordinators.</p>
-</details>
-<details class="mas">
-<summary><span lang="es">Todo lo que hace el módulo</span><span lang="en">Everything the module does</span></summary>
+<h2 id="tecnico"><span lang="es">Todo lo demás que hace</span><span lang="en">Everything else it does</span></h2>
 <ul lang="es">
         <li><b>Acceso:</b> identificación por RUT contra la base de RRHH, PIN por célula y modo lectura para visitas.</li>
         <li><b>Equipo:</b> roles de líder y colíder, altas y bajas desde RRHH y postulaciones a una célula.</li>
@@ -170,7 +155,6 @@
         <figcaption lang="en"><b>History</b> with combinable filters.</figcaption></figure>
     </div>
   </div>
-</details>
 <details class="mas">
 <summary><span lang="es">Cómo funciona HubLab y qué hacía en Data Control</span><span lang="en">How HubLab works and what I did at Data Control</span></summary>
 <p lang="es">HubLab es un laboratorio para explorar y llevar a cabo ideas. El trabajo lo hacen las <b>células</b>, equipos que se juntan alrededor de un proyecto: las que no llegan a nada se cierran y las que funcionan siguen creciendo. Por encima están las <b>capas</b>, que mantienen el orden: Data Control, Entrevistas, Moderación, Onboarding y Cultura.</p>

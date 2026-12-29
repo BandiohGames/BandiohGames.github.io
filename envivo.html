@@ -20,8 +20,8 @@
 <link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=897cf3d7">
-<script src="sitio.js?v=d781e8ad"></script>
+<link rel="stylesheet" href="sitio.css?v=c2853ae7">
+<script src="sitio.js?v=e3be91c4"></script>
 </head>
 <body class="de-caso">
 
@@ -73,8 +73,8 @@
 <li><a href="#cordon"><span lang="es">El cordón</span><span lang="en">The cord</span></a></li>
 <li><a href="#corte"><span lang="es">El corte</span><span lang="en">The snap</span></a></li>
 <li><a href="#pausa"><span lang="es">La pausa</span><span lang="en">The pause</span></a></li>
-<li><a href="#aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></a></li>
-<li><a href="#tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></a></li>
+<li><a href="#aprendizajes"><span lang="es">Las pruebas</span><span lang="en">The tests</span></a></li>
+<li><a href="#tecnico"><span lang="es">El código</span><span lang="en">The code</span></a></li>
 </ul></nav>
 <div class="hojas">
 <section class="hoja">
@@ -127,48 +127,17 @@
 </section>
 
 <section class="hoja">
-<h2 id="aprendizajes"><span lang="es">Qué aprendí</span><span lang="en">What I learned</span></h2>
-<p lang="es">Hay que probar el caso difícil: una prueba del cordón pasaba incluso con la función apagada, y solo sirvió cuando lo trabé de verdad contra un muro. Your Floor, Sir? partió con todo lo que me enseñó este prototipo sobre 3D.</p>
-<p lang="en">You have to test the hard case: one cord test passed even with the feature turned off, and it only meant something once I snagged the cord against a wall for real. Your Floor, Sir? started with everything this prototype taught me about 3D.</p>
+<h2 id="aprendizajes"><span lang="es">Una prueba que pasaba apagada</span><span lang="en">A test that passed while turned off</span></h2>
+<p lang="es">Una prueba del cordón pasaba incluso con la función apagada. Solo sirvió cuando armé un muro y dejé el cordón trabado contra él. Your Floor, Sir? partió con todo lo que me enseñó este prototipo sobre 3D.</p>
+<p lang="en">One cord test passed even with the feature turned off. It only meant something once I built a wall and left the cord snagged against it. Your Floor, Sir? started with everything this prototype taught me about 3D.</p>
 </section>
 
 <section class="hoja">
-<h2 id="tecnico"><span lang="es">Por dentro</span><span lang="en">Under the hood</span></h2>
-<p lang="es">El multijugador, los detalles del teléfono y el código del cordón, para quien quiera ver más.</p>
-<p lang="en">The multiplayer, the phone’s details and the cord’s code, for anyone who wants more.</p>
-<details class="mas">
-<summary><span lang="es">Ver el detalle técnico</span><span lang="en">See the technical details</span></summary>
-<h3><span lang="es">Lo que se alcanzó a construir</span><span lang="en">What got built</span></h3>
-<ul lang="es">
-  <li><b>Multijugador en línea</b> con servidor autoritativo: el anfitrión decide la física y los desastres, y el resto se sincroniza por RPC.</li>
-  <li><b>El plano de verdad:</b> el juego sabe si algo está en cámara mirando el encuadre y la línea de visión, así que agacharse detrás del escritorio sirve para esconderse.</li>
-  <li><b>Rating en vivo</b> que reacciona a lo que se ve y se oye, y explica por qué baja.</li>
-  <li><b>Desastres y herramientas:</b> fuego con extintor, un teléfono que suena, aplausos con reloj, y objetos para agarrar, cargar y lanzar.</li>
-  <li><b>16 pruebas automáticas</b> que levantan el juego y revisan la física, el agarre, el fuego tras una pared y el teléfono.</li>
-</ul>
-<ul lang="en">
-  <li><b>Online multiplayer</b> with an authoritative server: the host runs the physics and disasters, and everyone else syncs over RPC.</li>
-  <li><b>Real on-camera detection:</b> the game checks the camera frustum and line of sight, so crouching behind the desk actually hides you.</li>
-  <li><b>Live ratings</b> that react to what’s seen and heard, and explain why they drop.</li>
-  <li><b>Disasters and tools:</b> fire and an extinguisher, a ringing phone, timed applause, and objects to grab, carry and throw.</li>
-  <li><b>16 automated checks</b> that boot the game and test physics, grabbing, fire behind a wall and the phone.</li>
-</ul>
-<h3><span lang="es">El teléfono, en detalle</span><span lang="en">The phone in detail</span></h3>
-<ul lang="es">
-  <li><b>Un cordón que es una cuerda de verdad.</b> Simulado con Verlet: cada punto recuerda dónde estaba y de ahí sale su inercia. Choca con el mundo físico, se apoya en la mesa, se engancha en los cantos y arrastra las tazas con una fuerza limitada, así que lo pesado se resiste solo.</li>
-  <li><b>Avisa antes de cortarse.</b> A los 2 metros el cordón se tensa, el auricular tiembla y la cámara se sacude. Si sigues caminando hasta 2,6 m, se corta: el auricular sale volando en arco, rebota y la base acusa el golpe.</li>
-  <li><b>Nunca queda trabado.</b> Al colgar, el cordón se acomoda solo. Si queda enganchado más de un segundo y medio, vuelve a su forma de reposo.</li>
-  <li><b>Detalles que lo hacen leerse como un objeto real.</b> El rulo del cordón tiene la proporción de uno real (se ve el agujero del medio), el auricular lleva cinta adhesiva medida contra la forma del modelo, el plástico tiene manchas y polvo de años de uso, y el sonido pasa por un filtro de auricular viejo.</li>
-  <li><b>Se ubica sin mirarlo.</b> Puede sonar fuera de plano, así que vibra con rayitas de cómic y un «¡RING!» que dicen dónde está de un vistazo.</li>
-</ul>
-<ul lang="en">
-  <li><b>A cord that’s a real rope.</b> Simulated with Verlet integration: each point remembers where it was, and its inertia comes from that. It collides with the physics world, rests on the table, catches on edges and drags mugs with limited force, so heavy things resist on their own.</li>
-  <li><b>It warns you before it snaps.</b> At 2 meters the cord pulls tight, the handset shakes and the camera jolts. Keep walking to 2.6 m and it snaps: the handset flies back in an arc, bounces, and the base takes the hit.</li>
-  <li><b>It never stays stuck.</b> When you hang up, the cord settles on its own. If it’s still snagged after a second and a half, it snaps back to its resting shape.</li>
-  <li><b>Details that make it read as a real object.</b> The coil has the proportions of a real one (you can see the hole in the middle), the handset has tape measured against the model’s shape, the plastic shows smudges and dust from years of use, and the audio runs through an old-handset filter.</li>
-  <li><b>You can find it without looking.</b> It can ring off camera, so it shakes with comic-style lines and a “RING!” that show where it is at a glance.</li>
-</ul>
-<h3><span lang="es">El código del cordón</span><span lang="en">The cord’s code</span></h3>
+<h2 id="tecnico"><span lang="es">Lo que quedó construido</span><span lang="en">What got built</span></h2>
+<p lang="es">El anfitrión decide la física y los desastres, y el resto se sincroniza por RPC. Hay 16 pruebas automáticas que levantan el juego y revisan la física, el agarre, el fuego tras una pared y el teléfono.</p>
+<p lang="en">The host decides the physics and the disasters, and everything else syncs over RPC. There are 16 automated tests that launch the game and check the physics, grabbing, fire behind a wall and the phone.</p>
+<p lang="es">El cordón va simulado con Verlet: cada punto recuerda dónde estaba, y de ahí sale su inercia. Arrastra las cosas con una fuerza limitada, así que lo pesado se resiste solo. Si queda enganchado más de un segundo y medio, vuelve a su forma de reposo.</p>
+<p lang="en">The cord is simulated with Verlet: each point remembers where it was, and that gives it inertia. It drags things with limited force, so heavy ones resist on their own. If it stays caught for more than a second and a half, it goes back to its resting shape.</p>
 <figure class="codigo">
   <div class="codigo-barra"><b>cordon.gd</b><span lang="es">Godot, el cordón mantiene su largo</span><span lang="en">Godot, the cord keeps its length</span></div>
   <pre><code><span class="c">## Relaja las distancias entre vecinos: si dos puntos se alejaron más que un tramo, se acercan.</span>
@@ -190,20 +159,6 @@
   <figcaption lang="es">Antes de esto, el cable se «calcaba» sobre la caja del objeto más cercano: se amoldaba a la taza y se le quedaba pegado. Con restricciones de largo, el cordón tira de sí mismo y resbala por encima de los obstáculos, como un cable real. (Fragmento simplificado: el original además fija los extremos y le da rigidez para que no se doble como un hilo.)</figcaption>
   <figcaption lang="en">Before this, the cable was “traced” onto the box of the nearest object: it molded itself to the mug and stuck to it. With length constraints, the cord pulls on itself and slides over obstacles, like a real cable. (Simplified excerpt: the original also pins the ends and adds stiffness so it doesn’t bend like a thread.)</figcaption>
 </figure>
-<h3><span lang="es">Otros aprendizajes</span><span lang="en">Other lessons</span></h3>
-<ul lang="es">
-  <li><b>Medir lo que se ve.</b> Para saber si el cordón se veía tirante, el cociente entre su largo y la distancia no servía: la panza que se ve crece con la raíz del sobrante. Hubo que medir la flecha.</li>
-  <li><b>Cambiar una sola variable y volver a mirar.</b> Un «nudo» en el cordón resultó ser otro objeto de la mesa. Lo descubrí apagando el rulo y sacando la foto de nuevo, en vez de seguir razonando sobre la imagen.</li>
-  <li><b>Probar el caso difícil.</b> Una prueba del destrabe pasaba incluso con el destrabe apagado. Hubo que construir un muro en la prueba y dejar el cordón trabado de verdad para que sirviera.</li>
-  <li><b>En 3D, casi todo bug visual es geométrico.</b> Un cable que se veía «partido» no era la física sino cómo se armaban los anillos del tubo alrededor de la curva.</li>
-</ul>
-<ul lang="en">
-  <li><b>Measure what you actually see.</b> To know whether the cord looked taut, the ratio of its length to the distance was useless: the visible sag grows with the square root of the slack. I had to measure the sag itself.</li>
-  <li><b>Change one variable and look again.</b> A “knot” in the cord turned out to be a different object on the table. I found it by switching off the coil and taking the picture again, instead of reasoning about the image.</li>
-  <li><b>Test the hard case for real.</b> One test for the unsnagging still passed with the feature turned off. I had to build a wall inside the test and genuinely snag the cord for it to mean anything.</li>
-  <li><b>In 3D, most visual bugs are geometry.</b> A cable that looked “broken” wasn’t the physics but how the tube’s rings were oriented around the curve.</li>
-</ul>
-</details>
 <p class="nota" lang="es">Modelo base del teléfono: Poly by Google (CC-BY), recoloreado y separado en cuerpo y auricular por código. Sonidos libres de Freesound y Mixkit.</p>
 <p class="nota" lang="en">Base phone model: Poly by Google (CC-BY), recolored and split into body and handset by code. Free sounds from Freesound and Mixkit.</p>
 </section>

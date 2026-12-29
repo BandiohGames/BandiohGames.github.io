@@ -27,9 +27,15 @@ SALAS = {
     'hublab':  ('follaje',   ['#0a281e', '#0f3528', '#1a4d3c'], .42),
     'pixel':   ('estrellas', ['#23253d', '#7a7fb4'], .24),
     'encargo': ('lotos',     ['#321712', '#29120e', '#5a2f22', '#7a4630'], .34),
+    'bosque':  ('follaje',   ['#0f2a2c', '#15383a', '#1f5052'], .50),   # la cabecera de Chillotüm, en Pixel art
     'noche':   ('estrellas', ['#25103d', '#9a7ccb'], .24),
     'sobre':   ('lotos',     ['#12261f', '#0f2019', '#2f5546', '#6e5a34'], .28),
 }
+# alfombras del hotel, con su propio color bajado: (archivo de art/pasillo, el --fondo, cuánto se nota). Miden más que un papel: sitio.css lleva su --lado
+ALFOMBRAS = {
+    'suites':  ('alfombra_suites', '#250a0f', .30),   # la del fondo de la página de itch.io
+}
+GRECA = ['#2b1526', '#8a5570', '#8a5570']
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 - .5
 
 
@@ -57,6 +63,13 @@ def tapiz(diseno, tonos, sombra):
         im.paste(Image.new('RGBA', im.size, c + (255,)), (0, 0), capa.getchannel('A').point(lambda a: 255 * (a > 127)))
     capas[0].putalpha(capas[0].getchannel('A').point(lambda a: round(a * sombra)))
     return Image.alpha_composite(im, capas[0]).convert('RGB')
+
+
+def alfombra(archivo, fondo, nota):
+    """El campo de la alfombra pasa a ser el --fondo de la sección; el dibujo conserva su color, bajado."""
+    a = np.asarray(Image.open(os.path.join(JUEGO, 'art', 'pasillo', archivo + '.png')).convert('RGB')).astype(float) / 255
+    a = np.array(fondo) + (a - np.median(a, (0, 1))) * nota
+    return Image.fromarray((np.clip(a, 0, 1) * 255).round().astype('uint8'))
 
 
 def pocos_colores(im, n=24):
@@ -112,4 +125,11 @@ if __name__ == '__main__':
         papel = pocos_colores(tapiz(diseno, apagados, .6))
         guardar(papel, sala + '.webp')
         guardar(tubo(papel, fondo), sala + '_tubo.webp', quality=82, method=6)
+    for sala, (archivo, tono, nota) in ALFOMBRAS.items():
+        papel = pocos_colores(alfombra(archivo, rgb(tono), nota))
+        guardar(papel, sala + '.webp')
+        guardar(tubo(papel, rgb(tono)), sala + '_tubo.webp', quality=82, method=6)
+    # el guerrero griego: fondo liso y, al pie, solo la greca del papel griego del juego
+    liso = Image.new('RGB', (288, 288), GRECA[0]); guardar(liso, 'griego.webp'); guardar(tubo(liso, rgb(GRECA[0])), 'griego_tubo.webp', quality=82, method=6)
+    g = tapiz('griego', GRECA, 0).crop((0, 91, 288, 109)); m = g.convert('L').point(lambda v: 255 * (v > 60)); g = Image.new('RGBA', g.size, GRECA[1]); g.putalpha(m); guardar(g, 'greca.webp')
     trama()

@@ -147,7 +147,7 @@
         var url = (valor(e, "--tubo").match(/url\(["']?([^"')]+)/) || [])[1];
         return papeles[url] = papeles[url] || new Promise(function (bien, mal) {
           var im = new Image(); im.onerror = mal; im.src = url;
-          im.onload = function () { var x = hoja(PASO, PASO); x.drawImage(im, 0, 0, PASO, PASO); bien(x.canvas); };
+          im.onload = function () { var n = im.width / 2, x = hoja(n, n); x.drawImage(im, 0, 0, n, n); bien(x.canvas); };   // (casi todos miden PASO; la alfombra, más)
         });
       };
 
@@ -186,16 +186,16 @@
           var fondos = partes.map(function (p, i) {
             if (p.portada) { portada = { de: p.de, h: p.a - p.de, e: p.e[0] }; portada.o = largo; largo += S * portada.h; return portada.o; }
             var clave = p.e.map(function (e) { return valor(e, "--tubo"); }).join() + p.corte; if (sitio[clave] !== undefined) return sitio[clave];
-            var x = hoja(S, PASO);
+            var paso = hojas[i][0].width, x = hoja(S, paso);
             hojas[i].forEach(function (h, k) {
-              var a = k ? p.corte : 0, b = p.e.length > 1 && !k ? p.corte : W; x.save(); x.beginPath(); x.rect(k ? BORDE + a : 0, 0, p.e.length > 1 && !k ? BORDE + b : S, PASO); x.clip();
-              for (var c = Math.round(BORDE + (a + b - PASO) / 2) % PASO - PASO; c < S; c += PASO) x.drawImage(h, c, 0);
+              var a = k ? p.corte : 0, b = p.e.length > 1 && !k ? p.corte : W; x.save(); x.beginPath(); x.rect(k ? BORDE + a : 0, 0, p.e.length > 1 && !k ? BORDE + b : S, paso); x.clip();
+              for (var c = Math.round(BORDE + (a + b - paso) / 2) % paso - paso; c < S; c += paso) x.drawImage(h, c, 0);
               x.restore();
             });
             x.globalCompositeOperation = "lighter"; x.globalAlpha = 0.16; x.drawImage(x.canvas, 0, 0);   // lo que se llevan las líneas
-            return sitio[clave] = meter(new Uint32Array(x.getImageData(0, 0, S, PASO).data.buffer));
+            return sitio[clave] = meter(new Uint32Array(x.getImageData(0, 0, S, paso).data.buffer));
           });
-          partes.forEach(function (p, i) { for (var y = Math.max(0, p.de); y < Math.min(total, p.a); y++) B[y] = fondos[i] + (p.portada ? y - p.de : (y - p.de) % PASO) * S; });
+          partes.forEach(function (p, i) { for (var y = Math.max(0, p.de); y < Math.min(total, p.a); y++) B[y] = fondos[i] + (p.portada ? y - p.de : (y - p.de) % hojas[i][0].width) * S; });
           var filaDe = function (o) { for (var k = 0; k < trozos.length; k++) if (o >= trozos[k][1] && o < trozos[k][1] + trozos[k][0].length) return trozos[k][0].subarray(o - trozos[k][1], o - trozos[k][1] + S); };
           partes.forEach(function (p, i) {
             if (i < 2 || p.portada || p.de < SUBE || !partes[i - 1].portada) return;
@@ -218,7 +218,7 @@
         var s = document.createElement("div"); s.className = "suelo"; s.setAttribute("aria-hidden", "true");
         partes.forEach(function (p) { if (!p.portada) p.e.forEach(function (e) {
           var r = e === tela ? caja : e.getBoundingClientRect(), d = document.createElement("div");
-          d.style.cssText = "left:" + (r.left - caja.left) + "px;width:" + r.width + "px;top:" + p.de * px + "px;height:" + (p.a - p.de) * px + "px;background-image:" + valor(e, "--tubo");
+          d.style.cssText = "left:" + (r.left - caja.left) + "px;width:" + r.width + "px;top:" + p.de * px + "px;height:" + (p.a - p.de) * px + "px;background-image:" + valor(e, "--tubo") + ";--lado-muro:" + (valor(e, "--lado-muro") || 288);
           s.appendChild(d);
         }); });
         if (suelo && suelo.parentNode) suelo.replaceWith(s); suelo = s;
@@ -310,7 +310,7 @@
       });
     })();
 
-    // CÓMO TRABAJO CON IA: las letras están dentro del video, así que hay uno por idioma, y en el celular uno cuadrado. Al cambiar de
+    // LA GORRA (en Juegos): las letras están dentro del video, así que hay uno por idioma, y en el celular uno cuadrado. Al cambiar de
     // idioma sigue en el mismo segundo.
     var peli = document.getElementById("peli-ia"), ponerPeli = function () {
       if (!peli) return;
@@ -322,8 +322,89 @@
     };
     ponerPeli();
 
+    // CÓMO TRABAJO CON IA (en el inicio): una sola toma del juego en cuatro pasos. El primero se mueve al llegar; los demás, al elegirlos.
+    // «data-tramos» trae, de cada paso, el segundo en que empieza y el segundo en que queda quieto.
+    var ponerToma = function () {};
+    (function () {
+      var v = document.getElementById("toma-ia"); if (!v || !window.fetch || !window.Promise || !("IntersectionObserver" in window)) return;
+      var escena = v.parentNode, foto = escena.querySelector("canvas"), filas = [].slice.call(document.querySelectorAll(".ia-indice li"));
+      var n = v.getAttribute("data-tramos").split(",").map(Number), TRAMOS = filas.map(function (f, i) { return [n[i * 2], n[i * 2 + 1]]; });
+      var paso = 0, turno = 0, moviendo = false, visible = false, carga = null;
+
+      // El video se baja entero antes de usarlo: así se salta a cualquier paso, permita o no el servidor pedirlo por partes
+      var trae = function () {
+        var cual = v.getAttribute("data-base") + "_" + html.getAttribute("data-l") + ".mp4", mia;
+        if (carga && carga.cual === cual) return carga.lista;
+        mia = carga = { cual: cual };
+        mia.lista = fetch(cual).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return URL.createObjectURL(b); }).catch(function () { return cual; }).then(function (url) {
+          if (carga !== mia) return;
+          if (v.src.indexOf("blob:") === 0) URL.revokeObjectURL(v.src);
+          return new Promise(function (listo) { v.addEventListener("loadeddata", listo, { once: true }); v.preload = "auto"; v.src = url; v.load(); });
+        });
+        return mia.lista;
+      };
+      var salta = function (t) { return new Promise(function (r) { if (Math.abs(v.currentTime - t) < 0.02) return r(); v.addEventListener("seeked", r, { once: true }); v.currentTime = t; }); };
+      var hasta = function (t, mio) {   // reproduce y se detiene en «t», cuadro a cuadro donde el navegador lo permite
+        return new Promise(function (listo) {
+          (function mira() {
+            if (mio !== turno) return;
+            if (v.currentTime >= t - 0.012 || v.ended) { v.pause(); listo(v.currentTime > t + 0.03 ? salta(t) : 0); }   // (con el equipo cargado se puede pasar unos cuadros: vuelve)
+           
+            else if (v.requestVideoFrameCallback && !v.paused) v.requestVideoFrameCallback(mira); else setTimeout(mira, 30);
+          })();
+        });
+      };
+      var funde = function () {   // lo que se ve se funde con lo que viene: saltar de un paso a otro no es un corte
+        if (v.readyState < 2 || quieto || !foto.animate) return function () {};
+        foto.getContext("2d").drawImage(v, 0, 0, foto.width, foto.height); foto.style.opacity = 1;
+        return function () { foto.style.opacity = ""; foto.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "cubic-bezier(.23, 1, .32, 1)" }); };
+      };
+      var sigue = function () {
+        if (!moviendo || quieto) return;
+        if (visible) v.play().catch(function (e) { if (e.name === "NotAllowedError") v.currentTime = TRAMOS[paso - 1][1]; }); else v.pause();   // (si el teléfono no deja reproducir, queda el final del paso)
+      };
+      var nombrar = function () {
+        var f = filas[Math.max(paso, 1) - 1], es = f.getAttribute("data-dice"), en = f.getAttribute("data-dice-en");
+        v.setAttribute("data-aria-label-es", es); v.setAttribute("data-aria-label-en", en); v.setAttribute("aria-label", html.getAttribute("data-l") === "en" ? en : es);
+      };
+      var ir = function (k) {
+        var ini = TRAMOS[k - 1][0], fin = TRAMOS[k - 1][1], mio = ++turno, seguido = paso === k - 1 && !moviendo;   // el próximo parte justo donde quedó este: la toma no se corta
+        paso = k; moviendo = true; v.pause(); nombrar();
+        filas.forEach(function (f, i) { if (i === k - 1) f.setAttribute("aria-current", "step"); else f.removeAttribute("aria-current"); });
+        escena.classList.toggle("con-otro", k < filas.length);
+        trae().then(function () {
+          if (mio !== turno) return;
+          if (quieto) return salta(fin);
+          var suelta = seguido ? null : funde();
+          return (seguido ? Promise.resolve() : salta(ini)).then(function () { if (suelta) suelta(); if (mio !== turno) return; sigue(); return hasta(fin, mio); });
+        }).then(function () { if (mio === turno) moviendo = false; });
+      };
+      ponerToma = function () {   // las letras están dentro del video: uno por idioma. Al cambiar, sigue en el mismo paso, ya quieto
+        v.poster = v.getAttribute("data-base") + "_" + html.getAttribute("data-l") + ".webp"; nombrar();
+        if (!paso) return;
+        var mio = ++turno, suelta = funde(); v.pause();
+        trae().then(function () { return mio === turno && salta(TRAMOS[paso - 1][1]); }).then(function () { if (mio === turno) moviendo = false; suelta(); });
+      };
+      ponerToma();
+      filas.forEach(function (f, i) { f.querySelector("button").addEventListener("click", function () { ir(i + 1); acercar(); }); });
+      var acercar = function () {   // en una pantalla baja, el paso que se toca puede quedar lejos de la imagen: si se ve menos de dos tercios, la página vuelve a ella
+        var r = escena.getBoundingClientRect(), cab = document.querySelector(".cab").getBoundingClientRect().bottom;
+        if (Math.min(r.bottom, innerHeight) - Math.max(r.top, cab) < r.height * 0.66) scrollBy({ top: r.top - cab, behavior: quieto ? "instant" : "smooth" });
+      };
+      v.addEventListener("click", function () { if (paso && paso < filas.length) ir(paso + 1); });
+      var mide = function () {
+        var r = escena.getBoundingClientRect(), se = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+        visible = !document.hidden && se >= r.height * 0.5; if (paso) sigue(); else if (visible) ir(1);
+      };
+      alMostrar(function () {
+        var cerca = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { trae(); cerca.disconnect(); } }, { rootMargin: "800px" }); cerca.observe(escena);
+        new IntersectionObserver(mide, { threshold: [0, 0.5] }).observe(escena);
+        document.addEventListener("visibilitychange", mide);
+      });
+    })();
+
     // Sin animaciones ningún video parte solo: queda su portada, con los controles para verlo si se quiere
-    if (quieto) document.querySelectorAll('video[autoplay], video[preload="none"]').forEach(function (v) {
+    if (quieto) document.querySelectorAll('video[autoplay], video[preload="none"]:not(#toma-ia)').forEach(function (v) {
       if (v.autoplay) { v.autoplay = false; v.pause(); v.load(); }
       if (!v.closest(".tele, a")) v.controls = true;
     });
@@ -332,7 +413,7 @@
       var ojo = new IntersectionObserver(function (es) { es.forEach(function (e) {   // (parte si te quedas: arrancar un video a mitad de una bajada rápida la traba)
         var v = e.target; clearTimeout(v.espera); if (e.isIntersecting) v.espera = setTimeout(function () { v.play().catch(function () {}); }, 220); else v.pause();
       }); }, { threshold: 0.2 });
-      document.querySelectorAll('video[preload="none"]').forEach(function (v) { ojo.observe(v); });
+      document.querySelectorAll('video[preload="none"]:not(#toma-ia)').forEach(function (v) { ojo.observe(v); });
     })();
     // …y los dibujos animados, en un cuadro (en el visor sí se mueven: ahí se pidió verlos)
     if (quieto) document.querySelectorAll("img[data-fijo]").forEach(function (im) {
@@ -380,6 +461,7 @@
       traducirAtributos(nuevo);
       pintarCifras();
       ponerPeli();
+      ponerToma();
     });
 
     // El tráiler: la miniatura grande hasta que se hace clic (YouTube no carga nada antes)
@@ -640,59 +722,74 @@
     });
 
     // =====================================================================================================
-    // EL MUSEO, SALA EN MOVIMIENTO: todos a la vez, sobre el mismo suelo y con el píxel del mismo tamaño. El que se elige muestra abajo sus
-    // animaciones y sus cuadros. Cada tira trae una fila por animación. Cada uno se dibuja solo al cambiar de cuadro, y solo si la sala se ve.
+    // EL MUSEO, SALA EN MOVIMIENTO: un selector como el de un juego de peleas. Los seis están en ronda; al elegir uno, todos giran por el lado
+    // más corto hasta que queda al centro, más grande, y solo ese se mueve. Los demás esperan quietos. Cada tira trae una fila por animación.
     // =====================================================================================================
     var museo = document.querySelector(".movimiento");
     if (museo) (function () {
-      var tiras = museo.querySelector(".cuadros"), cuales = museo.querySelector(".cuales"), pausa = museo.querySelector(".pausa"), va = null, detenida = quieto, encima = false, seVe = false;
-      var dibujar = function (c, a, i, k) {
-        var x = c.getContext("2d"), q = k ? a.filas[a.fila][3] : [0, a.w];   // (en la tira, solo el ancho que usa esa animación)
-        if (k) { c.width = q[1]; c.height = a.h; c.style.width = q[1] * k + "px"; c.style.height = a.h * k + "px"; }
-        x.clearRect(0, 0, q[1], a.h); x.drawImage(a.im, i * a.w + q[0], a.fila * a.h, q[1], a.h, 0, 0, q[1], a.h);
+      // desde qué ancho de la sala: cuántas veces se amplían el del centro, los de al lado y los de más allá, y a cuánto quedan del centro
+      var RONDA = [[1400, 7, 5, 4, 350, 610], [1001, 7, 4, 3, 290, 440], [761, 6, 4, 2, 215, 325], [0, 5, 2, 2, 142, 250]];
+      var ronda = museo.querySelector(".ronda"), nombre = museo.querySelector(".quien-es strong"), tiras = museo.querySelector(".cuadros"), cuales = museo.querySelector(".cuales"), pausa = museo.querySelector(".pausa");
+      var va = 0, fila = 0, cuadro = 0, detenida = quieto, seVe = false, girando = false, reloj, faltan = 0;
+      var actores = [].map.call(ronda.querySelectorAll(".actor"), function (b, n) {
+        var d = b.dataset, a = { boton: b, x: b.querySelector("canvas").getContext("2d"), w: +d.w, h: +d.h, flota: +d.flota, quieto: +d.quieto, im: new Image(),
+          filas: d.filas.split(";").map(function (f) { f = f.split("|"); return { es: f[0], en: f[1], dura: f[2].split(",").map(Number), cuerpo: f[3].split(",").map(Number), cajas: f[4].split("/").map(function (c) { return c.split(",").map(Number); }) }; }) };
+        a.im.onload = function () { a.listo = true; if (n === va && !girando) animar(fila); else pintar(a, a.quieto, 0); };
+        a.im.src = d.tira;
+        b.addEventListener("click", function () { var p = puesto(n); if (p) girar(p); }); return a;
+      }), N = actores.length;
+      var puesto = function (n) { var p = ((n - va) % N + N) % N; return p > N / 2 ? p - N : p; };   // 0 es el centro; el que queda justo atrás (3) no se ve
+      var pintar = function (a, f, i) { a.x.clearRect(0, 0, a.w, a.h); if (a.listo) a.x.drawImage(a.im, i * a.w, f * a.h, a.w, a.h, 0, 0, a.w, a.h); };
+      var poner = function (a, p) {
+        var R = RONDA.filter(function (r) { return innerWidth >= r[0]; })[0], l = Math.abs(p), k = R[Math.min(l, 2) + 1], x = l > 2 ? R[5] + (R[5] - R[4]) : l && R[3 + l], c = a.filas[p ? a.quieto : 0].cuerpo, e = Math.round(c[0] + c[1] / 2);
+        a.boton.style.transformOrigin = e + "px 100%"; a.boton.style.transform = "translate(" + (Math.round(ronda.clientWidth / 2) + (p < 0 ? -x : x) - e) + "px," + -a.flota * k + "px) scale(" + k + ")";
+        a.boton.style.opacity = [1, 0.8, 0.5, 0][Math.min(l, 3)]; a.boton.style.visibility = l > 2 ? "hidden" : ""; a.boton.style.zIndex = 3 - l;
       };
-      var mostrar = function (a) {
-        dibujar(a.lienzo, a, a.cuadro); if (a !== va) return;
-        [].forEach.call(tiras.children, function (c, i) { c.classList.toggle("va", i === a.cuadro); });
-        var c = tiras.children[a.cuadro]; if (c && tiras.scrollWidth > tiras.clientWidth) tiras.scrollLeft = c.offsetLeft - tiras.offsetLeft - (tiras.clientWidth - c.offsetWidth) / 2;
+      var acomodar = function () { actores.forEach(function (a, n) { poner(a, puesto(n)); a.boton.setAttribute("aria-pressed", n === va); }); };
+      var mostrar = function () { pintar(actores[va], fila, cuadro); tiras.querySelectorAll("canvas").forEach(function (c, i) { c.classList.toggle("va", i === cuadro); }); };
+      var andar = function () {
+        clearTimeout(reloj); if (detenida || !seVe || girando || !actores[va].listo) return;
+        var d = actores[va].filas[fila].dura; reloj = setTimeout(function () { cuadro = (cuadro + 1) % d.length; mostrar(); andar(); }, d[cuadro]);
       };
-      var andar = function (a) {
-        clearTimeout(a.espera); if (detenida || !seVe || !a.listo || (encima && a === va)) return;
-        a.espera = setTimeout(function () { a.cuadro = (a.cuadro + 1) % a.dura().length; mostrar(a); andar(a); }, a.dura()[a.cuadro]);
-      };
-      var detener = function (si) { detenida = si; pausa.classList.toggle("quieta", si); actores.forEach(andar); };
-      var ir = function (i) { var n = va.dura().length; va.cuadro = (i + n) % n; mostrar(va); };
-      var armarTira = function () {
-        var k = parseInt(getComputedStyle(tiras).getPropertyValue("--k"), 10) || 2;
-        tiras.replaceChildren.apply(tiras, va.dura().map(function (_, i) {
-          var c = document.createElement("canvas"); dibujar(c, va, i, k);
-          c.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse" && !detenida) { encima = true; clearTimeout(va.espera); ir(i); } });
-          c.addEventListener("click", function () { ir(i); detener(true); }); return c;
+      var detener = function (si) { detenida = si; pausa.classList.toggle("quieta", si); andar(); };
+      var animar = function (f) {
+        var a = actores[va], k = parseInt(getComputedStyle(tiras).getPropertyValue("--k"), 10) || 2; fila = f; cuadro = 0;
+        [].forEach.call(cuales.children, function (b, i) { b.setAttribute("aria-pressed", i === f); });
+        tiras.replaceChildren.apply(tiras, a.filas[f].cajas.map(function (q, i) {   // cada cuadro con su ancho justo: el aire entre uno y otro es siempre el mismo
+          var c = document.createElement("canvas"); c.width = q[1]; c.height = a.h; c.style.width = q[1] * k + "px"; c.style.height = a.h * k + "px";
+          if (a.listo) c.getContext("2d").drawImage(a.im, i * a.w + q[0], f * a.h, q[1], a.h, 0, 0, q[1], a.h);
+          c.addEventListener("click", function () { cuadro = i; detener(true); mostrar(); }); return c;
         }));
-        tiras.scrollLeft = 0; [].forEach.call(cuales.children, function (b, i) { b.setAttribute("aria-pressed", i === va.fila); }); mostrar(va); andar(va);
+        var largo = a.filas[f].cajas.reduce(function (s, q) { return s + q[1] * k + 16; }, -8), filas = Math.ceil(largo / tiras.clientWidth), por = Math.ceil(a.filas[f].cajas.length / filas);
+        for (var j = filas - 1; j > 0; j--) { var corte = document.createElement("i"); corte.className = "corte"; tiras.insertBefore(corte, tiras.children[j * por]); }   // si no caben en una fila, se reparten parejo
+        mostrar(); andar();
       };
-      var elegir = function (a) {
-        va = a; encima = false; actores.forEach(function (o) { o.boton.setAttribute("aria-pressed", o === a); andar(o); });
+      var presentar = function () {
+        var a = actores[va], d = a.boton.dataset; nombre.innerHTML = '<span lang="es">' + d.es + '</span><span lang="en">' + d.en + "</span>";
+        museo.querySelectorAll(".guia-de > div").forEach(function (n) { n.hidden = n.dataset.de !== d.actor; });   // de dónde salió el movimiento, si no es todo suyo
         cuales.replaceChildren.apply(cuales, a.filas.map(function (f, i) {
-          var b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span lang="es">' + f[0] + '</span><span lang="en">' + f[1] + "</span>";
-          b.addEventListener("click", function () { a.fila = i; a.cuadro = 0; armarTira(); }); return b;
+          var b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span lang="es">' + f.es + '</span><span lang="en">' + f.en + "</span>"; b.addEventListener("click", function () { if (!girando) animar(i); }); return b;
         }));
-        if (a.listo) armarTira();
+        animar(0);
       };
-      var actores = [].map.call(museo.querySelectorAll(".actor"), function (b) {
-        var a = { boton: b, lienzo: b.querySelector("canvas"), w: +b.getAttribute("data-w"), h: +b.getAttribute("data-h"), fila: 0, cuadro: 0, im: new Image(),
-          filas: b.getAttribute("data-filas").split(";").map(function (f) { f = f.split("|"); f[2] = f[2].split(",").map(Number); f[3] = f[3].split(",").map(Number); return f; }) };
-        a.dura = function () { return a.filas[a.fila][2]; };
-        a.im.onload = function () { a.listo = true; mostrar(a); if (a === va) armarTira(); else andar(a); };
-        a.im.src = "img/pixel/tiras/m_" + b.getAttribute("data-actor") + ".png";
-        b.addEventListener("click", function () { elegir(a); }); return a;
-      });
-      tiras.addEventListener("pointerleave", function () { encima = false; andar(va); });
-      tiras.addEventListener("keydown", function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && va.listo) { e.preventDefault(); detener(true); ir(va.cuadro + d); } });
+      var girar = function (n) {   // de a un puesto por vez: así cada uno sale por un lado y entra por el otro
+        if (girando) return; girando = true; faltan = n; clearTimeout(reloj); pintar(actores[va], actores[va].quieto, 0); paso();
+      };
+      var paso = function () {
+        var s = faltan > 0 ? 1 : -1; if (!faltan) { girando = false; ronda.classList.remove("gira"); presentar(); return; }
+        faltan -= s; if (quieto) { va = (va + s + N) % N; acomodar(); paso(); return; }
+        ronda.classList.remove("gira"); actores.forEach(function (a, n) { if (Math.abs(puesto(n)) === 3) poner(a, 3 * s); }); void ronda.offsetWidth; ronda.classList.add("gira");   // el de atrás espera por donde va a entrar
+        va = (va + s + N) % N; actores.forEach(function (a, n) { var p = puesto(n); poner(a, Math.abs(p) === 3 ? -3 * s : p); a.boton.setAttribute("aria-pressed", n === va); });
+        setTimeout(paso, 310);
+      };
+      museo.querySelectorAll(".paso-px").forEach(function (b) { b.addEventListener("click", function () { girar(+b.dataset.paso); }); });
+      ronda.addEventListener("keydown", function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); girar(d); } });
+      var dedo = null; ronda.addEventListener("pointerdown", function (e) { dedo = e.clientX; }); ronda.addEventListener("pointerup", function (e) { var d = dedo === null ? 0 : e.clientX - dedo; dedo = null; if (Math.abs(d) > 40) girar(d < 0 ? 1 : -1); });
+      tiras.addEventListener("keydown", function (e) { var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], n = actores[va].filas[fila].dura.length; if (d) { e.preventDefault(); detener(true); cuadro = (cuadro + d + n) % n; mostrar(); } });
       pausa.hidden = false; pausa.classList.toggle("quieta", detenida); pausa.addEventListener("click", function () { detener(!detenida); });
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seVe = es[es.length - 1].isIntersecting; actores.forEach(andar); }).observe(museo); else seVe = true;
-      var ancho = innerWidth; addEventListener("resize", function () { if (va.listo && innerWidth !== ancho) { ancho = innerWidth; armarTira(); } });
-      elegir(actores.filter(function (a) { return a.boton.getAttribute("data-actor") === "guerrero"; })[0]);
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seVe = es[es.length - 1].isIntersecting; andar(); }).observe(ronda); else seVe = true;
+      new ResizeObserver(function () { if (!girando) { acomodar(); animar(fila); } }).observe(ronda);
+      va = actores.findIndex(function (a) { return a.boton.dataset.actor === "guerrero"; }); acomodar(); presentar();
     })();
 
     // =====================================================================================================
