@@ -20,8 +20,8 @@
 <link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=a709a2c3">
-<script src="sitio.js?v=e3a7a64f"></script>
+<link rel="stylesheet" href="sitio.css?v=312c9d6d">
+<script src="sitio.js?v=58309c39"></script>
 </head>
 <body class="de-caso">
 
@@ -80,8 +80,8 @@
 <div class="hojas">
 <section class="hoja">
 <h2 id="mi-rol"><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
-<p lang="es">Hice todo: diseño, interfaz, servidor, base de datos, panel y mostrador. Programé con asistencia de IA (Claude Code). Las decisiones de diseño y de negocio, y la revisión, las hice yo.</p>
-<p lang="en">I made all of it: design, interface, server, database, dashboard and counter. I programmed with AI assistance (Claude Code). I made the design and business decisions and did the review.</p>
+<p lang="es">Decidí el diseño y cómo funciona el negocio: las reservas, el panel del dueño y el mostrador. El código lo escribió Claude Code, y yo probé cada parte.</p>
+<p lang="en">I decided the design and how the business works: the bookings, the owner’s dashboard and the counter. Claude Code wrote the code, and I tested every part.</p>
 <p lang="es">Mi familia evalúa abrir una escuela de surf en Brasil. Quería que vieran cómo funcionaría por dentro antes de invertir.</p>
 <p lang="en">My family is considering opening a surf school in Brazil. I wanted them to see how it would run before investing.</p>
 </section>
@@ -104,8 +104,8 @@
 <h2 id="sin-choques"><span lang="es">Sin choques</span><span lang="en">No clashes</span></h2>
 <p lang="es">Dos personas piden la misma tabla para los mismos días, en el mismo instante. Una se la queda y la otra recibe el aviso.</p>
 <p lang="en">Two people ask for the same board on the same days, at the same instant. One gets it and the other is told right away.</p>
-<p lang="es">Lo decide la base de datos, no la pantalla. Lo probé con 20 pedidos simultáneos: entra uno.</p>
-<p lang="en">The database decides, not the screen. I tested it with 20 simultaneous requests: one gets through.</p>
+<p lang="es">La regla está en la base de datos. La probé con 20 pedidos simultáneos: entra uno.</p>
+<p lang="en">The rule lives in the database. I tested it with 20 simultaneous requests: one gets through.</p>
 <div class="capturas-dos cuerpo">
 <figure class="figura"><video poster="img/web/quila_clip_gana.webp" width="720" height="824" muted loop playsinline preload="none" aria-label="Un cliente envía su solicitud y ve la confirmación con su código de reserva" data-aria-label-en="A customer sends a request and sees the confirmation with a booking code"><source src="img/web/quila_clip_gana.mp4" type="video/mp4"></video><figcaption><span lang="es">Se queda con la tabla.</span><span lang="en">Gets the board.</span></figcaption></figure>
 <figure class="figura"><video poster="img/web/quila_clip_pierde.webp" width="720" height="824" muted loop playsinline preload="none" aria-label="Otro cliente envía la misma solicitud a la vez y lee que esa tabla ya está reservada" data-aria-label-en="Another customer sends the same request at the same time and reads that the board is already booked"><source src="img/web/quila_clip_pierde.mp4" type="video/mp4"></video><figcaption><span lang="es">Recibe el aviso y puede elegir otra.</span><span lang="en">Is told, and can pick another one.</span></figcaption></figure>
@@ -164,7 +164,7 @@
 ) <span class="k">WHERE</span> (tipo = <span class="s">'arriendo'</span> <span class="k">AND</span> estado <span class="k">IN</span> (<span class="s">'PENDIENTE'</span>, <span class="s">'CONFIRMADA'</span>, <span class="s">'ACTIVA'</span>))</code></pre>
 </figure>
 <details class="mas">
-<summary><span lang="es">El servidor no le cree al navegador</span><span lang="en">The server doesn’t trust the browser</span></summary>
+<summary><span lang="es">Lo que revisa el servidor</span><span lang="en">What the server checks</span></summary>
 <p lang="es">El precio lo calcula el servidor, aunque el navegador mande otro. Un carrito se reserva entero o no se reserva, y un doble clic no crea dos reservas.</p>
 <p lang="en">The server works out the price, even if the browser sends a different one. A cart is booked whole or not at all, and a double click doesn’t create two bookings.</p>
 <p lang="es">El trabajador ve los arriendos sin montos ni correos. La clave y el PIN se guardan como hash (scrypt), nunca en texto, y la sesión va en una cookie que el código de la página no puede leer. Como el acceso al panel está a la vista, los correos y teléfonos se guardan ya tapados.</p>

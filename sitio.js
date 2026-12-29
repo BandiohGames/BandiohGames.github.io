@@ -1174,3 +1174,15 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   marcar();
 });
+
+// EL REPORTE DE EJEMPLO (HubLab): cada célula ya viene calculada en el HTML; el botón elige cuál se ve.
+document.addEventListener("DOMContentLoaded", function () {
+  var rep = document.querySelector(".reporte"); if (!rep) return;
+  var botones = [].slice.call(rep.querySelectorAll(".rep-filtro button")), vistas = [].slice.call(rep.querySelectorAll(".vista-reporte"));
+  botones.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      botones.forEach(function (x, k) { x.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      vistas.forEach(function (v, k) { v.hidden = k !== i; });
+    });
+  });
+});

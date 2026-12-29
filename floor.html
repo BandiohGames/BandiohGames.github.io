@@ -20,8 +20,8 @@
 <link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=a709a2c3">
-<script src="sitio.js?v=e3a7a64f"></script>
+<link rel="stylesheet" href="sitio.css?v=312c9d6d">
+<script src="sitio.js?v=58309c39"></script>
 </head>
 <body class="de-caso">
 
@@ -131,16 +131,16 @@
 <h2 id="seccion-2"><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
 <p lang="es">Me encargo de la dirección, el diseño y el arte. El guion lo trabajo con Claude: propone buena parte, y yo corrijo, cambio y conecto lo que escribe.</p>
 <p lang="en">I handle the direction, design and art. I work on the script with Claude: it drafts a good part, and I correct, change and connect what it writes.</p>
-<p lang="es">Programo con Claude Code como asistente. Decido cómo debe sentirse cada cosa, la pruebo jugando y la mando a rehacer cuando no funciona.</p>
-<p lang="en">I program with Claude Code as an assistant. I decide how each thing should feel, test it by playing, and send it back when it doesn’t work.</p>
+<p lang="es">El código lo escribe Claude Code. Yo decido cómo debe sentirse cada cosa, la pruebo jugando y la mando a rehacer cuando no funciona.</p>
+<p lang="en">Claude Code writes the code. I decide how each thing should feel, test it by playing, and send it back when it doesn’t work.</p>
 </section>
 
 <section class="hoja">
 <h2 id="seccion-3"><span lang="es">Qué falta</span><span lang="en">What’s left</span></h2>
 <p lang="es">Las catorce noches ya están armadas, con el ascensor, los pasajeros, la tienda, el guardado y los finales. Falta dibujar a casi todos los personajes: tengo las manos del ascensorista y uno más, sin sus vistas de lado. Parte de los textos también es provisoria.</p>
 <p lang="en">All fourteen nights are in place, with the elevator, the passengers, the shop, saving and the endings. Most of the characters are still to be drawn: I have the operator’s hands and one more, without its side views. Part of the text is also a placeholder.</p>
-<p lang="es">Después toca jugar las catorce noches seguidas, probarlo con otras personas y traducirlo al inglés.</p>
-<p lang="en">After that comes playing all fourteen nights in a row, testing it with other people and translating it into English.</p>
+<p lang="es">En noviembre lo probaron dos amigos. Después toca jugar las catorce noches seguidas, probarlo con más personas y traducirlo al inglés.</p>
+<p lang="en">Two friends tried it in November. After that comes playing all fourteen nights in a row, testing it with more people and translating it into English.</p>
 </section>
 
 <section class="hoja">
@@ -168,8 +168,8 @@
 <h2 id="seccion-5"><span lang="es">El ascensor, por dentro</span><span lang="en">The elevator, from the inside</span></h2>
 <div class="con-codigo">
 <div><div class="parte"><h3><span lang="es">La física</span><span lang="en">The physics</span></h3>
-<p lang="es">No uso la física de Godot: la calculo a mano para controlar cómo se siente. La palanca pide una velocidad y la cabina la alcanza de a poco. Cada pasajero suma peso, así que llena cuesta más frenarla.</p>
-<p lang="en">I don’t use Godot’s physics: I calculate it by hand to control how it feels. The lever asks for a speed and the car gets there gradually. Each passenger adds weight, so a full car is harder to stop.</p></div></div>
+<p lang="es">El ascensor no usa la física de Godot: la calcula un código aparte, para poder ajustar cómo se siente. La palanca pide una velocidad y la cabina la alcanza de a poco. Cada pasajero suma peso, así que llena cuesta más frenarla.</p>
+<p lang="en">The elevator doesn’t use Godot’s physics: separate code calculates it, so I can adjust how it feels. The lever asks for a speed and the car gets there gradually. Each passenger adds weight, so a full car is harder to stop.</p></div></div>
 <figure class="codigo">
 <div class="codigo-barra"><b>ascensor.gd</b><span lang="es">Godot, un paso de la física (abreviado)</span><span lang="en">Godot, one physics step (shortened)</span></div>
 <pre tabindex="0"><code><span class="k">func</span> velocidad_objetivo() -&gt; <span class="k">float</span>:

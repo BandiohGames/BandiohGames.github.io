@@ -20,8 +20,8 @@
 <link rel="preload" href="fuentes/LibreFranklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=a709a2c3">
-<script src="sitio.js?v=e3a7a64f"></script>
+<link rel="stylesheet" href="sitio.css?v=312c9d6d">
+<script src="sitio.js?v=58309c39"></script>
 </head>
 <body class="de-caso">
 
@@ -85,8 +85,8 @@
 <div class="hojas">
 <section class="hoja">
 <h2 id="mi-rol"><span lang="es">Mi rol</span><span lang="en">My role</span></h2>
-<p lang="es">Hice todo: datos, servidor, interfaz, gráficos, animaciones y sonido. Programé con asistencia de IA. Las reglas de entrenamiento, el diseño y las pruebas en uso real los decidí yo.</p>
-<p lang="en">I made all of it: data, server, interface, charts, animations and sound. I programmed with AI assistance. I set the training rules, the design and the real-use testing.</p>
+<p lang="es">Es un proyecto mío de principio a fin. Decidí las reglas de entrenamiento y el diseño, y la probé en mis propios entrenamientos. El código lo escribió la IA.</p>
+<p lang="en">It’s my own project from start to finish. I set the training rules and the design, and tested it in my own workouts. AI wrote the code.</p>
 <p class="nota" lang="es">La demo abre con datos inventados y sin crear cuenta.</p>
 <p class="nota" lang="en">The demo opens with made-up data and no account.</p>
 </section>
@@ -154,8 +154,8 @@
 
 <section class="hoja">
 <h2 id="migracion"><span lang="es">Una planilla con todas sus versiones</span><span lang="en">A spreadsheet with all its versions</span></h2>
-<p lang="es">Partió en Google Apps Script, con una planilla como base de datos, y la pasé a React, Node y PostgreSQL. Reescribir no fue lo difícil. La planilla había cambiado de forma muchas veces: filas viejas sin la columna «nota», ejercicios renombrados y la nutrición guardada varias veces por día.</p>
-<p lang="en">It started on Google Apps Script, with a spreadsheet as its database, and I moved it to React, Node and PostgreSQL. Rewriting wasn’t the hard part. The spreadsheet had changed shape many times: old rows missing the “note” column, renamed exercises and nutrition saved several times a day.</p>
+<p lang="es">Partió en Google Apps Script, con una planilla como base de datos, y la pasé a React, Node y PostgreSQL. Lo que más costó fueron los datos. La planilla había cambiado de forma muchas veces: filas viejas sin la columna «nota», ejercicios renombrados y la nutrición guardada varias veces por día.</p>
+<p lang="en">It started on Google Apps Script, with a spreadsheet as its database, and I moved it to React, Node and PostgreSQL. The data was the hardest part. The spreadsheet had changed shape many times: old rows missing the “note” column, renamed exercises and nutrition saved several times a day.</p>
 <p lang="es">Hice un script que ordena todo eso y se puede correr varias veces sin duplicar. Primero en modo prueba, que deshace todo al final. Así llegaron mis 244 series.</p>
 <p lang="en">I wrote a script that sorts all of it out and can run many times without duplicating anything. First as a dry run, which rolls everything back at the end. That’s how my 244 sets got across.</p>
 </section>
@@ -222,7 +222,7 @@
 <p lang="en">Now a missing file answers 404 and the corrupted cache is wiped. The app looks for the new version first, and reloads itself when it finds one, never in the middle of a workout.</p>
 </details>
 <details class="mas">
-<summary><span lang="es">Una IA que no puede improvisar</span><span lang="en">An AI that can’t improvise</span></summary>
+<summary><span lang="es">Lo que el coach tiene permitido</span><span lang="en">What the coach is allowed to do</span></summary>
 <p lang="es">Tiene prohibido diagnosticar o recetar. Ante dolor fuerte, hinchazón o mareo, recomienda ver a un profesional. Nunca toca la base de datos: pide una de seis herramientas y el servidor la ejecuta. Hay un tope de 20 mensajes por día por cuenta, y si Gemini falla, la app sigue con el coach de reglas.</p>
 <p lang="en">It’s forbidden to diagnose or prescribe. With strong pain, swelling or dizziness, it recommends seeing a professional. It never touches the database: it asks for one of six tools and the server runs it. There’s a cap of 20 messages per day per account, and if Gemini fails, the app carries on with the rules-based coach.</p>
 <p lang="es">Las pruebas usan un Gemini falso con respuestas guionadas, así no gastan cuota ni cambian de un día a otro.</p>

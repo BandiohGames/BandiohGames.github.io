@@ -661,6 +661,42 @@ html:has(.de-caso) { scroll-padding-top: 40px; }
 /* UN CASO POR CAPÍTULOS: cada tema en su ficha y con su faja. Las listas van repartidas en columnas; el código, con su explicación al lado. */
 .capitulo .faja { margin-bottom: clamp(28px, 3vw, 40px); }
 .capitulo > .ancho > p { max-width: 68ch; }
+/* el reporte de ejemplo de HubLab (_generador/reporte.py). Los tres colores de estado, revisados sobre este verde con daltonismo */
+.reporte { --e0: #2fb886; --e1: #5b8def; --e2: #c98a1e; }
+.rep-hoja { padding: clamp(16px, 2.4vw, 28px); background: #0a281e; border: 1px solid var(--raya); }
+.rep-filtro { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: -6px -12px 0; }
+.rep-filtro button { min-height: 44px; padding: 8px 12px; border: 0; background: none; color: var(--tinta); font: 600 var(--t-chico)/1.2 "Libre Franklin", sans-serif; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.rep-filtro button[aria-pressed="true"] { background: var(--boton); color: var(--boton-tinta); text-decoration: none; }
+.reporte .rep-leyenda { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; color: var(--tenue); font-size: var(--t-chico); }
+.rep-leyenda i { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 2px; }
+.reporte .e0 { background: var(--e0); } .reporte .e1 { background: var(--e1); } .reporte .e2 { background: var(--e2); }
+.rep-cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 24px; margin: 20px 0 0; padding: 16px 0; border-block: 1px solid var(--raya); }
+.rep-cifras dt { color: var(--tenue); font-size: var(--t-chico); line-height: 1.3; }
+.rep-cifras dd { margin: 2px 0 0; font-size: 2.25rem; font-weight: 700; line-height: 1.1; }
+.reporte h3 { margin: 24px 0 12px; font-size: var(--t-base); font-weight: 700; line-height: 1.3; }
+.rep-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.rep-semanas, .rep-celulas { margin: 0; padding: 0; list-style: none; }
+.rep-semanas { display: grid; grid-template-columns: repeat(8, 1fr); height: 208px; }
+.rep-semanas li, .rep-celulas li { position: relative; margin: 0; }
+.rep-semanas li { display: grid; grid-template-rows: 22px minmax(0, 1fr) 24px; justify-items: center; font-size: var(--t-codigo); line-height: 22px; }
+.rep-semanas .eje { width: 100%; border-top: 1px solid var(--raya); color: var(--tenue); text-align: center; }
+.rep-semanas b { align-self: end; font-weight: 600; transform: translateY(calc((1 - var(--alto)) * 162px)); }
+.pila { display: flex; flex-direction: column-reverse; gap: 2px; align-self: end; width: min(24px, 70%); height: calc(var(--alto) * 100%); }
+.pila i, .rep-tira i { flex: var(--n) 0 0; min-width: 0; min-height: 0; }
+.pila i:last-child { border-radius: 4px 4px 0 0; } .rep-tira i:last-child { border-radius: 0 4px 4px 0; }
+.rep-celulas { display: grid; align-content: space-between; height: 208px; }
+.rep-celulas li { display: grid; grid-template-columns: 88px minmax(0, 1fr) 24px; gap: 10px; align-items: center; min-height: 30px; font-size: var(--t-chico); }
+.rep-celulas b { font-weight: 600; text-align: right; }
+.rep-tira { display: flex; gap: 2px; width: calc(var(--ancho) * 100%); height: 16px; }
+.rep-celulas .aparte { opacity: .45; }
+.dato { position: absolute; z-index: 2; bottom: calc(100% + 4px); left: 50%; width: max-content; max-width: 230px; padding: 6px 10px; transform: translateX(-50%); background: var(--tinta); color: #0a281e; font-size: var(--t-codigo); line-height: 1.35; text-align: center; opacity: 0; pointer-events: none; }
+li:hover > .dato { opacity: 1; }
+.rep-semanas li:nth-child(n + 6) .dato { left: auto; right: 0; transform: none; } .rep-semanas li:nth-child(-n + 3) .dato { left: 0; transform: none; }
+.reporte table { width: 100%; border-collapse: collapse; font-size: var(--t-chico); line-height: 1.35; }
+.reporte :is(th, td) { padding: 9px 12px 9px 0; border-top: 1px solid var(--raya); text-align: left; font-weight: 400; }
+.reporte th { border-top: 0; color: var(--tenue); }
+.reporte :is(th, td):nth-child(n + 3) { width: 5.5em; padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .rep-cifras { grid-template-columns: 1fr 1fr; } .rep-par { grid-template-columns: minmax(0, 1fr); } .reporte :is(th, td):nth-child(n + 3) { width: 4.6em; } }
 .partes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 3.4vw, 48px) 24px; align-items: start; }
 .partes.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .partes > * { padding-right: 12px; }
