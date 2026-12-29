@@ -443,8 +443,16 @@ figcaption { margin-top: 18px; font-size: var(--t-chico); line-height: 1.5; colo
   .ia-indice p { margin-top: 2px; }
 }
 @media (min-width: 761px) and (max-width: 1000px) { .ia-indice { grid-template-columns: 1fr 1fr; gap: 0 32px; } }
-@media (max-width: 760px) { .ia-escena { aspect-ratio: 5 / 4; margin-inline: calc(-1 * var(--margen)); } }
-/* con la lista debajo, la imagen no se queda pegada al menú: pasaba por encima de los botones. Si al tocar un paso casi no se ve, sitio.js la acerca */
+@media (max-width: 760px) {
+  .ia-escena { aspect-ratio: 5 / 4; margin-inline: calc(-1 * var(--margen)); }
+  /* plegada: se ven los cuatro títulos y el texto del elegido, para que la lista quepa bajo el dibujo */
+  .ia-obra { row-gap: 10px; }
+  .plegable .ia-indice li { padding: 0; }
+  .plegable .ia-indice li:not([aria-current]) p { display: none; }
+  .plegable .ia-indice h3 { font-size: 1.2rem; }
+  .plegable .ia-indice p { margin: 2px 0 10px; }
+}
+/* con la lista debajo, la imagen no se queda pegada al menú: pasaba por encima de los botones. Si al tocar un paso quedó casi fuera, sitio.js la acerca */
 
 /* la gorra, en Juegos: el modelo suelto sobre el papel, como el mapache, y el texto a su lado */
 .ia-lado > p { margin: 18px 0 0; }

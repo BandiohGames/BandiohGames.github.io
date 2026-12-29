@@ -310,15 +310,31 @@
       });
     })();
 
-    // LOS PASOS de Juegos y Web: la lista marca el elegido y avisa a su dibujo
+    // LOS PASOS de «cómo trabajo con IA» (inicio, Juegos y Web). La lista marca el elegido. En el celular se pliega: solo el elegido
+    // muestra su texto (sitio.css), y así el dibujo y los cuatro títulos caben juntos en la pantalla
+    var angosto = window.matchMedia("(max-width: 760px)");
+    var lista = function (obra) {
+      var filas = [].slice.call(obra.querySelectorAll(".ia-indice li")), va = 1;
+      var marca = function (k) {
+        va = k;
+        filas.forEach(function (f, i) {
+          var b = f.querySelector("button"), si = i === k - 1; if (si) f.setAttribute("aria-current", "step"); else f.removeAttribute("aria-current");
+          if (angosto.matches) b.setAttribute("aria-expanded", si); else b.removeAttribute("aria-expanded");
+        });
+      };
+      obra.classList.add("plegable"); marca(1);
+      if (angosto.addEventListener) angosto.addEventListener("change", function () { marca(va); });
+      return { filas: filas, marca: marca, acerca: function () {   // si el dibujo quedó casi fuera de la pantalla, la página vuelve a él
+        var r = obra.firstElementChild.getBoundingClientRect(), cab = document.querySelector(".cab").getBoundingClientRect().bottom;
+        var mueve = 0, sobra = r.top - cab, falta = filas[0].parentNode.getBoundingClientRect().bottom - innerHeight;
+        if (Math.min(r.bottom, innerHeight) - Math.max(r.top, cab) < r.height * (angosto.matches ? 0.8 : 0.66)) mueve = sobra;
+        else if (angosto.matches && falta > 0 && sobra > 0) mueve = Math.min(falta, sobra);   // el texto que se abrió empujó la lista: sube lo justo, sin tapar el dibujo
+        if (mueve) scrollBy({ top: mueve, behavior: quieto ? "instant" : "smooth" });
+      } };
+    };
     var pasos = function (obra, cambia) {
-      var filas = [].slice.call(obra.querySelectorAll(".ia-indice li"));
-      var ir = function (k) { filas.forEach(function (f, i) { if (i === k - 1) f.setAttribute("aria-current", "step"); else f.removeAttribute("aria-current"); }); cambia(k, filas[k - 1]); };
-      filas.forEach(function (f, i) { f.querySelector("button").addEventListener("click", function () {
-        ir(i + 1);
-        var dibujo = obra.firstElementChild, r = dibujo.getBoundingClientRect(), tapa = document.querySelector(".cab").getBoundingClientRect().bottom;   // con la lista debajo, el dibujo vuelve a la vista si quedó arriba
-        if (getComputedStyle(obra).gridTemplateColumns.split(" ").length < 2 && r.top < tapa - r.height * 0.35) window.scrollTo({ top: window.scrollY + r.top - tapa, behavior: quieto ? "auto" : "smooth" });
-      }); });
+      var l = lista(obra), ir = function (k) { l.marca(k); cambia(k, l.filas[k - 1]); };
+      l.filas.forEach(function (f, i) { f.querySelector("button").addEventListener("click", function () { ir(i + 1); l.acerca(); }); });
       return ir;
     };
 
@@ -334,7 +350,7 @@
     var ponerToma = function () {};
     (function () {
       var v = document.getElementById("toma-ia"); if (!v || !window.fetch || !window.Promise || !("IntersectionObserver" in window)) return;
-      var escena = v.parentNode, foto = escena.querySelector("canvas"), filas = [].slice.call(document.querySelectorAll(".ia-indice li"));
+      var escena = v.parentNode, foto = escena.querySelector("canvas"), pasosIA = lista(escena.parentNode), filas = pasosIA.filas;
       var n = v.getAttribute("data-tramos").split(",").map(Number), TRAMOS = filas.map(function (f, i) { return [n[i * 2], n[i * 2 + 1]]; });
       var paso = 0, turno = 0, moviendo = false, visible = false, carga = null;
 
@@ -377,7 +393,7 @@
       var ir = function (k) {
         var ini = TRAMOS[k - 1][0], fin = TRAMOS[k - 1][1], mio = ++turno, seguido = paso === k - 1 && !moviendo;   // el próximo parte justo donde quedó este: la toma no se corta
         paso = k; moviendo = true; v.pause(); nombrar();
-        filas.forEach(function (f, i) { if (i === k - 1) f.setAttribute("aria-current", "step"); else f.removeAttribute("aria-current"); });
+        pasosIA.marca(k);
         escena.classList.toggle("con-otro", k < filas.length);
         trae().then(function () {
           if (mio !== turno) return;
@@ -393,11 +409,7 @@
         trae().then(function () { return mio === turno && salta(TRAMOS[paso - 1][1]); }).then(function () { if (mio === turno) moviendo = false; suelta(); });
       };
       ponerToma();
-      filas.forEach(function (f, i) { f.querySelector("button").addEventListener("click", function () { ir(i + 1); acercar(); }); });
-      var acercar = function () {   // en una pantalla baja, el paso que se toca puede quedar lejos de la imagen: si se ve menos de dos tercios, la página vuelve a ella
-        var r = escena.getBoundingClientRect(), cab = document.querySelector(".cab").getBoundingClientRect().bottom;
-        if (Math.min(r.bottom, innerHeight) - Math.max(r.top, cab) < r.height * 0.66) scrollBy({ top: r.top - cab, behavior: quieto ? "instant" : "smooth" });
-      };
+      filas.forEach(function (f, i) { f.querySelector("button").addEventListener("click", function () { ir(i + 1); pasosIA.acerca(); }); });
       v.addEventListener("click", function () { if (paso && paso < filas.length) ir(paso + 1); });
       var mide = function () {
         var r = escena.getBoundingClientRect(), se = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
