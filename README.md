@@ -36,8 +36,8 @@ Después abre <http://localhost:8080/>.
 | `fuentes/` | Letras con licencia SIL Open Font License |
 | `img/` | Imágenes y videos de los proyectos |
 
-Lo hice con Claude Code como asistente. Los juegos y los dibujos son míos: si quieres usar algo, escríbeme desde el sitio.
+Decidí el diseño y Claude Code escribió el código. Los juegos y los dibujos son míos: si quieres usar algo, escríbeme desde el sitio.
 
 ## In English
 
-My personal site: video games, web apps and pixel art, in Spanish and English. It uses plain HTML, CSS and JavaScript, with no frameworks. The 3D objects are drawn by my own code, with no graphics card. To run it locally: `python herramientas/servir.py`, then open <http://localhost:8080/>.
+My personal site: video games, web apps and pixel art, in Spanish and English. It uses plain HTML, CSS and JavaScript, with no frameworks. The 3D objects are drawn by the site's own code, with no graphics card. I made the design calls and Claude Code wrote the code. To run it locally: `python herramientas/servir.py`, then open <http://localhost:8080/>.
