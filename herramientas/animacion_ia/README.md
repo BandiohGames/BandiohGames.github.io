@@ -1,4 +1,11 @@
-# La animación de «Cómo trabajo con IA»
+# La gorra de Juegos
+
+La gorra que gira en Juegos es un modelo, no un video: `gorra3d.py` lo arma y `sitio.js` lo dibuja. Usa la misma carpeta de trabajo que `gorra.py`:
+
+    blender --background --factory-startup --python herramientas/animacion_ia/gorra3d.py -- <trabajo> <piezas.json>
+    python herramientas/animacion_ia/gorra3d.py <piezas.json>
+
+## El video anterior
 
 `gorra.py` se ejecuta con Blender 5.2 sobre una carpeta de trabajo que tiene copias de tres archivos de Your Floor, Sir?: `glb/gorra.glb`, `tex/props/uniforme.png` y `HotelHUD.ttf`.
 Guarda 216 cuadros a 20 por segundo. Las letras están dentro del video, así que hay uno por idioma (`en`) y otro cuadrado para el celular (`chico`).

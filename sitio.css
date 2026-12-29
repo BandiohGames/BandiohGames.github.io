@@ -446,11 +446,70 @@ figcaption { margin-top: 18px; font-size: var(--t-chico); line-height: 1.5; colo
 @media (max-width: 760px) { .ia-escena { aspect-ratio: 5 / 4; margin-inline: calc(-1 * var(--margen)); } }
 /* con la lista debajo, la imagen no se queda pegada al menú: pasaba por encima de los botones. Si al tocar un paso casi no se ve, sitio.js la acerca */
 
-/* la gorra, en Juegos: el video va de lado a lado de la pantalla, con el borde nítido, como una sala del museo; debajo, qué pasó */
-.caso-ia { margin: 28px calc(50% - 50vw) 0; }
-.caso-ia video { display: block; width: 100%; height: auto; aspect-ratio: 2; max-height: 860px; object-fit: cover; background: #21100f; }
-.caso-ia figcaption { max-width: 700px; margin: 24px auto 0; text-align: center; font-size: var(--t-base); color: var(--tinta); }
-.caso-ia figcaption .nota { margin-top: 10px; }
+/* la gorra, en Juegos: el modelo suelto sobre el papel, como el mapache, y el texto a su lado */
+.ia-lado > p { margin: 18px 0 0; }
+.ia-lado > .ia-indice + p { padding-top: 16px; border-top: 1px solid var(--raya); }
+.ia-lado > .nota { margin-top: 12px; }
+.ia-gorra, .ia-web { align-items: center; }
+.gorra { --lado: 480px; place-self: center; }
+.gorra > * { image-rendering: auto; }
+@media (min-width: 1001px) {
+  .ia-gorra { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ia-gorra > .objeto, .ia-web > .rack { grid-area: 1 / 2; }
+  .ia-gorra > .objeto { margin-block: -24px; }   /* el dibujo deja aire arriba y abajo para girar: la sección no crece por eso */
+  .ia-gorra > .ia-lado, .ia-web > .ia-lado { grid-area: 1 / 1; }
+}
+@media (max-width: 760px) { .gorra { --lado: 300px; } }
+
+/* el catálogo de Quila, en Web: las mismas ocho tablas pasan de tarjetas a estar de pie y luego acostadas sobre la regla. Las medidas van en
+   centésimos del ancho (cqw); sitio.js solo cambia data-paso */
+.rack { position: relative; container-type: inline-size; aspect-ratio: 100 / 67; font-size: 14px; line-height: 1.25; color: var(--tinta); }
+.rack { --u: .165cqw; --pie: 60cqw; --alza: 1; --x0: 25cqw; --y0: 8.5cqw; --alto: 7.25cqw; --acuesta: .65; --tx: 25.5cqw; --ty: 28.5cqw; --tw: 23.5cqw; --sube: 4.5cqw; }
+:where(.rack > *, .rack .capa > *) { position: absolute; left: 0; top: 0; }
+.rack .capa { inset: 0; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+.rack[data-paso="1"] .tarjetas, .rack[data-paso="2"] .de-pie, .rack[data-paso="3"] .regla, .rack[data-paso="4"] .regla { opacity: 1; visibility: visible; transition: opacity .35s .45s, visibility 0s .2s; }
+.rack img { display: block; }
+.rack b { font-weight: 740; }
+
+.tarjetas > div { left: calc(var(--c) * var(--tx)); top: calc(var(--sube) + var(--f) * var(--ty)); width: var(--tw); display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-bottom: 1.4cqw; border: 1px solid var(--raya); background: var(--fondo); }
+.tarjetas img { grid-column: 1 / -1; width: 100%; height: auto; margin-bottom: 1.2cqw; }
+.tarjetas b { grid-column: 1 / -1; } .tarjetas > div > :not(img) { padding: 0 1.2cqw; }
+
+.tabla { transition: transform .85s cubic-bezier(.65, 0, .2, 1) calc(var(--i) * 25ms), opacity .25s; will-change: auto; }
+.tabla img { width: auto; height: calc(var(--cm) * var(--u)); max-width: none; }
+.tabla .antes { position: absolute; inset: 0; } .tabla .antes, .tabla .nueva { transition: opacity .5s calc(.25s + var(--i) * 90ms); }
+.rack:not([data-paso="4"]) .nueva, .rack[data-paso="4"] .antes { opacity: 0; }
+.rack[data-paso="1"] .tabla { opacity: 0; transform: translate(calc(var(--c) * var(--tx) + var(--tw) / 2), calc(var(--sube) + var(--f) * var(--ty) + var(--tw) * .375)) translate(-50%, -50%) scale(.36); }
+.rack[data-paso="2"] .tabla { transform: translate(calc((var(--i) + .5) * 12.5cqw), calc(var(--pie) - var(--cm) * var(--u) * var(--alza) / 2)) translate(-50%, -50%) scale(var(--alza)); }
+.rack:is([data-paso="3"], [data-paso="4"]) .tabla { transform: translate(calc(var(--x0) + var(--cm) * var(--u) * var(--acuesta) / 2), calc(var(--y0) + (var(--i) + .5) * var(--alto))) translate(-50%, -50%) rotate(90deg) scale(var(--acuesta)); }
+
+/* tu estatura: la misma línea, que gira con las tablas */
+.rack > .linea { z-index: 1; width: 100cqw; height: 0; border-top: 2px dashed var(--boton); transform-origin: 0 0; transform: translate(0, calc(var(--pie) - 170 * var(--u) * var(--alza))); transition: transform .85s cubic-bezier(.65, 0, .2, 1), opacity .25s; }
+.rack:is([data-paso="3"], [data-paso="4"]) .linea { transform: translate(calc(var(--x0) + 170 * var(--u) * var(--acuesta)), var(--y0)) rotate(90deg) scaleX(calc(var(--largo, 58) / 100)); }
+.rack[data-paso="1"] :is(.linea, .tu) { opacity: 0; }
+.rack > .tu { color: var(--boton); font-weight: 740; white-space: nowrap; transition: opacity .25s .5s; transform: translate(0, calc(var(--pie) - 170 * var(--u) * var(--alza) - 1.6em)); }
+.rack:is([data-paso="3"], [data-paso="4"]) .tu { transform: translate(calc(var(--x0) + 170 * var(--u) * var(--acuesta)), 0) translateX(-50%); }
+
+.de-pie { border: 0; } .de-pie::before { content: ""; position: absolute; left: 0; right: 0; top: var(--pie); border-top: 1px solid var(--tenue); }
+.de-pie > div { left: calc(var(--i) * 12.5cqw); top: calc(var(--pie) + 1.2cqw); width: 12.5cqw; text-align: center; font-weight: 740; }
+
+.regla > i { left: calc(var(--x0) + var(--x) * var(--u) * var(--acuesta)); top: calc(var(--y0) - 1.7em); height: calc(8 * var(--alto) + 1.7em); font-size: 13px; font-style: normal; color: var(--tenue); white-space: nowrap; }
+.regla > i { translate: -50% 0; }
+.regla > i::after { content: ""; position: absolute; left: 50%; top: 1.7em; bottom: 0; border-left: 1px solid var(--raya); }
+.regla > div { top: calc(var(--y0) + var(--i) * var(--alto)); width: 100%; height: var(--alto); display: grid; grid-template-columns: var(--x0) 1fr 24cqw 9cqw; align-items: center; border-top: 1px solid var(--raya); }
+.regla b { grid-column: 1; padding-right: 10px; } .regla .mide { grid-column: 3; font-weight: 740; } .regla small { display: block; font-size: 13px; font-weight: 400; color: var(--tenue); }
+.regla .precio, .regla img { grid-column: 4; grid-row: 1; justify-self: end; transition: opacity .4s; }
+.regla img { width: auto; height: calc(var(--alto) - 8px); }
+.rack:not([data-paso="4"]) .regla img, .rack[data-paso="4"] .regla .precio { opacity: 0; }
+@media (max-width: 760px) {
+  .rack { --pie: 88cqw; --alza: 1.24; --x0: 1cqw; --y0: 12cqw; --alto: 12.6cqw; --acuesta: 1; --ty: 49cqw; --sube: 8cqw; --largo: 101; aspect-ratio: 100 / 113; font-size: 13px; }
+  .tarjetas > div { grid-template-columns: minmax(0, 1fr); align-content: start; } .tarjetas b { min-height: 2.5em; font-size: 12px; } .tarjetas > div > :not(img) { padding: 0 .8cqw; }
+  .de-pie span { display: none; }
+  .regla > div { grid-template-columns: 1fr 33cqw 13cqw; } .regla b, .regla .mide { grid-column: 2; padding: 0; } .regla b { align-self: end; } .regla .mide { align-self: start; } .regla small { display: none; }
+  .regla .precio, .regla img { grid-column: 3; grid-row: 1 / 3; }
+  .regla img { height: calc(var(--alto) - 10px); }
+}
+.quieto .rack * { transition: none !important; }   /* (gana a las reglas de cada paso) */
 .pasos { counter-reset: paso; padding: 0; list-style: none; }
 .pasos li { position: relative; padding-top: 20px; counter-increment: paso; border-top: 3px solid var(--raya); }
 .pasos li::after { content: ""; position: absolute; inset: -3px 0 auto; height: 3px; background: var(--boton); transform: scaleX(var(--va, 0)); transform-origin: 0 50%; }
@@ -463,8 +522,6 @@ figcaption { margin-top: 18px; font-size: var(--t-chico); line-height: 1.5; colo
 .experiencia dt { font-size: var(--t-h3); font-weight: 740; line-height: 1.2; }
 .experiencia dd { margin: 0 0 14px; }
 .experiencia .cuando { margin: 4px 0 12px; color: var(--tenue); }
-.ia-lista { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--raya); }
-.ia-lista p { max-width: 64ch; margin-inline: auto; text-align: center; }
 .herramientas { margin-top: 34px; }
 .herramientas > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--raya); }
 .herramientas dt { color: var(--tenue); }
@@ -988,8 +1045,6 @@ html.lupa :is(main .figura, .recorrido) :is(img, video) { cursor: none; }
   .compuesto .flota { width: 27%; }
   .codigo pre { margin-inline: calc(-1 * var(--margen)); padding-inline: var(--margen); }
   .pasos .codigo pre { margin-inline: 0; padding: 16px; }
-  .caso-ia video { aspect-ratio: 1; }
-  .caso-ia figcaption { padding-inline: var(--margen); }
   .tele-controles { grid-template-columns: 1fr auto auto; }
   .tele-marca { display: none; }
 }

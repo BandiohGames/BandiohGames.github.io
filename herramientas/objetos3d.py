@@ -34,8 +34,8 @@ def leer(ruta):
                    dato(a['TEXCOORD_0']) if 'TEXCOORD_0' in a else np.zeros((len(v), 2)), dato(p['indices']).reshape(-1, 3), PIEZAS.get(nodo['name'], 0))
 
 
-def exportar(nombre, modelo):
-    partes = list(leer(os.path.join(JUEGO, 'models', 'props', modelo + '.glb')))
+def exportar(nombre, modelo, partes=None):   # `partes`: las piezas ya leídas (la gorra, que arma animacion_ia/gorra3d.py)
+    partes = partes or list(leer(os.path.join(JUEGO, 'models', 'props', modelo + '.glb')))
     for otro, porte, desde in SUELTAS.get(nombre, []):
         for mat, color, v, *resto in leer(os.path.join(JUEGO, 'models', 'props', otro + '.glb')): partes.append((mat, color, np.array(desde) + (v - desde) * porte, *resto))
     telas, lisos = {}, []
@@ -70,7 +70,7 @@ def exportar(nombre, modelo):
         else:
             im, x0, y0, en, w, h = hojas[mat[3:]]; t = uv * [w, h] - [x0, y0]; t = np.clip(t, 0, np.array(im.size) - .01) + [0, en]
         for lado in ((1, -1) if mat.startswith('ax_') else (1,)):   # lo recortado (la reja) se ve por los dos lados
-            tablas.append(np.concatenate([(v - medio) * escala, n * 30000 * lado, t * 30, np.full((len(v), 1), 1000), np.full((len(v), 1), pieza)], 1))
+            tablas.append(np.concatenate([(v - medio) * escala, n * 30000 * lado, t * 30, np.full((len(v), 1), 1500 if mat == 'linea' else 1000), np.full((len(v), 1), pieza)], 1))
             indices.append(caras[:, ::lado] + van); van += len(v)
     tabla = np.concatenate(tablas).round().astype('<i2'); unica, indice = np.unique(tabla, axis=0, return_inverse=True)
     caras = indice.reshape(-1)[np.concatenate(indices)].astype('<u2')

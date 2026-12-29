@@ -310,17 +310,24 @@
       });
     })();
 
-    // LA GORRA (en Juegos): las letras están dentro del video, así que hay uno por idioma, y en el celular uno cuadrado. Al cambiar de
-    // idioma sigue en el mismo segundo.
-    var peli = document.getElementById("peli-ia"), ponerPeli = function () {
-      if (!peli) return;
-      var base = peli.getAttribute("data-base") + (matchMedia("(max-width: 760px)").matches ? "_chico_" : "_") + html.getAttribute("data-l"), t = peli.currentTime, andaba = !peli.paused;
-      if (peli.getAttribute("src") === base + ".mp4") return;
-      peli.poster = base + ".webp"; peli.src = base + ".mp4";
-      if (t) peli.addEventListener("loadedmetadata", function () { peli.currentTime = t; }, { once: true });
-      if (andaba) peli.play().catch(function () {});
+    // LOS PASOS de Juegos y Web: la lista marca el elegido y avisa a su dibujo
+    var pasos = function (obra, cambia) {
+      var filas = [].slice.call(obra.querySelectorAll(".ia-indice li"));
+      var ir = function (k) { filas.forEach(function (f, i) { if (i === k - 1) f.setAttribute("aria-current", "step"); else f.removeAttribute("aria-current"); }); cambia(k, filas[k - 1]); };
+      filas.forEach(function (f, i) { f.querySelector("button").addEventListener("click", function () {
+        ir(i + 1);
+        var dibujo = obra.firstElementChild, r = dibujo.getBoundingClientRect(), tapa = document.querySelector(".cab").getBoundingClientRect().bottom;   // con la lista debajo, el dibujo vuelve a la vista si quedó arriba
+        if (getComputedStyle(obra).gridTemplateColumns.split(" ").length < 2 && r.top < tapa - r.height * 0.35) window.scrollTo({ top: window.scrollY + r.top - tapa, behavior: quieto ? "auto" : "smooth" });
+      }); });
+      return ir;
     };
-    ponerPeli();
+
+    // EL CATÁLOGO DE QUILA (en Web): sitio.css mueve las tablas según data-paso
+    var ponerRack = function () {}, rack = document.querySelector(".rack");
+    if (rack) pasos(rack.parentNode, function (k, fila) {
+      rack.setAttribute("data-paso", k);
+      (ponerRack = function () { rack.setAttribute("aria-label", fila.getAttribute(html.getAttribute("data-l") === "en" ? "data-dice-en" : "data-dice")); })();
+    })(1);
 
     // CÓMO TRABAJO CON IA (en el inicio): una sola toma del juego en cuatro pasos. El primero se mueve al llegar; los demás, al elegirlos.
     // «data-tramos» trae, de cada paso, el segundo en que empieza y el segundo en que queda quieto.
@@ -460,7 +467,7 @@
       try { localStorage.setItem("idioma", nuevo); } catch (e) {}
       traducirAtributos(nuevo);
       pintarCifras();
-      ponerPeli();
+      ponerRack();
       ponerToma();
     });
 
@@ -804,16 +811,19 @@
     // altura de la cámara (positivo, desde arriba; negativo, desde abajo). `giro`: por dónde empieza, en radianes. `lejos`: a cuánto está la cámara. `luz`: más luz para lo oscuro.
     var POSES = {
       mapache: { ladea: 13, mira: 20, giro: 0.55, lejos: 40000 }, ascensor: { ladea: -15, mira: 24, giro: -0.6, lejos: 40000 },
-      moai: { ladea: 13, mira: -10, giro: 0.6, lejos: 34000 }, manivela: { ladea: 34, mira: 18, giro: 0.75, lejos: 34000, luz: 1.5 }
+      moai: { ladea: 13, mira: -10, giro: 0.6, lejos: 34000 }, manivela: { ladea: 34, mira: 18, giro: 0.75, lejos: 34000, luz: 1.5 },
+      gorra: { ladea: 12, mira: 24, giro: 0.5, lejos: 40000, luz: 1.25 }
     };
     if (window.fetch) document.querySelectorAll(".objeto").forEach(function (caja) {
       var SOLO = quieto ? 0 : 0.65, nombre = caja.getAttribute("data-objeto"), lienzo = document.createElement("canvas"), ctx = lienzo.getContext("2d");
-      var M = null, tela, ancho = 0, N = 0, E = 0, imagen, salida, color, fondo, P = POSES[nombre], giro = P.giro, v = SOLO, toma = null, aMano = false, visible = false, corriendo = false, ultimo = 0, reloj = 0;
+      var M = null, tela, ancho = 0, N = 0, E = 0, imagen, salida, color, fondo, LIMPIO = nombre === "gorra", P = POSES[nombre], giro = P.giro, v = SOLO, toma = null, aMano = false, visible = false, corriendo = false, ultimo = 0, reloj = 0;
+      var fino = 1, cuesta = 0;   // (de la gorra) si el equipo no alcanza a dibujarla a tiempo, baja la cantidad de puntos
       // N puntos por lado, cada uno de E × E puntos de la pantalla: siempre enteros, para que ninguno salga más gordo que otro
       var medir = function () {
         var d = window.devicePixelRatio || 1, e = 2 * Math.max(1, Math.round(d)), n = Math.floor(caja.clientWidth * d / e);
+        if (LIMPIO) { e = 1; n = Math.round(Math.min(960, caja.clientWidth * Math.max(1.75, d)) * fino); }   // la gorra se ve como en Blender, sin el aspecto del juego: con más puntos de los que ocupa, que el navegador suaviza al achicar
         if (n < 8 || (n === N && e === E)) return false;
-        N = n; E = e; lienzo.width = lienzo.height = N * E; lienzo.style.width = lienzo.style.height = N * E / d + "px";
+        N = n; E = e; lienzo.width = lienzo.height = N * E; lienzo.style.width = lienzo.style.height = LIMPIO ? caja.clientWidth + "px" : N * E / d + "px";
         imagen = ctx.createImageData(N * E, N * E); salida = new Uint32Array(imagen.data.buffer); color = new Uint32Array(N * N); fondo = new Float32Array(N * N);
         return true;
       };
@@ -825,6 +835,45 @@
         return { sube: sube * M.metro, cable: (0.145 - sube) / 0.145, contra: (0.037 + sube) / 0.037, reja: reja };
       };
       var rad = Math.PI / 180, cl = Math.cos(P.ladea * rad), sl = Math.sin(P.ladea * rad), cm = Math.cos(P.mira * rad), sm = Math.sin(P.mira * rad), c0 = Math.cos(P.giro), s0 = Math.sin(P.giro);
+      // LA GORRA (en Juegos) se modela en cuatro pasos: piezas que se muestran o se esconden (los números, en herramientas/animacion_ia/gorra3d.py).
+      // `obra` va de 0 a 3: los anillos; una línea que da la vuelta y deja 24 tramos; las piezas sueltas; y la tela, que entra detrás de una raya (`corte`)
+      var obra = 0, meta = 0, prisa = 1, DURAN = [3.6, 1.2, 1.7], tapadas = LIMPIO ? new Uint8Array(430) : null, crece = {}, centro = {}, bordes = null, forro = null;
+      var armar = function () {
+        var cierra = suave(0, 0.22, obra), tras = suave(0.36, 1, obra) * 24, j, k;
+        for (j = 0; j < 24; j++) {
+          var de = ((j + 0.5) / 24 - 4 / 24 + 1) % 1, n = (j + 20) % 24;
+          for (k = 0; k < 5; k++) {
+            tapadas[100 + k * 24 + j] = de <= 1 - cierra && obra < 0.22 ? 0 : 1;
+            tapadas[250 + k * 24 + j] = tapadas[100 + k * 24 + j] || !cierra || (de > 1 / 24 && de <= 1 - cierra - 1 / 24) ? 1 : 0;   // las puntas, solo donde el anillo está abierto
+          }
+          tapadas[1 + j] = tras >= n + 0.98 ? 0 : 1;
+          tapadas[400 + j] = obra > 0.17 && obra < 1 && j === (4 + Math.floor(tras + 0.02)) % 24 ? 0 : 1;
+        }
+        crece[30] = obra < 1 ? 1 - suave(0, 0.17, obra) : suave(1, 1.5, obra); crece[31] = suave(1.3, 1.75, obra); crece[32] = crece[33] = suave(1.6, 2, obra);
+        for (k = 30; k < 34; k++) tapadas[k] = crece[k] > 0.01 ? 0 : 1;
+      };
+      // qué lados de cada triángulo se marcan sobre la arcilla: todos, menos los que parten en dos una cara plana del mismo tramo
+      var marcar = function () {
+        var p = M.v, C = M.c, vistos = {}, i, l; bordes = new Uint8Array(C.length); forro = new Uint8Array(C.length);
+        var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9]; for (i = 0; i < p.length; i += 10) if (p[i + 9] < 25) for (l = 0; l < 3; l++) { mn[l] = Math.min(mn[l], p[i + l]); mx[l] = Math.max(mx[l], p[i + l]); }
+        var punto = function (v) { return p[v] + "," + p[v + 1] + "," + p[v + 2]; };
+        for (i = 0; i < C.length; i += 3) {
+          var a = C[i] * 10, b = C[i + 1] * 10, c = C[i + 2] * 10; if (p[a + 9] > 33) continue;
+          var ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2];
+          var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, m = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1, t = [b, c, c, a, a, b]; nx /= m; ny /= m; nz /= m;   // el lado l es el opuesto al vértice l
+          // el forro: lo que mira hacia el centro de la gorra. Mientras la línea gira no se dibuja, para que se vea una sola superficie y no dos con una rendija
+          forro[i] = p[a + 9] < 25 && nx * (p[a] + p[b] + p[c] - 1.5 * (mn[0] + mx[0])) + ny * (p[a + 1] + p[b + 1] + p[c + 1] - 1.5 * (mn[1] + mx[1])) + nz * (p[a + 2] + p[b + 2] + p[c + 2] - 1.5 * (mn[2] + mx[2])) < 0 ? 1 : 0;
+          for (l = 0; l < 3; l++) {
+            var q = [punto(t[l * 2]), punto(t[l * 2 + 1])].sort().join("/") + "/" + p[a + 9], o = vistos[q]; bordes[i + l] = 1;
+            if (o && o[1] * nx + o[2] * ny + o[3] * nz > 0.985) bordes[i + l] = bordes[o[0]] = 0; else vistos[q] = [i + l, nx, ny, nz];
+          }
+        }
+        for (l = 30; l < 34; l++) {   // las piezas sueltas crecen desde su centro
+          var lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (i = 0; i < p.length; i += 10) if (p[i + 9] === l) for (a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], p[i + a]); hi[a] = Math.max(hi[a], p[i + a]); }
+          centro[l] = lo.map(function (x, e) { return (x + hi[e]) / 2; });
+        }
+      };
+      if (LIMPIO) { pasos(caja.parentNode, function (k) { meta = k - 1; prisa = Math.max(1, Math.abs(meta - obra)) * (meta < obra ? 1.6 : 1); if (quieto) { obra = meta; if (k > 1) giro = 0.4; armar(); if (M) dibujar(); } else andar(); }); armar(); }
       // el encuadre: lo que ocupa en una vuelta entera, para que llene el cuadro sin cortarse nunca
       var encuadrar = function () {
         var a = 1e9, b = -1e9, d = 1e9, g = -1e9;
@@ -837,33 +886,47 @@
       };
       var dibujar = function () {
         var p = M.v, n = M.n, X = M.X, Y = M.Y, Z = M.Z, L = M.L, s = Math.sin(giro - P.giro), c = Math.cos(giro - P.giro), k = N / M.porte, i, j, q, an = nombre === "ascensor" ? mover() : null;
+        var izqda = 1e9, dcha = -1e9, alta = 1e9, baja = -1e9;
+        var abierta = LIMPIO && obra < 1, I = abierta ? M.I || (M.I = new Float32Array(n * 3)) : null;   // I: la luz de la cara de adentro
         color.fill(0); fondo.fill(-1e9);
         for (i = 0, j = 0, q = 0; i < n; i++, j += 10, q += 3) {
-          var px = p[j], py = p[j + 1], pieza = p[j + 9];
+          var px = p[j], py = p[j + 1], pz = p[j + 2], pieza = p[j + 9];
+          if (LIMPIO) { if (tapadas[pieza]) continue; if (centro[pieza]) { var ce = centro[pieza], cr = crece[pieza]; px = ce[0] + (px - ce[0]) * cr; py = ce[1] + (py - ce[1]) * cr; pz = ce[2] + (pz - ce[2]) * cr; } }
           if (an && pieza) {
             if (pieza === 1 || pieza === 5) py += an.sube; else if (pieza === 2) py -= an.sube;
             else py = M.polea + (py - M.polea) * (pieza === 3 ? an.cable : an.contra);
             if (pieza === 5) px = M.canto + (px - M.canto) * an.reja;
           }
           // recostarlo, girarlo como sobre un plato, mirarlo desde su altura, achicar con la distancia y caer en un punto entero: el temblor
-          var u = px * c0 + p[j + 2] * s0, w = p[j + 2] * c0 - px * s0, y = u * sl + py * cl; u = u * cl - py * sl; var x = u * c + w * s, z = w * c - u * s;
+          var u = px * c0 + pz * s0, w = pz * c0 - px * s0, y = u * sl + py * cl; u = u * cl - py * sl; var x = u * c + w * s, z = w * c - u * s;
           var h = y * cm - z * sm, f = z * cm + y * sm, e = P.lejos / (P.lejos - f);
-          X[i] = Math.round(N / 2 + (x * e - M.cx) * k); Y[i] = Math.round(N / 2 - (h * e - M.cy) * k); Z[i] = f;
+          X[i] = N / 2 + (x * e - M.cx) * k; Y[i] = N / 2 - (h * e - M.cy) * k; Z[i] = f; if (!LIMPIO) { X[i] = Math.round(X[i]); Y[i] = Math.round(Y[i]); } else { if (X[i] < izqda) izqda = X[i]; if (X[i] > dcha) dcha = X[i]; if (Y[i] < alta) alta = Y[i]; if (Y[i] > baja) baja = Y[i]; }
           // la luz se calcula en los vértices, como en la PlayStation 1: una lámpara tibia arriba a la izquierda, poca luz al otro lado y un canto frío
           u = (p[j + 3] * c0 + p[j + 5] * s0) / 30000; w = (p[j + 5] * c0 - p[j + 3] * s0) / 30000; var ny = p[j + 4] / 30000, b = u * sl + ny * cl; u = u * cl - ny * sl; var a = u * c + w * s, d = w * c - u * s;
           var l = Math.max(0, a * -0.55 + b * 0.6 + d * 0.58), r = Math.pow(Math.max(0, a * 0.86 + b * 0.2 - d * 0.1), 2), o = p[j + 8] / 1000 * (P.luz || 1);
+          if (abierta) { var li = 0.3 + 0.55 * Math.max(0, a * 0.55 - b * 0.6 - d * 0.58); I[q] = o * li * 1.1 * 256; I[q + 1] = o * li * 256; I[q + 2] = o * li * 0.95 * 256; }
           L[q] = o * (0.25 + l * 1.16 + r * 0.16) * 256; L[q + 1] = o * (0.235 + l * 1.0 + r * 0.27) * 256; L[q + 2] = o * (0.27 + l * 0.74 + r * 0.42) * 256;
         }
+        // la tela entra de izquierda a derecha, detrás de una raya que cruza la gorra entera
+        var corte = LIMPIO ? obra <= 2 ? -1 : obra >= 3 ? N : izqda + (dcha - izqda) * suave(2, 3, obra) : 0;
         var C = M.c, T = tela, m = C.length;
         for (i = 0; i < m; i += 3) {
-          var A = C[i], B = C[i + 1], D = C[i + 2], x0 = X[A], y0 = Y[A], x1 = X[B] - x0, y1 = Y[B] - y0, x2 = X[D] - x0, y2 = Y[D] - y0, area = x1 * y2 - x2 * y1;
-          if (area >= 0) continue;   // mira hacia atrás
+          var A = C[i]; if (tapadas && (tapadas[p[A * 10 + 9]] || (abierta && forro[i]))) continue;
+          var B = C[i + 1], D = C[i + 2], x0 = X[A], y0 = Y[A], x1 = X[B] - x0, y1 = Y[B] - y0, x2 = X[D] - x0, y2 = Y[D] - y0, area = x1 * y2 - x2 * y1;
+          var reves = false;
+          if (area >= 0) {   // mira hacia atrás
+            if (!abierta || !area || p[A * 10 + 9] > 24) continue;
+            reves = true; j = B; B = D; D = j; j = x1; x1 = x2; x2 = j; j = y1; y1 = y2; y2 = j; area = -area;   // mientras está abierta, la gorra se ve también por dentro
+          }
           var izq = Math.max(0, Math.min(x0, x0 + x1, x0 + x2)), der = Math.min(N, Math.max(x0, x0 + x1, x0 + x2)) - 1;
           var arr = Math.max(0, Math.min(y0, y0 + y1, y0 + y2)), aba = Math.min(N, Math.max(y0, y0 + y1, y0 + y2)) - 1;
+          if (LIMPIO) { izq = Math.floor(izq); arr = Math.floor(arr); der = Math.min(N - 1, Math.ceil(der + 1)); aba = Math.min(N - 1, Math.ceil(aba + 1)); }
           if (izq > der || arr > aba) continue;
           var ax = y2 / area, ay = -x2 / area, bx = -y1 / area, by = x1 / area, ja = A * 10, jb = B * 10, jd = D * 10, la = A * 3, lb = B * 3, ld = D * 3;
           var z0 = Z[A], zb = Z[B] - z0, zd = Z[D] - z0, u0 = p[ja + 6] / 30, ub = p[jb + 6] / 30 - u0, ud = p[jd + 6] / 30 - u0, v0 = p[ja + 7] / 30, vb = p[jb + 7] / 30 - v0, vd = p[jd + 7] / 30 - v0;
-          var r0 = L[la], rb = L[lb] - r0, rd = L[ld] - r0, g0 = L[la + 1], gb = L[lb + 1] - g0, gd = L[ld + 1] - g0, b0 = L[la + 2], bb = L[lb + 2] - b0, bd = L[ld + 2] - b0;
+          var Q = reves ? I : L, r0 = Q[la], rb = Q[lb] - r0, rd = Q[ld] - r0, g0 = Q[la + 1], gb = Q[lb + 1] - g0, gd = Q[ld + 1] - g0, b0 = Q[la + 2], bb = Q[lb + 2] - b0, bd = Q[ld + 2] - b0;
+          var arcilla = LIMPIO && corte < N && p[ja + 9] < 34 && obra >= 0.22, g1 = 0, g2 = 0, g3 = 0;   // cuántos puntos hay de cada vértice a su lado opuesto: con eso se marca la malla
+          if (arcilla) { var ar = -area; if (bordes[i]) g1 = ar / Math.hypot(x2 - x1, y2 - y1); if (bordes[i + (reves ? 2 : 1)]) g2 = ar / Math.hypot(x2, y2); if (bordes[i + (reves ? 1 : 2)]) g3 = ar / Math.hypot(x1, y1); }
           for (var yy = arr; yy <= aba; yy++) {
             var w1 = (izq + 0.5 - x0) * ax + (yy + 0.5 - y0) * ay, w2 = (izq + 0.5 - x0) * bx + (yy + 0.5 - y0) * by;
             for (var xx = izq, o2 = yy * N + izq; xx <= der; xx++, o2++, w1 += ax, w2 += bx) {
@@ -872,6 +935,12 @@
               var t = ((v0 + w1 * vb + w2 * vd) | 0) * ancho + ((u0 + w1 * ub + w2 * ud) | 0) << 2;
               if (!T[t + 3]) continue;   // los huecos de la reja
               fondo[o2] = zz;
+              if (LIMPIO) {
+                var tR = T[t], tG = T[t + 1], tH = T[t + 2];
+                if (arcilla && xx >= corte) { tR = 138; tG = 134; tH = 130; if ((g1 && (1 - w1 - w2) * g1 < 1.1) || (g2 && w1 * g2 < 1.1) || (g3 && w2 * g3 < 1.1)) { tR = 66; tG = 58; tH = 55; } }
+                tR = tR * (r0 + w1 * rb + w2 * rd) >> 8; tG = tG * (g0 + w1 * gb + w2 * gd) >> 8; tH = tH * (b0 + w1 * bb + w2 * bd) >> 8;
+                color[o2] = 0xff000000 | (tH > 255 ? 255 : tH) << 16 | (tG > 255 ? 255 : tG) << 8 | (tR > 255 ? 255 : tR); continue;
+              }
               var tr = TRAMA[(yy & 3) << 2 | xx & 3];
               var R = (T[t] * (r0 + w1 * rb + w2 * rd) >> 8) + tr, G = (T[t + 1] * (g0 + w1 * gb + w2 * gd) >> 8) + tr, H = (T[t + 2] * (b0 + w1 * bb + w2 * bd) >> 8) + tr;
               color[o2] = 0xff000000 | (H > 255 ? 255 : H < 0 ? 0 : H & 248) << 16 | (G > 255 ? 255 : G < 0 ? 0 : G & 248) << 8 | (R > 255 ? 255 : R < 0 ? 0 : R & 248);
@@ -879,6 +948,8 @@
           }
         }
         // a la pantalla: cada punto se agranda, sin filtro
+        if (LIMPIO && corte > 0 && corte < N) for (yy = Math.max(0, Math.round(alta - N * 0.03)); yy < Math.min(N, baja + N * 0.03); yy++) for (xx = Math.round(corte); xx < Math.min(N, corte + N / 200); xx++) color[yy * N + xx] = 0xff335fe8;   // la raya, del naranja de la faja
+        if (LIMPIO) { salida.set(color); ctx.putImageData(imagen, 0, 0); return; }
         var W = N * E;
         salida.fill(0);
         for (i = 0, yy = 0; yy < N; yy++) for (xx = 0; xx < N; xx++, i++) {
@@ -891,8 +962,13 @@
         var dt = Math.min(0.05, (t - ultimo) / 1000 || 0.016); ultimo = t;
         if (!toma) { v += ((aMano ? 0 : SOLO) - v) * (1 - Math.exp(-dt * 1.6)); giro += v * dt; }
         if (SOLO) reloj += dt;
-        dibujar();
-        corriendo = visible && (toma || Math.abs(v) > 0.004);
+        if (LIMPIO && obra !== meta && obra > 0.02 && !toma && !aMano) {   // mientras se arma se queda de frente: así se entiende la línea y se ve llegar cada pieza; después vuelve a girar
+          var frente = 0.4 + Math.round((giro - 0.4) / (2 * Math.PI)) * 2 * Math.PI; v = 0; giro += (frente - giro) * (1 - Math.exp(-dt * 5));
+        }
+        if (tapadas && obra !== meta) { var du = dt * prisa / DURAN[Math.max(0, Math.min(2, meta > obra ? Math.floor(obra) : Math.ceil(obra) - 1))]; obra = meta > obra ? Math.min(meta, obra + du) : Math.max(meta, obra - du); armar(); }
+        var antes = performance.now(); dibujar();
+        if (LIMPIO) { cuesta += (performance.now() - antes - cuesta) * 0.08; if (cuesta > 11 && fino > 0.55) { fino *= 0.85; cuesta = 6; medir(); dibujar(); } }
+        corriendo = visible && (toma || Math.abs(v) > 0.004 || (tapadas && obra !== meta));
         if (corriendo) requestAnimationFrame(paso);
       };
       var andar = function () { if (M && !corriendo && visible) { corriendo = true; ultimo = performance.now(); requestAnimationFrame(paso); } };
@@ -904,6 +980,7 @@
           var cx = lz.getContext("2d"); cx.drawImage(im, 0, 1); cx.clearRect(0, 0, cab[2], cab[3]); cx.drawImage(im, 0, 0); tela = cx.getImageData(0, 0, cab[2], cab[3] + 1).data;
           M = { n: n, v: new Int16Array(l[0], 8, n * 10), c: new Uint16Array(l[0].slice(8 + n * 20)), X: new Float32Array(n), Y: new Float32Array(n), Z: new Float32Array(n), L: new Float32Array(n * 3),
             metro: 75378, polea: 7952, canto: -2337 };   // (del ascensor en miniatura: cuánto es un metro en el archivo, y dónde están la polea y el canto de la reja)
+          if (LIMPIO) marcar();
           encuadrar(); medir(); caja.appendChild(lienzo); dibujar(); caja.classList.add("lista"); andar();
         }).catch(function () {});
       };
