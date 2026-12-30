@@ -71,7 +71,7 @@ code { font: max(.92em, var(--t-codigo)) ui-monospace, "Cascadia Mono", Consolas
 .p-floor  { --fondo: #290e13; --tinta: #f6e7c8; --tenue: #dcbf97; --raya: #6a3a2a; --boton: #e8ab45; --boton-tinta: #24100c; --muro: url(img/muro/floor.webp); --tubo: url(img/muro/floor_tubo.webp); }    /* el vino y el latón del hotel */
 .p-rezago { --fondo: #262014; --tinta: #f1e6cd; --tenue: #cbb68f; --raya: #574729; --boton: #b3271f; --boton-tinta: #fff3e2; --muro: url(img/muro/rezago.webp); --tubo: url(img/muro/rezago_tubo.webp); }   /* la madera del mesón y el lacre */
 .p-envivo { --fondo: #112c36; --tinta: #e6f1ef; --tenue: #b6d8d9; --raya: #2b5c67; --boton: #7cc7cc; --boton-tinta: #0d1718; --muro: url(img/muro/envivo.webp); --tubo: url(img/muro/envivo_tubo.webp); }   /* el estudio a oscuras y su cielo pintado */
-.p-fit    { --fondo: #1d1613; --tinta: #f3ede6; --tenue: #bfb2a7; --raya: #46392f; --boton: #ff6247; --boton-tinta: #170f0c; --muro: url(img/muro/fit.webp); --tubo: url(img/muro/fit_tubo.webp); }      /* tema «Hierro» */
+.p-fit    { --fondo: #17161a; --tinta: #f6f4f0; --tenue: #bcb8c4; --raya: #3b3943; --boton: #ffc21a; --boton-tinta: #17161a; --muro: url(img/muro/fit.webp); --tubo: url(img/muro/fit_tubo.webp); }      /* tema «Cabeza caliente» */
 .p-quila  { --fondo: #082445; --tinta: #eaf2fb; --tenue: #b6cbe4; --raya: #2b5688; --boton: #ffc845; --boton-tinta: #06213f; --muro: url(img/muro/quila.webp); --tubo: url(img/muro/quila_tubo.webp); }    /* el mar de la portada y el botón de moneda */
 .p-hublab { --fondo: #0a281e; --tinta: #e2f3ea; --tenue: #a3cfbb; --raya: #245f49; --boton: #45dfa8; --boton-tinta: #04150f; --muro: url(img/muro/hublab.webp); --tubo: url(img/muro/hublab_tubo.webp); }   /* el verde de sus botones */
 .p-pixel  { --fondo: #23253d; --tinta: #f3efe0; --tenue: #c9cbe6; --raya: #4d5180; --boton: #f4c553; --boton-tinta: #23243a; --muro: url(img/muro/pixel.webp); --tubo: url(img/muro/pixel_tubo.webp); }    /* el fondo con que dibujo los sprites */
@@ -1124,3 +1124,17 @@ html.lupa :is(main .figura, .recorrido) :is(img, video) { cursor: none; }
 @media (min-width: 440px) and (max-width: 760px) { .en-inicio .mitades .obras { --k: 8; } }
 @media (min-width: 761px) and (max-width: 859px) { .yo { display: none; } }   /* en tablet el nombre no cabe junto al menú */
 @media (max-width: 343px) { .duelo .spr + .spr { display: none; } }
+
+/* A UN DEDO: en teléfonos y pantallas táctiles, todo lo que se toca mide 44 px de alto. El aire se suma con relleno y se
+   descuenta con margen donde movería el diseño */
+@media (max-width: 760px), (pointer: coarse) {
+  .cab nav a { padding-block: 10px 11px; }
+  .idioma { position: relative; min-height: 44px; } .idioma::after { content: ""; position: absolute; inset: 0 -5px 0 -8px; }   /* se toca más ancho de lo que se ve */
+  .migas a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .pie li a { padding-block: 9px; } .pie li + li, .pie .en-dos li { margin: 0; }
+  .pie .escribe a { padding-block: 11px; margin-block: -5px -11px; }
+  .pie .ajustes button { min-height: 44px; }
+  .botones .boton { padding-block: 11px; } .cvs a { display: inline-block; padding-block: 11px; }
+  .pausa { min-height: 44px; }
+  .ronda .actor { min-height: 44px; }
+}
