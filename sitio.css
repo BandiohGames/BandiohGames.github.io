@@ -1138,3 +1138,9 @@ html.lupa :is(main .figura, .recorrido) :is(img, video) { cursor: none; }
   .pausa { min-height: 44px; }
   .ronda .actor { min-height: 44px; }
 }
+
+/* SOLO DE LADO: lo que se desliza hacia el costado no se mueve hacia arriba ni abajo. Con overflow-x en auto el navegador
+   habilita también el otro eje, y el halo de las fotos, que sobresale, dejaba correrlas y enganchaba el dedo */
+.codigo pre { overflow-y: hidden; }
+@media (max-width: 1000px) { .recorrido { overflow-y: hidden; } }
+@media (max-width: 760px) { .telefonos, .proyecto .galeria, .tapa .galeria { overflow-y: hidden; } }
